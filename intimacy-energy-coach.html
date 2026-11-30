@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>亲密能量教练 · Intimacy Energy Coach</title>
+<style>
+  :root{
+    --brown:#2D2118;--brown2:#4A3829;--cream:#F5F0E8;--cream2:#EFE6D8;
+    --gold:#C4956A;--gold2:#D4A843;--ink:#3A2E24;--muted:#8A7862;
+    --line:#DCC9AE;--white:#FFFCF7;--green:#4E7A4E;--red:#A33B3B;--blue:#4A6E8A;
+    --shadow:0 2px 10px rgba(45,33,24,.07);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--cream);color:var(--ink);font-family:"Microsoft YaHei","PingFang SC",Arial,sans-serif;line-height:1.75;padding:0 0 40px;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:900px;margin:0 auto;padding:0 16px}
+  header{background:linear-gradient(135deg,var(--brown),var(--brown2));color:var(--cream);padding:30px 28px 26px;border-radius:0 0 18px 18px;text-align:center;position:relative}
+  header h1{font-size:25px;letter-spacing:1px;color:var(--gold2);margin-bottom:6px}
+  header .sub{font-size:13px;opacity:.8}
+  .badge{position:absolute;top:14px;right:16px;font-size:11px;border:1px solid var(--gold);color:var(--gold2);border-radius:12px;padding:2px 9px;letter-spacing:.5px}
+  .notice{background:#FBF3E4;border:1px solid var(--line);border-left:4px solid var(--gold2);border-radius:8px;padding:12px 15px;font-size:12.5px;color:#6B5B47;margin:18px 0;line-height:1.7}
+  .notice strong{color:var(--brown)}
+  .gbtn{display:inline-block;margin-left:8px;background:var(--red);color:#fff;border:none;border-radius:14px;padding:3px 12px;font-size:12px;cursor:pointer;white-space:nowrap}
+  .gbtn:hover{opacity:.88}
+  .steps{display:flex;gap:8px;margin:20px 0 8px;flex-wrap:wrap}
+  .step{flex:1;min-width:120px;text-align:center;padding:10px 6px;border-radius:10px;background:var(--cream2);border:1px solid var(--line);font-size:13px;color:var(--muted);cursor:pointer;transition:.2s}
+  .step.active{background:var(--brown);color:var(--gold2);border-color:var(--brown);font-weight:600}
+  .step.done{background:#EAE0CE;color:var(--brown)}
+  .panel{display:none;background:var(--white);border:1px solid var(--line);border-radius:14px;padding:24px;margin-top:14px;box-shadow:var(--shadow)}
+  .panel.active{display:block}
+  .panel h2{font-size:19px;color:var(--brown);border-left:4px solid var(--gold);padding-left:10px;margin-bottom:6px}
+  .panel .lead{font-size:13px;color:var(--muted);margin-bottom:18px}
+  .type-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+  .type-card{border:2px solid var(--line);border-radius:12px;padding:16px;cursor:pointer;transition:.2s;background:var(--cream)}
+  .type-card:hover{border-color:var(--gold)}
+  .type-card.sel{border-color:var(--gold2);background:#FBF3E4;box-shadow:0 0 0 3px rgba(212,168,67,.15)}
+  .type-card .n{font-size:16px;font-weight:700;color:var(--brown)}
+  .type-card .e{font-size:12px;color:var(--muted);margin:2px 0 8px}
+  .type-card .s{font-size:13px;color:var(--gold);font-weight:600}
+  .type-card .d{font-size:12px;color:var(--muted);margin-top:6px;line-height:1.6}
+  .tabs{display:flex;gap:8px;margin-bottom:16px}
+  .tab{padding:8px 18px;border-radius:20px;border:1px solid var(--line);background:var(--cream);cursor:pointer;font-size:13px;color:var(--muted)}
+  .tab.active{background:var(--brown);color:var(--gold2);border-color:var(--brown);font-weight:600}
+  .q{border-bottom:1px dashed var(--line);padding:14px 0}
+  .q:last-child{border-bottom:none}
+  .q .qt{font-size:14px;margin-bottom:9px;font-weight:500}
+  .q .qt b{color:var(--gold);margin-right:6px}
+  .opts{display:flex;flex-wrap:wrap;gap:7px}
+  .opt{padding:6px 12px;border:1px solid var(--line);border-radius:18px;font-size:12.5px;cursor:pointer;background:var(--white);color:var(--ink);transition:.15s}
+  .opt:hover{border-color:var(--gold)}
+  .opt.sel{background:var(--gold2);border-color:var(--gold2);color:var(--brown);font-weight:600}
+  .btn{display:inline-block;background:var(--brown);color:var(--gold2);border:none;border-radius:24px;padding:11px 30px;font-size:14px;font-weight:600;cursor:pointer;letter-spacing:.5px;margin-top:16px}
+  .btn:hover{background:var(--brown2)}
+  .btn.ghost{background:transparent;color:var(--brown);border:1px solid var(--brown)}
+  .btn:disabled{opacity:.45;cursor:not-allowed}
+  .btn-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .score-box{display:flex;gap:14px;flex-wrap:wrap;margin:16px 0}
+  .score-card{flex:1;min-width:150px;background:var(--cream);border:1px solid var(--line);border-radius:12px;padding:16px;text-align:center}
+  .score-card .v{font-size:32px;font-weight:700;color:var(--gold);line-height:1.2}
+  .score-card .l{font-size:12px;color:var(--muted)}
+  .score-card .lv{font-size:13px;font-weight:600;margin-top:4px}
+  .advice{border:1px solid var(--line);border-radius:12px;padding:18px;margin:14px 0;background:var(--cream)}
+  .advice h3{font-size:15px;color:var(--brown);margin-bottom:10px;display:flex;align-items:center;gap:8px}
+  .dot{width:9px;height:9px;border-radius:50%;background:var(--gold2);display:inline-block}
+  .advice ul{margin-left:18px;font-size:13.5px}
+  .advice li{margin:6px 0}
+  .script{background:var(--white);border-left:3px solid var(--gold);padding:12px 14px;border-radius:0 8px 8px 0;font-size:13.5px;color:var(--brown);margin:10px 0;font-style:italic}
+  .warnbox{background:#FCEDEC;border:1px solid #EBC8C8;border-left:4px solid var(--red);border-radius:8px;padding:13px 15px;font-size:13px;color:#7A2E2E;margin:14px 0}
+  .footer{text-align:center;font-size:11.5px;color:var(--muted);margin-top:22px;line-height:1.8}
+  #guardian{display:none;position:fixed;inset:0;background:rgba(45,33,24,.55);z-index:99;align-items:center;justify-content:center;padding:20px}
+  #guardian.show{display:flex}
+  .gcard{background:var(--white);border-radius:16px;padding:28px;max-width:440px;width:100%;text-align:center;border-top:5px solid var(--red)}
+  .gcard h3{color:var(--red);font-size:18px;margin-bottom:10px}
+  .gcard p{font-size:13.5px;margin:8px 0;color:var(--ink)}
+  .hotline{display:inline-block;background:var(--red);color:#fff;padding:8px 22px;border-radius:20px;font-size:17px;font-weight:700;letter-spacing:1px;margin:10px 0}
+  .closeg{background:none;border:none;color:var(--muted);font-size:13px;cursor:pointer;margin-top:10px;text-decoration:underline}
+  .radar-wrap{text-align:center;margin:10px 0}
+  .qa-input-row{display:flex;gap:8px;margin-bottom:14px}
+  .qa-input{flex:1;padding:11px 14px;border:1px solid var(--line);border-radius:22px;font-size:14px;font-family:inherit;outline:none;background:var(--white);color:var(--ink)}
+  .qa-input:focus{border-color:var(--gold2);box-shadow:0 0 0 3px rgba(212,168,67,.12)}
+  .qa-chip{padding:6px 13px;border:1px solid var(--line);border-radius:16px;font-size:12px;cursor:pointer;background:var(--cream);color:var(--brown);margin:0 6px 6px 0;display:inline-block}
+  .qa-chip:hover{background:var(--gold2);border-color:var(--gold2)}
+  .qa-ans{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:16px;margin:14px 0}
+  .qa-ans .qhead{font-size:13px;color:var(--muted);border-bottom:1px dashed var(--line);padding-bottom:9px;margin-bottom:11px}
+  .qa-ans .qhead b{color:var(--brown);font-weight:600}
+  .cite{border-left:3px solid var(--gold);background:var(--cream);padding:11px 13px;border-radius:0 8px 8px 0;margin:10px 0}
+  .cite .src{font-size:11.5px;color:var(--gold);font-weight:600;margin-bottom:5px}
+  .cite .txt{font-size:13.5px;line-height:1.8;color:var(--ink)}
+  .conf{display:inline-block;font-size:11px;border-radius:10px;padding:1px 8px;margin-left:6px}
+  .conf-h{background:#E3F0E3;color:var(--green)}.conf-m{background:#FBF0DA;color:#8A6B20}
+  .disclaimer{font-size:11.5px;color:var(--muted);margin-top:10px;font-style:italic}
+  /* V4 · 权威决策卡 + 双人合盘 */
+  .pick-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:8px 0 14px}
+  .pick-list{display:grid;gap:6px;margin:8px 0 14px}
+  .pick{border:1px solid var(--line);background:var(--cream);border-radius:9px;padding:9px 11px;cursor:pointer;font-size:12.5px;color:var(--ink);transition:.15s;text-align:left}
+  .pick:hover{border-color:var(--gold)}
+  .pick.sel{background:var(--brown);color:var(--gold2);border-color:var(--brown);font-weight:600}
+  .vlabel{font-size:13.5px;color:var(--gold);font-weight:600;margin:14px 0 2px}
+  .verdict{display:inline-block;border-radius:20px;padding:5px 15px;font-size:13px;font-weight:700;margin:8px 0}
+  .v-go{background:#E3F0E3;color:var(--green)}.v-wait{background:#FBF0DA;color:#8A6B20}.v-no{background:#FBEDEA;color:var(--red)}
+  .dcard{border:1px solid var(--line);border-radius:12px;background:var(--cream);padding:16px;margin-top:12px}
+  .dcard h3{font-size:15px;color:var(--brown);margin-bottom:8px}
+  .basis{font-size:13px;color:var(--muted);margin-bottom:10px;line-height:1.75}
+  .steps3{counter-reset:s3;list-style:none;margin:10px 0;padding:0}
+  .steps3 li{position:relative;padding-left:31px;margin:9px 0;font-size:13.5px;line-height:1.7}
+  .steps3 li:before{counter-increment:s3;content:counter(s3);position:absolute;left:0;top:1px;width:21px;height:21px;border-radius:50%;background:var(--gold2);color:var(--brown);font-size:11px;font-weight:700;text-align:center;line-height:21px}
+  .review{background:var(--white);border:1px dashed var(--gold);border-radius:8px;padding:9px 12px;font-size:12.5px;color:var(--brown);margin-top:10px}
+  .field-svg{text-align:center;margin:12px 0}
+  .compat-hd{background:var(--cream);border-left:4px solid var(--gold2);border-radius:0 8px 8px 0;padding:12px 14px;font-size:13.5px;margin:10px 0}
+  .risk-tags{margin:8px 0}
+  .risk-tags span{display:inline-block;font-size:11px;background:#FBEDEA;color:var(--red);border-radius:10px;padding:2px 9px;margin:0 5px 5px 0}
+  .blocker{border:1px solid var(--line);border-radius:9px;padding:11px 13px;margin:9px 0;background:var(--white);font-size:13px;line-height:1.75}
+  .blocker b{color:var(--brown)}
+  .deal{background:#FBF3E4;border:1px solid var(--gold);border-radius:9px;padding:12px 14px;font-size:13.5px;margin:12px 0;font-style:italic;color:var(--brown);line-height:1.8}
+  .duo{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0}
+  .duodiv{background:var(--cream);border:1px solid var(--line);border-radius:10px;padding:12px;font-size:13px}
+  .duodiv .t{color:var(--gold);font-weight:600;font-size:12px;margin-bottom:5px}
+  @media(max-width:640px){.pick-grid,.duo{grid-template-columns:1fr}}
+  @media(max-width:640px){
+    header h1{font-size:21px}.type-grid{grid-template-columns:1fr}
+    .panel{padding:18px 15px}.steps{gap:5px}.step{font-size:11.5px;min-width:0}
+    .score-card .v{font-size:26px}
+  }
+</style>
+</head>
+<body>
+<header>
+  <span class="badge" id="verBadge">V1</span>
+  <h1>亲密能量教练</h1>
+  <div class="sub">Intimacy Energy Coach</div>
+</header>
+
+<div class="wrap">
+  <div class="notice">
+    <strong>⚠️ 使用前请读：</strong>本工具仅用于自我觉察与健康教育，<strong>不提供医学诊断、治疗建议或疗效承诺</strong>。任何持续的不适、疼痛、功能困扰请到正规医院<strong>男科 / 泌尿外科 / 妇科</strong>就诊。性健康问题常涉及心理因素，必要时请咨询专业心理咨询师。
+    <button class="gbtn" onclick="document.getElementById('guardian').classList.add('show')">我需要守护帮助 →</button>
+  </div>
+
+  <div class="steps" id="steps">
+    <div class="step active" data-s="1">① 选择能量类型</div>
+    <div class="step" data-s="2">② 完成自评问卷</div>
+    <div class="step" data-s="3">③ 查看定制建议</div>
+    <div class="step" data-s="4">④ 权威问答</div>
+    <div class="step" data-s="5">⑤ 权威决策卡</div>
+    <div class="step" data-s="6">⑥ 双人合盘</div>
+  </div>
+
+  <div class="panel active" id="p1">
+    <h2>你的能量类型</h2>
+    <p class="lead">先选类型——这决定了后面建议的沟通方式。如果不确定，可先用你已知的人类图类型；完全不了解的话，选"还不知道"，我们给通用版。</p>
+    <div class="type-grid" id="typeGrid"></div>
+    <div class="btn-row"><button class="btn" onclick="go(2)">下一步：自评问卷 →</button></div>
+  </div>
+
+  <div class="panel" id="p2">
+    <h2>自评问卷</h2>
+    <p class="lead">按过去 3 个月的真实情况作答。结果仅保存在你的浏览器本地，不上传。</p>
+    <div class="tabs">
+      <div class="tab active" data-g="male">男性版 · IIEF-5</div>
+      <div class="tab" data-g="female">女性版 · FSFI 简版</div>
+    </div>
+    <div id="questions"></div>
+    <div class="btn-row">
+      <button class="btn" id="genBtn" disabled onclick="genReport()">生成定制建议 →</button>
+      <button class="btn ghost" onclick="go(1)">← 返回</button>
+    </div>
+  </div>
+
+  <div class="panel" id="p4">
+    <h2>权威问答</h2>
+    <p class="lead">基于 18 条带出处的权威语料检索。<strong>答案均为原文摘录，不编造、不生成</strong>；每条都标注来源。低置信度会提示你就医。</p>
+    <div class="qa-input-row">
+      <input class="qa-input" id="qaInput" placeholder="例如：中国男性一般多久？半小时不射精有问题吗？" onkeydown="if(event.key==='Enter')askQA()">
+      <button class="btn" style="margin-top:0;padding:10px 22px" onclick="askQA()">提问</button>
+    </div>
+    <div style="font-size:12px;color:var(--muted);margin-bottom:6px">试试这些问题：</div>
+    <div id="qaChips"></div>
+    <div id="qaResult"></div>
+  </div>
+
+  <div class="panel" id="p5">
+    <h2>权威中心 · 决策路径</h2>
+    <p class="lead">用你的人类图内在权威判断"现在能不能决定"——改变的是<strong>结论和行动步骤</strong>，不只是措辞。此模块为自我觉察框架，非医学结论；分数偏低时以就医建议为先。</p>
+    <div class="vlabel">① 你的内在权威</div>
+    <div class="pick-grid" id="authGrid"></div>
+    <div class="vlabel">② 此刻面对什么？</div>
+    <div class="pick-grid" id="sceneGrid"></div>
+    <div class="vlabel">③ 三个信号问题</div>
+    <div id="signalBox"></div>
+    <div class="btn-row"><button class="btn" onclick="renderDecision()">生成决策卡 →</button><button class="btn ghost" onclick="go(4)">← 返回</button></div>
+    <div id="decisionOut"></div>
+  </div>
+
+  <div class="panel" id="p6">
+    <h2>双人能量场合盘</h2>
+    <p class="lead">输入双方能量类型，看能量场如何相互作用、典型卡点在哪里。<strong>这是关系觉察工具，不是匹配度评分，也不预测关系成败。</strong></p>
+    <div class="duo">
+      <div class="duodiv"><div class="t">A 方 · 能量类型</div><div class="pick-list" id="fieldA"></div></div>
+      <div class="duodiv"><div class="t">B 方 · 能量类型</div><div class="pick-list" id="fieldB"></div></div>
+    </div>
+    <div id="compatOut"></div>
+  </div>
+
+  <div class="panel" id="p3">
+    <h2>你的报告</h2>
+    <p class="lead" id="reportLead"></p>
+    <div class="score-box" id="scoreBox"></div>
+    <div id="reportBody"></div>
+    <div class="btn-row" style="margin-top:20px">
+      <button class="btn ghost" onclick="go(2)">← 修改答案</button>
+      <button class="btn ghost" onclick="resetAll()">清空重来</button>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div id="footVer"></div>
+    <div>数据来源：IIEF-5（国际勃起功能指数）/ FSFI（女性性功能指数）公开量表结构 · 建议框架参考能量圈教练体系</div>
+    <div>本工具不收集、不上传任何个人数据 · 结果仅存于本机浏览器</div>
+    <div>Powered By Kan Man Tang</div>
+  </div>
+</div>
+
+<div id="guardian">
+  <div class="gcard">
+    <h3>你不需要一个人扛</h3>
+    <p>如果你正在经历被操控、被贬低、被强迫，或任何让你感到不安全的关系处境——这不是你的错，也不是靠"沟通技巧"能解决的。</p>
+    <p>请优先联系可信任的人，或拨打心理援助热线：</p>
+    <div class="hotline">12356</div>
+    <p style="font-size:12px;color:var(--muted)">全国心理援助热线 · 24 小时 · 免费</p>
+    <p style="font-size:12px;color:var(--muted)">如遇人身危险请立即拨打 110</p>
+    <button class="closeg" onclick="document.getElementById('guardian').classList.remove('show')">我已知晓，关闭</button>
+  </div>
+</div>
+
+<script>
+/*
+CHANGELOG
+V4 (2026-11-30) 人类图从文案皮肤升级为判断逻辑
+  - 新增第⑤步「权威中心·决策路径」：6 类内在权威 + 6 个场景 + 3 个信号问题 → GO/WAIT/NO 判断矩阵 → 决策卡
+  - 同一自评分 + 不同权威 → 不同结论、依据、行动步骤与话术，就医提示优先级最高
+  - 新增第⑥步「双人能量场合盘」：6 类场属性 + 5 条生成规则 + 8 组精修文案，覆盖 21 种组合
+  - 合盘输出 SVG 场交互图 + 3 卡点破法 + 双向行动 + 可复制相处约定，明确非匹配度评分
+  - 语料库 #18 扩写，新增 #19 内在权威 / #20 能量场交互（均标注「参考」）
+  - header 副标题去除"能量圈版"尾巴；footer 去日期并新增 Powered By Kan Man Tang
+  - localStorage 键升 v2；导航由 4 步变 6 步
+V3 (2026-11-30) 新增显示生产者类型
+  - TYPES 新增"显示生产者 Manifesting Generator · MG"，策略：回应 + 告知
+  - typeAdvice 新增 MG 专属洞察 / 话术脚本 / 三条行动建议（跳步问题、告知同步、放慢半拍）
+  - 语料库第 18 条人类图沟通原则同步补充 MG 策略
+V2 (2026-11-30) RAG 增强版
+  - 新增「权威问答」面板：18 条带出处的权威语料（腾讯医典 / 中国医药信息查询平台 / 北京协和医院专家审核内容）
+  - 纯前端本地 RAG：中文 bigram 分词 + TF-IDF 打分 + 来源溯源，不接外部 API
+  - 答案全部为语料原文摘录并标注来源与可信度，不生成、不编造
+  - 低置信度自动提示"建议就医/补充提问"，未命中给推荐问题
+  - 问答全程套用能量类型沟通风格 + 守护模式关键词拦截
+V1 (2026-11-30) 初始版本
+  - 四类能量类型选择（显示者/生产者/投射者/反映者/未知）
+  - IIEF-5 男性自评 + FSFI 六维简版女性自评
+  - 按能量类型定制的沟通建议卡 + 可复制话术脚本
+  - SVG 六维雷达图（女性版）
+  - 医学免责声明 + 守护模式(12356) + 本地存储
+  - localStorage 自动保存答题与类型选择
+*/
+const VERSION = 'V4';
+const STORE_KEY = 'intimacyEnergyCoach_v2';
+
+const TYPES = {
+  manifestor:{n:'显示者',e:'Manifestor',s:'策略：告知',d:'能量场封闭、主动发起。适合先说清需求与边界，不期待对方猜。',color:'#8A5A3B'},
+  manifestingGenerator:{n:'显示生产者',e:'Manifesting Generator · MG',s:'策略：回应 + 告知',d:'开放包覆 + 主动发起。先等身体回应，决定了就告知对方，节奏快但要同步。',color:'#9A6B3F'},
+  generator:{n:'生产者',e:'Generator',s:'策略：回应',d:'能量场开放包覆。适合等身体真实回应，用"是/否"信号判断，不勉强。',color:'#4E7A4E'},
+  projector:{n:'投射者',e:'Projector',s:'策略：邀请',d:'能量场专注吸纳。适合被邀请后再深入，先建立被看见的安全感。',color:'#4A6E8A'},
+  reflector:{n:'反映者',e:'Reflector',s:'策略：采样',d:'能量场采样反射。适合给时间沉淀，按周期观察，不在情绪高峰决定。',color:'#7A5A8A'},
+  unknown:{n:'还不知道',e:'通用版',s:'策略：通用',d:'先按普适沟通原则给建议，之后可做人类图出图再细化。',color:'#8A7862'}
+};
+
+const IIEF = [
+  ['过去 3 个月，在性刺激下有多少次能达到并维持足够勃起？',['','几乎没有','少数几次','有时','大多数时候','几乎总是']],
+  ['尝试性交时，有多少次能顺利插入？',['','几乎没有','少数几次','有时','大多数时候','几乎总是']],
+  ['性交过程中，有多少次能维持勃起到完成？',['','几乎没有','少数几次','有时','大多数时候','几乎总是']],
+  ['性交时，有多少次对表现感到满意？',['','几乎没有','少数几次','有时','大多数时候','几乎总是']],
+  ['整体来看，你对过去 3 个月的性生活有多满意？',['很不满意','不满意','一般','满意','很满意','非常满意']]
+];
+
+const FSFI = [
+  ['欲望','过去一个月，你有多大程度对性产生兴趣或渴望？'],
+  ['唤醒','性接触时，你有多大程度感到身体被唤起？'],
+  ['润滑','性活动中，你的身体有多大程度自然润滑？'],
+  ['高潮','性刺激时，你有多大程度能到达高潮？'],
+  ['满意','整体来看，你对性生活有多大程度满意？'],
+  ['舒适','性活动中，你有多大程度感到舒适无不适？（越舒适分越高）']
+];
+const FSFI_OPTS = ['几乎没有','较少','有时','较多','大部分时候'];
+
+/* 权威语料库：全部来自核实过的公开医学资料，每条标注来源与出处 */
+const CORPUS = [
+  {id:1, src:'腾讯医典 · 早泄（国际性医学会定义）', cred:'高', tags:['早泄','定义','什么是','一分钟','三分钟','多长','多久','正常','时间'], text:'国际性医学会循证定义：男性从初次性交开始，射精往往或总是在插入阴道前或插入后大约一分钟以内发生（原发性早泄）；或者射精潜伏时间显著缩短，通常小于三分钟（继发性早泄）。此外，总是或几乎总是不能控制或延迟射精，且产生苦恼、忧虑、沮丧或躲避性生活等消极身心影响，才构成疾病。自然变异性早泄一般不需要进一步治疗。'},
+  {id:2, src:'中国医药信息查询平台 · 李宏军（北京协和医院）', cred:'高', tags:['时长','多久','几分钟','正常','平均','中国男性','时间','5分钟','10分钟'], text:'医学上并没有规定正常男人性生活的时间标准。国际性医学会认为，阴茎插入阴道到射精的时间在1分钟以上即可认为正常。根据调查显示，绝大多数中国男性的性生活时间大约为1~10分钟，平均为5分钟左右。理论上性生活时间超过1分钟即为正常。女性达到性高潮的时间可能需要10分钟左右，所以5~10分钟是男性比较正常的性生活时间范围。'},
+  {id:3, src:'腾讯医典 · 早泄（患病率与病因）', cred:'高', tags:['早泄','患病率','原因','病因','心理','紧张','焦虑','前列腺','4-11倍'], text:'早泄患病率大约为20%~30%。病因主要包括：精神心理因素（抑郁、不安、精神症、敌对心理等）；阴茎感觉过敏或感觉神经兴奋性增高；外生殖器及前列腺疾病（包皮炎、龟头炎、前列腺炎等）。勃起功能障碍（ED）患者发生早泄的风险是普通男性的4-11倍。新婚、未婚、久旷房事时出现的射精过快不应直接归为早泄。'},
+  {id:4, src:'腾讯医典 · 不射精症（定义）', cred:'高', tags:['不射精','射不出来','没有高潮','半小时','过长','疾病'], text:'不射精症属于射精障碍，患者阴茎能正常勃起和性交，但无法获得性快感和达到性高潮，不能射出精液，或在其他情况下可射出精液但在阴道内不射精。主要见于青壮年，容易导致男性不育症。若性交时勃起维持较长时间但不到性高潮、无射精动作，应及时就医。'},
+  {id:5, src:'中国医药信息查询平台 · 李宏军（北京协和医院）', cred:'高', tags:['不射精','半小时','过长','射精延迟','疾病','30分钟'], text:'如果性生活持续时间过长，甚至超过半小时都不射精，需要考虑疾病的可能，比如射精延迟、不射精症等。这种情况下应该及时到正规医院的男科就诊，在医生指导下进行相应治疗。偶尔一次射不出来可能是正常的，与情绪紧张等生理因素有关；但如果经常或持续不能射精，则多属于异常现象。'},
+  {id:6, src:'腾讯医典 · 不射精症（病因）', cred:'高', tags:['不射精','原因','病因','心理','压力','手淫','疲劳','药物','疾病'], text:'不射精症主要与心理因素有关（最常见），如对配偶不满意、思想压力大、伴侣关系不和谐、性欲减退、环境不佳，长期抑制形成不射精条件反射。其他原因包括：性技巧不足或刺激不够（功能性不射精约占90%）；性疲劳（过度性生活或长期手淫）；神经源性（脊髓损伤、糖尿病等）；内生殖器异常（射精管梗阻等）；药物相关（抗高血压药、镇静安定药、精神性药物）。'},
+  {id:7, src:'腾讯医典 · 不射精症（治疗）', cred:'高', tags:['不射精','治疗','怎么办','就医','心理治疗','性感集中训练'], text:'治疗方式包括心理治疗、性知识教育、性治疗、药物治疗、振动刺激诱发射精、电刺激诱发射精等，一般无需手术。性治疗主要是性感集中训练，通过拥抱、抚摸、按摩等触觉刺激体验和享受性快感，解除对性交的焦虑和恐惧。日常应保持心情愉悦、避免过度性生活和长期手淫，以性生活后无疲惫感为佳。'},
+  {id:8, src:'中国医药信息查询平台 · 逆行射精鉴别', cred:'高', tags:['逆行射精','没有精液','高潮','膀胱','手术','糖尿病'], text:'逆行射精指患者性生活时随着性高潮而射精，但精液未射出尿道口外，反而逆射入膀胱。可由脊髓损伤、尿道异常、药物副作用引起，其中经尿道前列腺电切（TURP）或膀胱颈切开引起的占75%。诊断主要依靠人工诱导射精后取尿液检查精子。'},
+  {id:9, src:'腾讯医典 · 射精延迟鉴别', cred:'高', tags:['射精延迟','时间长','困难','高潮','不射精'], text:'射精迟缓是指病人保持正常性欲和勃起功能，但由于射精困难造成性交时间过度延长，以致难以到达性高潮甚至根本没有性高潮。可分为器质性和功能性两种，治疗原则与不射精症相似，包括精神心理治疗和针对原发病治疗。'},
+  {id:10, src:'中国医药信息查询平台 · 偶尔不射精', cred:'高', tags:['偶尔','紧张','疲劳','不规律','正常','一次'], text:'在性生活过程中，偶尔一次射不出来可能是正常的，与情绪紧张、身体疲惫、性生活不规律等生理因素有关，经过休息或调整多可恢复，无需太过担心。但如果经常或持续不能射精，则属于异常现象。'},
+  {id:11, src:'中国医药信息查询平台 · 早泄就医指征', cred:'高', tags:['早泄','就医','什么时候','小于1分钟','小于2分钟','3分钟'], text:'若从首次性生活开始，射精即在插入阴道前或插入后1分钟发生；或在有规律性生活前提下，每次时间都小于2-3分钟；或射精严重缩短且带来苦恼、躲避性生活，应及时到男科或泌尿外科就诊。越早就医治疗效果越好。偶尔一次小于1-2分钟多因不规律、疲惫、压力大，调整即可恢复。'},
+  {id:12, src:'腾讯医典 · 早泄治疗方式', cred:'高', tags:['早泄','治疗','药物','达泊西汀','行为治疗','动停法','手术'], text:'早泄治疗以积极治疗原发病、对患者和伴侣心理疏导为主。药物包括选择性5-羟色胺再摄取抑制剂（达泊西汀、西酞普兰、帕罗西汀等）、局部麻醉剂（复方利多卡因乳膏）、5型磷酸二酯酶抑制剂（西地那非、他达拉非）等，须在医生指导下使用。行为治疗有"动-停"方法或"挤压"方法。未经医师指导不要擅自服药。'},
+  {id:13, src:'腾讯医典 · 早泄日常与预防', cred:'高', tags:['早泄','日常','运动','戒烟','保养','预防','锻炼'], text:'日常应适当开展运动，养成良好生活习惯，戒烟戒酒，关注心理健康。可做增强体质的运动如篮球、跑步、游泳、太极拳，注意劳逸结合，避免过度疲劳，有助于提高射精控制力。正确认识早泄，不要把新婚、未婚、久旷房事时的射精过快直接归为早泄。'},
+  {id:14, src:'中国医药信息查询平台 · 时长个体差异', cred:'高', tags:['时长','差异','年龄','禁欲','情绪','环境','个体'], text:'射精潜伏期会受到年龄、禁欲时间、身体健康状况、情绪、环境等因素影响，具体时间存在明显个体差异。性生活通常需要男女双方和谐，男方的持续时间要让女方满意才算正常，女性达到性高潮可能需要10分钟左右。'},
+  {id:15, src:'腾讯医典 · 心理因素与性功能', cred:'高', tags:['心理','紧张','焦虑','压力','抑郁','关系','沟通','伴侣'], text:'精神心理因素（抑郁、不安、敌对心理、人际关系问题、性生活环境不佳）是早泄和不射精症的常见诱因。治疗强调对患者和伴侣双方进行心理疏导，解决与性有关的心理与人际关系问题，增进双方沟通。性健康问题可能涉及心理因素，必要时建议咨询心理医生。'},
+  {id:16, src:'腾讯医典 · 勃起功能障碍（ED）', cred:'高', tags:['勃起','ED','阳痿','硬度','勃起困难','风险'], text:'勃起功能障碍（ED）指阴茎持续不能达到或维持勃起以满足性生活，由神经性、血管性、内分泌性、心理性等因素造成。ED患者发生早泄的风险是普通男性的4-11倍；早泄患者发生ED的风险也增高约3倍。治疗以去除原发病、精神心理指导为主，药物可用磷酸二酯酶抑制剂，严重者可行假体植入手术。'},
+  {id:17, src:'中国医药信息查询平台 · 就医科室', cred:'高', tags:['就医','科室','男科','泌尿外科','检查','诊断'], text:'性功能相关问题建议到正规医院男科或泌尿外科就诊。医生会通过体格检查、性激素检查、阴茎神经电生理检查、阴茎生物感觉阈值测定、球海绵体反射潜伏时间测定等检查确诊。就诊时医生会询问症状出现时间、是否偶尔发生、既往治疗、近期压力、其他疾病与用药、性生活频率等。'},
+  {id:18, src:'能量圈 · 人类图沟通原则（ Coach 体系）', cred:'参考', tags:['能量','人类图','沟通','策略','类型','告知','回应','邀请','采样','显示者','生产者'], text:'人类图类型与沟通策略：显示者-告知（先说清需求与边界，给对方缓冲时间）；显示生产者 MG-回应+告知（先等身体真实回应，决定了就告知对方，节奏快但注意同步，避免跳步）；生产者-回应（等身体真实回应，用"是/否"信号判断）；投射者-邀请（被邀请后再深入，练习直接表达需求）；反映者-采样（给时间沉淀，按周期观察，不在情绪高峰下结论）。此为自我觉察框架，非医学结论。'},
+  {id:19, src:'能量圈 · 人类图内在权威决策原则', cred:'参考', tags:['权威','内在权威','情绪','荐骨','直觉','自我','环境','月相','决策','28天'], text:'人类图内在权威是做决定的机制：情绪型权威等待情绪清明，不在高峰或低谷拍板；荐骨型权威听身体的"嗯哼"或"嗯"，无感即不是；直觉型权威抓住当下第一反应，过期就放弃这一次；自我型权威确认自己能否说到做到；环境型权威需要在对的地方与状态下才成立；无权威（反映者）按 28 天月相周期采样，先记录、问过可信任的人，再回看自己的感受。此为自我觉察框架，非医学结论。'},
+  {id:20, src:'能量圈 · 人类图能量场交互原则', cred:'参考', tags:['能量场','合盘','封闭','开放','吸收','邀请','告知','节奏','反映','投射','双人','关系'], text:'人类图能量场交互：显示者能量场封闭、主动发起，需要告知并给对方缓冲；显示生产者与生产者开放包覆，会吸纳对方情绪，靠身体回应判断；投射者专注吸纳，需要明确邀请才会深入；反映者采样反射，会照见对方状态，需要时间与稳定环境。封闭遇开放容易产生冲击，开放遇开放容易情绪共振，快节奏遇慢周期需要约定回访日期。此为自我觉察框架，不是匹配度评分，非医学结论。'}
+];
+
+const QA_SUGGEST = ['中国男性一般持续多久？','半小时不射精有问题吗？','偶尔射不出来正常吗？','什么是早泄？','不射精症怎么治疗？','逆行射精是什么？'];
+
+/* ===== V4 · 权威中心 × 决策路径 ===== */
+const AUTHORITIES={
+  emotional:{n:'情绪型',e:'等待清明',desc:'不在情绪高峰或低谷拍板，等回到平稳再确认一次。',tone:'给我一天，明天我再确认一次。'},
+  sacral:{n:'荐骨型',e:'身体回应',desc:'听身体的"嗯哼"（是）或"嗯"（否），无感即不是。',tone:'让我先感受身体，再给你回答。'},
+  splenic:{n:'直觉型',e:'当下第一反应',desc:'抓住三秒内的第一直觉，过了就放弃这一次。',tone:''},
+  ego:{n:'自我型',e:'承诺兑现',desc:'先问明天是否还愿意兑现，能说到做到才开口。',tone:'我说到做到。'},
+  environment:{n:'环境型',e:'对的场所',desc:'在对的地方、对方状态合适时才成立。',tone:'我们换个更放松的地方谈。'},
+  lunar:{n:'无权威 · 月相',e:'28 天采样',desc:'先记录不表态，问过可信任的人，满 28 天再回看。',tone:'我需要一段时间感受清楚。'}
+};
+const SCENES={
+  s1:{n:'对方发出亲密邀请，我不确定要不要答应',base:'我想认真回应你，',review:'24 小时后 · 情绪清明时'},
+  s2:{n:'我想主动推进关系 / 提出亲密话题',base:'我想跟你说一件关于我们的事，',review:'下次见面时'},
+  s3:{n:'我要拒绝一次亲密邀请',base:'这次我想先不，',review:'下次被邀请时'},
+  s4:{n:'亲密之后感觉不对劲，要不要谈',base:'那次之后我有些感受想跟你聊，',review:'3 天后'},
+  s5:{n:'要不要和对方确认关系边界',base:'我想跟你说清楚我的边界，',review:'一周后'},
+  s6:{n:'身体有困扰，要不要就医 / 开口谈',base:'我身体有些情况想认真对待，',review:'就诊后复盘'}
+};
+
+function decide(auth,sig){
+  const s=sig||{};
+  if(s.place==='bad') return {v:'GUARD'};
+  let v='WAIT';
+  if(auth==='emotional') v = s.clarity==='clear' ? (s.body==='no'?'NO':'GO') : 'WAIT';
+  else if(auth==='sacral'||auth==='splenic') v = s.body==='no'?'NO':(s.body==='yes'?'GO':'WAIT');
+  else if(auth==='ego') v = s.body==='no'?'NO':(s.body==='yes'&&s.clarity==='clear'?'GO':'WAIT');
+  else if(auth==='environment') v = s.body==='no'?'NO':(s.place==='ok'?'GO':'WAIT');
+  else if(auth==='lunar') v = s.body==='no'?'NO':(s.cycle==='yes'?'GO':'WAIT');
+  if(v==='GO'&&s.clarity==='muddy') v='WAIT';
+  return {v};
+}
+
+let state = {type:'',gender:'male',answers:{},fsfi:{},auth:'',scene:'s1',signals:{},cycle:'',fieldA:'',fieldB:''};
+let currentStep = 1;
+
+try{
+  const saved = localStorage.getItem(STORE_KEY);
+  if(saved){ const s=JSON.parse(saved); state={...state,...s}; }
+}catch(e){}
+
+function save(){
+  try{ localStorage.setItem(STORE_KEY,JSON.stringify(state)); }catch(e){}
+}
+
+function renderTypes(){
+  const g = document.getElementById('typeGrid');
+  g.innerHTML = Object.keys(TYPES).map(k=>{
+    const t=TYPES[k];
+    return '<div class="type-card'+(state.type===k?' sel':'')+'" onclick="pickType(\''+k+'\')">'+
+      '<div class="n">'+t.n+'</div><div class="e">'+t.e+'</div>'+
+      '<div class="s">'+t.s+'</div><div class="d">'+t.d+'</div></div>';
+  }).join('');
+}
+
+function pickType(k){ state.type=k; save(); renderTypes(); }
+
+function renderQuestions(){
+  const box=document.getElementById('questions');
+  if(state.gender==='male'){
+    box.innerHTML = IIEF.map((item,i)=>{
+      const sel=state.answers[i];
+      return '<div class="q"><div class="qt"><b>'+(i+1)+'.</b>'+item[0]+'</div><div class="opts">'+
+        item[1].map((o,j)=> j===0?'':'<span class="opt'+(sel===j?' sel':'')+'" data-q="'+i+'" data-v="'+j+'" onclick="pick('+i+','+j+')">'+o+'</span>').join('')+
+        '</div></div>';
+    }).join('');
+  }else{
+    box.innerHTML = FSFI.map((item,i)=>{
+      const sel=state.fsfi[i];
+      return '<div class="q"><div class="qt"><b>'+(i+1)+'.</b>【'+item[0]+'】'+item[1]+'</div><div class="opts">'+
+        FSFI_OPTS.map((o,j)=>'<span class="opt'+(sel===(j+1)?' sel':'')+'" data-f="'+i+'" data-v="'+(j+1)+'" onclick="pickF('+i+','+(j+1)+')">'+o+'</span>').join('')+
+        '</div></div>';
+    }).join('');
+  }
+  checkComplete();
+}
+
+function pick(i,v){ state.answers[i]=v; save(); renderQuestions(); }
+function pickF(i,v){ state.fsfi[i]=v; save(); renderQuestions(); }
+
+function checkComplete(){
+  let done=false;
+  if(state.gender==='male') done = IIEF.every((_,i)=>state.answers[i]!==undefined);
+  else done = FSFI.every((_,i)=>state.fsfi[i]!==undefined);
+  document.getElementById('genBtn').disabled=!done;
+}
+
+function go(n){
+  currentStep=n;
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  document.getElementById('p'+n).classList.add('active');
+  document.querySelectorAll('.step').forEach(s=>{
+    const v=parseInt(s.dataset.s);
+    s.classList.toggle('active',v===n);
+    s.classList.toggle('done',v<n);
+  });
+  if(n===2) renderQuestions();
+  if(n===3) genReport();
+  if(n===4) initQA();
+  if(n===5) renderAuthority();
+  if(n===6) renderCompat();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+/* ===== 本地 RAG 检索引擎：中文 bigram + TF-IDF，纯前端不联网 ===== */
+function tokenize(s){
+  s=s.toLowerCase().replace(/[，。？！、；：""''（）()\s]/g,'');
+  const out=[];
+  for(let i=0;i<s.length-1;i++) out.push(s.slice(i,i+2));
+  return out;
+}
+const STOP=new Set(['什么','怎么','怎么','是否','可以','需要','这个','那个','一下','有关','关于','问题','情况','吗呢','呢吗',' hacking']);
+function buildIndex(){
+  const docs=CORPUS.map(c=>({
+    c, terms:tokenize(c.text+' '+c.tags.join('')+' '+c.src)
+  }));
+  const df={};
+  docs.forEach(d=>{
+    new Set(d.terms).forEach(t=>{df[t]=(df[t]||0)+1;});
+  });
+  const N=docs.length;
+  const idf={};
+  Object.keys(df).forEach(t=>{idf[t]=Math.log(1+(N-df[t]+0.5)/(df[t]+0.5));});
+  return {docs,idf,N};
+}
+const INDEX=buildIndex();
+function search(q,topN){
+  const qt=tokenize(q).filter(t=>!STOP.has(t));
+  const qtSet=new Set(qt);
+  const isDef=/什么|定义|是什么意思|是指/.test(q);
+  const scored=INDEX.docs.map(d=>{
+    const tf={};
+    d.terms.forEach(t=>{tf[t]=(tf[t]||0)+1;});
+    let score=0,hits=0,tagBonus=0;
+    qt.forEach(t=>{
+      if(tf[t]&&idfExists(t)){
+        score+=(1+Math.log(tf[t]))*INDEX.idf[t];
+        hits++;
+      }
+    });
+    // 标签/来源命中加权：问题型查询（什么是X）应优先命中以 X 为主题的语料
+    (d.c.tags||[]).forEach(tag=>{
+      const tt=tokenize(tag);
+      if(tt.length<=2 && tt.every(t=>qtSet.has(t))) tagBonus+=1.2;
+    });
+    if(isDef && (d.c.tags||[]).includes('定义')) tagBonus+=4;
+    score+=tagBonus;
+    const norm=d.terms.length*0.35;
+    return {c:d.c, score:score/(1+norm), hits};
+  }).filter(x=>x.hits>0).sort((a,b)=>b.score-a.score);
+  const max=scored.length?scored[0].score:1;
+  return scored.slice(0,topN||3).map(x=>({...x,conf:max>0?Math.min(1,x.score/max):0}));
+}
+function idfExists(t){return INDEX.idf[t]!==undefined;}
+
+function initQA(){
+  document.getElementById('qaChips').innerHTML=QA_SUGGEST.map(q=>'<span class="qa-chip" onclick="askQA(\''+q+'\')">'+q+'</span>').join('');
+}
+function askQA(preset){
+  const inp=document.getElementById('qaInput');
+  const q=(preset||inp.value||'').trim();
+  if(!q){inp.focus();return;}
+  if(preset) inp.value=q;
+  const risk=RISK.filter(k=>q.includes(k));
+  const res=search(q,3);
+  const t=TYPES[state.type]||TYPES.unknown;
+  let html='<div class="qa-ans"><div class="qhead"><b>你的问题：</b>'+escapeHtml(q)+'</div>';
+  html+='<div style="font-size:12.5px;color:var(--muted);margin-bottom:8px">已按 <b style="color:var(--gold)">'+t.n+'</b> 的沟通风格整理 · 检索到 '+res.length+' 条相关内容</div>';
+  if(res.length===0){
+    html+='<div class="warnbox" style="background:#FBF3E4;border-color:var(--line);color:var(--brown)">语料库中没有与这个问题直接匹配的内容。<strong>建议</strong>：换个说法试试上面的推荐问题，或到正规医院男科/泌尿外科咨询专业医生。</div>';
+  }else{
+    res.forEach(r=>{
+      const level=r.conf>=0.6?'高':'中';
+      html+='<div class="cite"><div class="src">📚 '+r.c.src+' <span class="conf '+(r.conf>=0.6?'conf-h':'conf-m')+'">匹配度 '+level+' · '+Math.round(r.conf*100)+'%</span></div>'+
+        '<div class="txt">'+escapeHtml(r.c.text)+'</div></div>';
+    });
+    if(res[0].conf<0.5){
+      html+='<div class="warnbox">匹配置信度偏低，以上摘录可能不完全对应你的问题。<strong>建议补充描述或就医咨询</strong>，不要仅凭这些片段自我诊断。</div>';
+    }
+  }
+  html+='<div class="disclaimer">⚠️ 以上内容均为权威资料的原文摘录与出处标注，不构成诊断或治疗建议。以医生面诊结论为准。</div></div>';
+  if(risk.length) document.getElementById('guardian').classList.add('show');
+  document.getElementById('qaResult').innerHTML=html;
+}
+/* ===== V4 · 双人能量场合盘：场属性 + 规则引擎 + 精修文案 ===== */
+const FIELD_ATTRS={
+  manifestor:{n:'显示者',field:'封闭',action:'发起',need:'告知权与缓冲时间',absorb:1,pace:5},
+  manifestingGenerator:{n:'显示生产者',field:'开放包覆',action:'回应+发起',need:'回应机会与被告知',absorb:3,pace:5},
+  generator:{n:'生产者',field:'开放包覆',action:'回应',need:'被问身体想不想',absorb:3,pace:3},
+  projector:{n:'投射者',field:'专注吸纳',action:'接受邀请',need:'明确的正式邀请',absorb:4,pace:2},
+  reflector:{n:'反映者',field:'采样反射',action:'等待采样',need:'时间与稳定环境',absorb:5,pace:1},
+  unknown:{n:'还不知道',field:'通用',action:'通用',need:'清晰表达与尊重边界',absorb:2,pace:3}
+};
+const ACTION_TIP={
+  manifestor:'发起前先告知，并给对方缓冲时间',
+  manifestingGenerator:'等身体回应后再行动，行动前同步一句',
+  generator:'练习把身体的是或不是直接说出来',
+  projector:'直接说出需求，不等暗示，也不怕被拒绝',
+  reflector:'给自己时间沉淀，并给对方一个回访日期',
+  unknown:'清晰表达、尊重边界，不预设对方反应'
+};
+const INITIATORS=['manifestor','manifestingGenerator'];
+const WAITERS=['projector','reflector'];
+const INVITEES=['projector','reflector'];
+const FALLBACK=[
+  {tag:'通用原则',point:'双方都没有需要先处理的场差异，但亲密里的默认假设最容易积累误解。',fix:'每周一次十分钟，只说自己的感受，不给对方打分。'},
+  {tag:'边界确认',point:'再契合的组合也会有节奏不同步的时候，沉默容易被当成同意。',fix:'任何一次说不，都当作完整答案，不追问理由。'},
+  {tag:'定期回看',point:'相处模式会随时间变化，一次分析不能管一辈子。',fix:'每月回看一次：哪次舒服、哪次勉强，各自说一句。'}
+];
+
+/* 21 组中的 8 组高频精修；其余由规则引擎生成 */
+const COMPAT_FINE={
+  'generator|manifestor':{
+    title:'显示者 × 生产者：冲锋与包容',
+    intro:'封闭场自己消化情绪、发起快；开放包覆场会吸收冲击，再用身体回应决定要不要跟上。',
+    risks:['告知缺口','回应缺口','独处误读'],
+    blocks:[
+      {point:'A 直接推进不告知，B 感到被推着走，身体说不却说不出来',fix:'A 发起前固定说一句"我想靠近你，给你时间"；B 把说不视为完整回答'},
+      {point:'B 习惯等被问，A 把沉默当成同意',fix:'A 每次都问"你身体想不想"，并在得到回应前停住'},
+      {point:'冲突后 A 需要独处，B 把独处读成冷淡',fix:'A 明说"我需要 30 分钟回血，不是针对你"；B 不追着问'}
+    ],
+    deal:'我发起前会告诉你；你不用马上答应，我会等你身体的回答；我需要独处时会说清楚。',
+    aDo:'每一次发起前都告知，别让对方猜。',bDo:'练习把"不"说出口，沉默不等于同意。'
+  },
+  'generator|projector':{
+    title:'生产者 × 投射者：回应与邀请',
+    intro:'开放包覆场等身体回应，专注吸纳场等明确邀请——两个人都在等一个信号，容易一起停在原地。',
+    risks:['邀请缺口','情绪吸收','节奏差'],
+    blocks:[
+      {point:'投射者等被邀请，生产者以为"没被问就是不想"',fix:'生产者用具体句式邀请："我想和你聊聊我们，你愿意吗？"'},
+      {point:'双方都开放，一方情绪低落时另一方容易跟着低落，分不清是谁的',fix:'各自问一句"这是我的感受，还是照到对方的"，睡前各自回血十分钟'},
+      {point:'生产者说"随便"时，投射者接收到的是模糊信号，不敢再进一步',fix:'生产者给出身体的是或否，不用模糊词；投射者确认后再深入'}
+    ],
+    deal:'我们不用暗示；邀请要说出来，回应要说的是或不是；情绪低落时先分清是谁的。',
+    aDo:'把"想不想"直接说出来，不给模糊答案。',bDo:'练习主动邀请，把需求说出口而不是等被看见。'
+  },
+  'manifestor|projector':{
+    title:'显示者 × 投射者：告知与被邀请',
+    intro:'封闭发起场遇上专注吸纳场——A 的推进如果不经过告知，会被 B 感受为压迫；B 的等待又容易被 A 读成冷淡。',
+    risks:['告知缺口','邀请缺口','吸收过度'],
+    blocks:[
+      {point:'A 直接发起，B 还没准备好，身体先紧起来',fix:'A 提前一句"我打算…，你如果有别的想法可以直接说"'},
+      {point:'B 等正式邀请，A 以为陪伴就是邀请',fix:'约定一个开启句式，由 A 明确说出，B 不用猜'},
+      {point:'B 吸收 A 的情绪状态，却以为是自己的',fix:'B 每天留一段独处，问"刚才那份情绪是谁的"'}
+    ],
+    deal:'我发起前会告知；我会给你明确的邀请；你也可以直接拒绝，不用照顾我的面子。',
+    aDo:'发起前告知，邀请要说成完整句子。',bDo:'被邀请后给一个明确答复，拒绝也要说出口。'
+  },
+  'manifestor|manifestor':{
+    title:'显示者 × 显示者：两个封闭场',
+    intro:'两个封闭能量场都习惯自己发起、自己消化，谁也不天然等对方——撞到一起时冲突来得快，但也最容易各自冷静。',
+    risks:['双发起冲突','独处误读','告知缺失'],
+    blocks:[
+      {point:'两人都想主导，同一件事各做各的',fix:'约定轮换发起：这周 A 定安排，下周 B 定'},
+      {point:'各自需要独处回血，另一方以为是拒绝',fix:'独处前说一句"我需要独处半小时，不是针对你"'},
+      {point:'都不主动告知细节，对方只能猜',fix:'把告知当固定动作，哪怕只是"我等下要忙"' }
+    ],
+    deal:'我们轮流发起；独处要说清楚；不用猜对方在想什么。',
+    aDo:'这周由你发起，但先告知。',bDo:'接受轮换，听到告知后给一句确认。'
+  },
+  'generator|generator':{
+    title:'生产者 × 生产者：两个回应场',
+    intro:'两个开放包覆场互相吸纳，气氛好时很贴，气氛差时情绪会加倍——问题往往不是谁做错，而是谁都没有先问。',
+    risks:['情绪共振','回应缺失','边界模糊'],
+    blocks:[
+      {point:'一方情绪低落，另一方跟着低落，越聊越沉',fix:'约定"谁先低谁先说"，另一方只听不接情绪，陪十分钟就好'},
+      {point:'两人都不主动发起，等对方先开口',fix:'轮流提问："你身体想不想"，每天至少一次'},
+      {point:'说不之后又迎合，事后双方都委屈',fix:'说不就是不说，事后不补一句"其实也可以"'}
+    ],
+    deal:'谁低谁先说；每天问一次身体的想不想；说不之后不反悔迎合。',
+    aDo:'先说自己的身体感受，不等对方猜。',bDo:'对方说不时接住，不追加劝说。'
+  },
+  'manifestingGenerator|reflector':{
+    title:'显示生产者 MG × 反映者：快与慢的错配',
+    intro:'MG 回应后立刻行动、节奏最快；反映者采样反射、需要 28 天沉淀——这是所有组合里最需要约定节奏的一对。',
+    risks:['节奏差','告知缺口','镜子效应'],
+    blocks:[
+      {point:'MG 一周推进三次，反映者还在采样，感到被追赶',fix:'MG 每推进一次就停三天，等对方回音；约定一个明确的回访日期'},
+      {point:'MG 忘了告知就行动，反映者被冲击后沉默',fix:'MG 行动前固定同步一句；反映者把沉默换成"我需要几天"'},
+      {point:'反映者反射 MG 的情绪，误以为"这就是我的感觉"',fix:'记录一句话："这是我一人的感受，还是照到对方的？"'}
+    ],
+    deal:'我快的时候会等你；我需要时间的时候不是拒绝你；我们约定回访日期。',
+    aDo:'放慢半拍，行动前告知，并给对方回访时间。',bDo:'把需要时间说出口，不要只用沉默表达。'
+  },
+  'projector|projector':{
+    title:'投射者 × 投射者：两个都在等邀请',
+    intro:'两个专注吸纳场都在等对方先看见自己——没有明确的邀请机制，关系容易停在浅层；两个人又都把拒绝往自己身上揽。',
+    risks:['双等待僵局','情绪吸收','拒绝内化'],
+    blocks:[
+      {point:'双方都等对方先邀请，关系停滞',fix:'约定轮流发起：这周 A 邀请，下周 B 邀请，不用猜'},
+      {point:'双方都吸收对方情绪，谁也不先说"我不舒服"',fix:'每周固定十分钟"说感受"，用句式"我这周感到…"'},
+      {point:'被拒绝时投射者容易自我怀疑',fix:'把"不"定义为"这次不"，不是"你不好"'}
+    ],
+    deal:'我们轮流邀请，不用猜；拒绝了也要说谢谢你说出来。',
+    aDo:'这周由你主动邀请一次。',bDo:'被邀请后给明确答复，拒绝时不自我贬低。'
+  },
+  'reflector|reflector':{
+    title:'反映者 × 反映者：两个采样场',
+    intro:'两个采样反射场会互相照见，也互相放大——感受来得很强，但都未必是自己的；最重要的不是推进，而是留出沉淀时间。',
+    risks:['镜子效应','节奏差','环境依赖'],
+    blocks:[
+      {point:'一方情绪起伏，另一方立刻跟着起伏，分不清源头',fix:'各自记录三天："这份情绪是我自己的，还是照到对方的？"'},
+      {point:'两人都等对方先定义关系，长期悬着',fix:'约定一个满 28 天的谈话日期，只在那次谈结论'},
+      {point:'环境一变，两个人的状态都跟着变',fix:'重要对话固定在同一场所、同一时段，减少变量'}
+    ],
+    deal:'我们不在情绪高峰下结论；二十八天后一起回看；重要对话固定在同一个地方。',
+    aDo:'给一个满二十八天的回访日期，不提前拍板。',bDo:'每次先问"这是我的感受，还是照到对方的"。'
+  }
+};
+
+/* 规则引擎：按场属性生成卡点，保证任意组合至少 3 条 */
+function compatRule(a,b){
+  const A=FIELD_ATTRS[a]||FIELD_ATTRS.unknown, B=FIELD_ATTRS[b]||FIELD_ATTRS.unknown;
+  const out=[];
+  const closed=A.field==='封闭'||B.field==='封闭';
+  const openBoth=A.field!=='封闭'&&B.field!=='封闭'&&a!=='unknown'&&b!=='unknown';
+  if(closed&&openBoth===false&&A.field!==B.field){
+    out.push({tag:'场互补',point:'一方封闭场自己消化，一方开放场容易吸收对方的情绪，推进会被放大成压力。',fix:'封闭方发起前先告知；开放方分清"我吸收到的是不是我的"。'});
+  }
+  if(A.field==='开放包覆'&&B.field==='开放包覆'){
+    out.push({tag:'情绪共振',point:'双方都开放，容易互相放大情绪，谁也说不清低落是从哪来的。',fix:'每天各自留十分钟独处回到自己，再回来谈。'});
+  }
+  if(A.field==='封闭'&&B.field==='封闭'){
+    out.push({tag:'双发起冲突',point:'两个封闭场都习惯自己发起，撞到一起谁也不退。',fix:'约定轮换发起：这周 A 定，下周 B 定。'});
+  }
+  if(INITIATORS.includes(a)&&INITIATORS.includes(b)){
+    out.push({tag:'发起权冲突',point:'双方都会主动推进，容易同时发起又同时觉得对方没等自己。',fix:'约定发起顺序，并保留一句"我现在想推进，你跟上吗"。'});
+  }
+  if(WAITERS.includes(a)&&WAITERS.includes(b)){
+    out.push({tag:'双等待僵局',point:'双方都在等邀请或等沉淀，关系容易停在浅层。',fix:'设一个固定开启仪式，轮流发出明确邀请。'});
+  }
+  if(INVITEES.includes(a)!==INVITEES.includes(b)){
+    out.push({tag:'邀请缺口',point:'一方需要被正式邀请，另一方以为陪伴就是邀请，于是双方都在等。',fix:'用具体句式邀请："我想和你聊我们，你愿意吗？"'});
+  }
+  if((INITIATORS.includes(a)&&INVITEES.includes(b))||(INITIATORS.includes(b)&&INVITEES.includes(a))){
+    out.push({tag:'告知缺口',point:'发起方如果不提前告知，接收方会把推进感受成压迫。',fix:'发起前固定一句同步；接收方可以说"我需要一点时间"。'});
+  }
+  if(Math.abs(A.pace-B.pace)>=3){
+    out.push({tag:'节奏差',point:'一方节奏快、一方需要长时间沉淀，容易一方走完三轮另一方还没开始。',fix:'快方每次推进后停三天；慢方给一个明确的回访日期。'});
+  }
+  return out;
+}
+
+function compatInfo(a,b){
+  const A=FIELD_ATTRS[a]||FIELD_ATTRS.unknown, B=FIELD_ATTRS[b]||FIELD_ATTRS.unknown;
+  const key=[a,b].sort().join('|');
+  if(COMPAT_FINE[key]) return {key, fine:true, ...COMPAT_FINE[key]};
+  const rules=compatRule(a,b);
+  const blocks=[];
+  rules.forEach(r=>{if(blocks.length<3) blocks.push(r);});
+  let fi=0;
+  while(blocks.length<3){blocks.push(FALLBACK[fi++%FALLBACK.length]);}
+  const tags=[];
+  rules.forEach(r=>{if(!tags.includes(r.tag)) tags.push(r.tag);});
+  if(!tags.length) tags.push('通用原则');
+  return {
+    key, fine:false,
+    title:A.n+' × '+B.n,
+    intro:'场：'+A.field+' × '+B.field+'；行动：'+A.action+' × '+B.action+'。'+A.n+'需要'+A.need+'，'+B.n+'需要'+B.need+'。',
+    risks:tags.slice(0,3),
+    blocks,
+    deal:'我发起前会告知；邀请要说出来；说不就是完整的答案，我们不互相猜。',
+    aDo:ACTION_TIP[a]||ACTION_TIP.unknown,
+    bDo:ACTION_TIP[b]||ACTION_TIP.unknown
+  };
+}
+
+function fieldSVG(a,b){
+  const A=FIELD_ATTRS[a]||FIELD_ATTRS.unknown, B=FIELD_ATTRS[b]||FIELD_ATTRS.unknown;
+  const da=A.field==='封闭'?'':' stroke-dasharray="5 4"';
+  const db=B.field==='封闭'?'':' stroke-dasharray="5 4"';
+  const ab=v=>v<=1?'低':v===2?'中低':v===3?'中':v===4?'高':'极高';
+  return '<div class="field-svg"><svg width="360" height="150" viewBox="0 0 360 150">'+
+    '<defs><marker id="v4ar" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#C4956A"/></marker></defs>'+
+    '<circle cx="88" cy="62" r="40" fill="#FBF3E4" stroke="#8A5A3B" stroke-width="2'+da+'"/>'+
+    '<circle cx="272" cy="62" r="40" fill="#FBF3E4" stroke="#8A5A3B" stroke-width="2'+db+'"/>'+
+    '<text x="88" y="60" text-anchor="middle" font-size="12" fill="#3A2E24">'+A.n+'</text>'+
+    '<text x="88" y="76" text-anchor="middle" font-size="10" fill="#8A7862">'+A.field+'</text>'+
+    '<text x="272" y="60" text-anchor="middle" font-size="12" fill="#3A2E24">'+B.n+'</text>'+
+    '<text x="272" y="76" text-anchor="middle" font-size="10" fill="#8A7862">'+B.field+'</text>'+
+    '<path d="M136 62 L220 62" stroke="#C4956A" stroke-width="2" marker-end="url(#v4ar)"/>'+
+    '<text x="180" y="48" text-anchor="middle" font-size="10" fill="#8A7862">影响力</text>'+
+    '<text x="88" y="126" text-anchor="middle" font-size="10" fill="#8A7862">吸收度 '+ab(A.absorb)+'</text>'+
+    '<text x="272" y="126" text-anchor="middle" font-size="10" fill="#8A7862">吸收度 '+ab(B.absorb)+'</text>'+
+    '</svg></div>';
+}
+
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));}
+
+function radarSVG(vals){
+  const cx=110,cy=105,r=78,n=6;
+  const pt=(idx,rad)=>{
+    const a=-Math.PI/2+idx*2*Math.PI/n;
+    return [cx+Math.cos(a)*rad, cy+Math.sin(a)*rad];
+  };
+  let grid='';
+  for(let ring=1;ring<=5;ring++){
+    const rr=r*ring/5;
+    const pts=Array.from({length:n},(_,i)=>pt(i,rr).join(',')).join(' ');
+    grid+='<polygon points="'+pts+'" fill="none" stroke="#DCC9AE" stroke-width="0.7"/>';
+  }
+  for(let i=0;i<n;i++){
+    const p=pt(i,r);
+    grid+='<line x1="'+cx+'" y1="'+cy+'" x2="'+p[0]+'" y2="'+p[1]+'" stroke="#DCC9AE" stroke-width="0.7"/>';
+  }
+  const dataPts=vals.map((v,i)=>pt(i,r*v/5).join(',')).join(' ');
+  grid+='<polygon points="'+dataPts+'" fill="rgba(212,168,67,.3)" stroke="#C4956A" stroke-width="1.8"/>';
+  vals.forEach((v,i)=>{
+    const p=pt(i,r*v/5);
+    grid+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="3" fill="#C4956A"/>';
+  });
+  const labels=['欲望','唤醒','润滑','高潮','满意','舒适'];
+  labels.forEach((l,i)=>{
+    const p=pt(i,r+18);
+    grid+='<text x="'+p[0]+'" y="'+p[1]+'" text-anchor="middle" dominant-baseline="central" font-size="11" fill="#8A7862">'+l+'</text>';
+  });
+  return '<div class="radar-wrap"><svg width="220" height="210" viewBox="0 0 220 210">'+grid+'</svg></div>';
+}
+
+function iiefLevel(total){
+  if(total>=22) return ['正常范围','var(--green)'];
+  if(total>=17) return ['轻度勃起功能困扰','#B08428'];
+  if(total>=12) return ['轻中度困扰','#B08428'];
+  if(total>=8) return ['中度困扰','var(--red)'];
+  return ['重度困扰，建议尽快就诊','var(--red)'];
+}
+function fsfiLevel(total){
+  if(total>=26) return ['性功能状态良好','var(--green)'];
+  if(total>=20) return ['轻度困扰','#B08428'];
+  if(total>=14) return ['中度困扰','#B08428'];
+  return ['较明显困扰，建议就诊','var(--red)'];
+}
+
+function typeAdvice(typeKey,scoreLevel,isMale){
+  const t=TYPES[typeKey]||TYPES.unknown;
+  const base={
+    manifestor:{
+      insight:'你的能量是主动发起型。亲密里最容易踩的坑是"我觉得该说清楚了"——但对方需要时间消化。',
+      script:'我想跟你说一件关于我们亲密关系的事，给你一点时间，我们明晚聊。我的需求是：______。这不是要求你马上回答，只是先让你知道。',
+      tips:['先告知，别期待对方猜','给对方缓冲时间，不要当场要答案','你的封闭能量场需要独处回血，别把亲密当耗电']
+    },
+    manifestingGenerator:{
+      insight:'你的能量是"回应后快速行动"型（显示生产者 MG）。你既需要身体的"嗯"，又有发起的冲动——最容易踩的坑是跳步：身体回应了就直接做，忘了告知，对方会觉得被推着走。',
+      script:'我身体很想靠近你（这是真的回应），我想告诉你我接下来会怎么做，你跟着自己的节奏就好，不用配合我的速度。',
+      tips:['先等身体真实回应，再快速行动，别用头脑发起','决定后务必告知一句，给对方同步的机会','你节奏快，亲密里主动放慢半拍，让对方跟上']
+    },
+    generator:{
+      insight:'你的能量是回应型。亲密里最重要的不是"主动推进"，而是等身体给出真实的"嗯"或"不"。',
+      script:'我现在想靠近你，你身体的感觉是什么？不用想太多，就那个瞬间的"想"或"不想"。我听你的。',
+      tips:['用身体信号判断，不用头脑分析','对方说"不"时，真正接住它','你的开放能量场容易被对方情绪盖过，事后留时间回到自己']
+    },
+    projector:{
+      insight:'你的能量是吸纳型。亲密里你常觉得"我不该主动"，于是等到对方邀请才参与——这会让你错过表达需求。',
+      script:'我想被你邀请进我们更亲密的空间。如果你也愿意，我希望我们可以______。你先说，我在听。',
+      tips:['练习直接说出需求，不靠暗示','等被邀请再深入，但不要等不到就沉默','你的能量场容易吸收对方情绪，注意分清"我的"和"TA的"']
+    },
+    reflector:{
+      insight:'你的能量是采样型。亲密里的感受可能需要几天甚至一个月亮周期才沉淀清楚，不必急着定义。',
+      script:'这次亲密之后，我想留几天感受一下。我可能会在几天后跟你说我的真实体会，到时候我们再聊。',
+      tips:['不在情绪高峰下结论','给自己 28 天观察周期','环境对你会放大影响，先照顾好安全感']
+    },
+    unknown:{
+      insight:'你还没确定能量类型，我们按普适原则给建议——清晰表达、尊重边界、不预设对方反应。',
+      script:'我想跟你聊一下我们之间的亲密感受。我想说的是______。你怎么想都可以，我们先听彼此的。',
+      tips:['表达事实和感受，不评判对方','任何"不"都需要被完整尊重','有困扰时优先就医或求助专业人士']
+    }
+  };
+  return base[typeKey]||base.unknown;
+}
+
+function genReport(){
+  const t = TYPES[state.type]||TYPES.unknown;
+  let total=0, level='', color='';
+  let vals=[];
+  if(state.gender==='male'){
+    total = IIEF.reduce((sum,_,i)=>sum+(state.answers[i]||0),0);
+    [level,color]=iiefLevel(total);
+  }else{
+    vals = FSFI.map((_,i)=>state.fsfi[i]||0);
+    total = vals.reduce((a,b)=>a+b,0);
+    [level,color]=fsfiLevel(total);
+  }
+  const adv=typeAdvice(state.type,total,state.gender==='male');
+  document.getElementById('reportLead').innerHTML='基于你的 <strong style="color:var(--gold)">'+t.n+'（'+t.s+'）</strong> 和自评结果，以下是定制建议。';
+  document.getElementById('scoreBox').innerHTML=
+    '<div class="score-card"><div class="v">'+total+'</div><div class="l">总分</div><div class="lv" style="color:'+color+'">'+level+'</div></div>'+
+    '<div class="score-card"><div class="v" style="font-size:19px;padding-top:9px">'+t.n+'</div><div class="l">能量类型</div><div class="lv" style="color:var(--gold)">'+t.s+'</div></div>'+
+    (state.gender==='female'?'<div class="score-card"><div class="v" style="font-size:19px;padding-top:9px">6 维</div><div class="l">FSFI 简版</div><div class="lv" style="color:var(--muted)">已生成雷达图</div></div>':'' );
+
+  let html='';
+  if(state.gender==='female') html+=radarSVG(vals);
+  html+='<div class="advice"><h3><span class="dot"></span>你的能量模式洞察</h3><p style="font-size:13.5px">'+adv.insight+'</p></div>';
+  html+='<div class="advice"><h3><span class="dot"></span>可以直接用的话术</h3><div class="script">"'+adv.script+'"</div></div>';
+  html+='<div class="advice"><h3><span class="dot"></span>三条行动建议</h3><ul>'+adv.tips.map(x=>'<li>'+x+'</li>').join('')+'</ul></div>';
+
+  const needCare = state.gender==='male'? total<17 : total<20;
+  if(needCare){
+    html+='<div class="warnbox"><strong>建议就医信号：</strong>你的自评提示可能存在功能困扰。量表结果不能替代医生诊断，请到正规医院男科/泌尿外科或妇科做专业评估。持续超过 3 个月、伴随疼痛或影响关系时，尤其不要拖。</div>';
+  }
+  html+='<div class="notice" style="margin-bottom:0"><strong>边界提醒：</strong>以上建议基于自我报告，仅用于沟通与自我觉察。若关系中存在胁迫、操控或任何非自愿行为，请停止使用技巧类建议，优先保护自己——可点击页面底部守护提示或拨打 12356。</div>';
+  document.getElementById('reportBody').innerHTML=html;
+}
+
+/* ===== V4 · 渲染与交互 ===== */
+function renderPickGrid(id,obj,sel,cb,useField){
+  const el=document.getElementById(id);
+  if(!el) return;
+  el.innerHTML=Object.keys(obj).map(k=>{
+    const o=obj[k];
+    const sub=useField?(o.field+' · '+o.action):o.e;
+    return '<div class="pick'+(sel===k?' sel':'')+'" onclick="'+cb+'(\''+k+'\')"><b>'+o.n+'</b> · '+sub+'</div>';
+  }).join('');
+}
+function pickAuth(k){state.auth=k;state.signals={};state.cycle='';save();renderAuthority();}
+function pickScene(k){state.scene=k;save();renderAuthority();}
+function pickSignal(k,v){state.signals[k]=v;save();}
+function renderSignals(){
+  const s=state.signals||{};
+  const SS='padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--white);color:var(--ink);font-family:inherit;font-size:13px;margin:2px 0 7px';
+  const sel=(id,opts,cur)=>'<select style="'+SS+'" onchange="pickSignal(\''+id+'\',this.value)">'+
+    opts.map(o=>'<option value="'+o[0]+'"'+(cur===o[0]?' selected':'')+'>'+o[1]+'</option>').join('')+'</select>';
+  let h='<div style="font-size:12.5px;color:var(--muted)">此刻情绪</div>'+
+    sel('clarity',[['','请选择'],['clear','清明 · 平稳'],['muddy','浑浊 · 高峰或低谷'],['unsure','不确定']],s.clarity)+
+    '<div style="font-size:12.5px;color:var(--muted)">身体的第一反应</div>'+
+    sel('body',[['','请选择'],['yes','有"想"'],['no','有"不想"'],['none','无感']],s.body)+
+    '<div style="font-size:12.5px;color:var(--muted)">场所与对方状态</div>'+
+    sel('place',[['','请选择'],['ok','合适'],['bad','不合适 / 不安全'],['unsure','不确定']],s.place);
+  if(state.auth==='lunar'){
+    h+='<div style="font-size:12.5px;color:var(--muted);margin-top:6px">是否已满 28 天并问过可信任的人？</div>'+
+      '<select style="'+SS+'" onchange="state.cycle=this.value;save()">'+
+      [['','请选择'],['yes','是 · 已完成采样'],['no','还没有']].map(o=>'<option value="'+o[0]+'"'+(state.cycle===o[0]?' selected':'')+'>'+o[1]+'</option>').join('')+'</select>';
+  }
+  document.getElementById('signalBox').innerHTML=h;
+}
+function renderAuthority(){
+  renderPickGrid('authGrid',AUTHORITIES,state.auth,'pickAuth');
+  renderPickGrid('sceneGrid',SCENES,state.scene,'pickScene');
+  renderSignals();
+}
+function scoreSummary(){
+  let total=0,level='';
+  if(state.gender==='male'){total=IIEF.reduce((sum,_,i)=>sum+(state.answers[i]||0),0);[level]=iiefLevel(total);}
+  else{const vals=FSFI.map((_,i)=>state.fsfi[i]||0);total=vals.reduce((a,b)=>a+b,0);[level]=fsfiLevel(total);}
+  return {total,level};
+}
+function renderDecision(){
+  const out=document.getElementById('decisionOut');
+  if(!state.auth){out.innerHTML='<div class="notice">请先选择你的内在权威。</div>';return;}
+  const sig={...(state.signals||{}),cycle:state.cycle};
+  const r=decide(state.auth,sig);
+  if(r.v==='GUARD'){
+    document.getElementById('guardian').classList.add('show');
+    out.innerHTML='<div class="warnbox" style="margin-bottom:0"><strong>环境不合适 / 不安全：</strong>这不是沟通技巧能解决的问题。请先确保自身安全，点击页面顶部的守护帮助，或拨打 12356。</div>';
+    return;
+  }
+  const a=AUTHORITIES[state.auth], sc=SCENES[state.scene]||SCENES.s1;
+  const score=scoreSummary();
+  const severe=/就诊|重度|明显/.test(score.level);
+  const vm={GO:['v-go','GO · 可以推进'],WAIT:['v-wait','WAIT · 先等确认'],NO:['v-no','不 · 这次不要']}[r.v];
+  const basisMap={
+    emotional:'情绪型权威不在高峰或低谷拍板。'+(sig.clarity==='clear'?'此刻清明，可以用这次回应做判断。':'此刻尚不清明，先不决定。'),
+    sacral:'荐骨型以身体回应为准。'+(sig.body==='yes'?'身体说"想"。':sig.body==='no'?'身体说"不想"。':'无感即不是，先放着。'),
+    splenic:'直觉型只认当下第一反应。'+(sig.body==='yes'?'抓住了这个反应。':sig.body==='no'?'第一反应是"不"。':'反应已过，放弃这一次。'),
+    ego:'自我型看承诺能否兑现。'+(sig.body==='yes'&&sig.clarity==='clear'?'你确信明天仍愿意。':'现在还不能保证兑现。'),
+    environment:'环境型需要场所与氛围都合适。'+(sig.place==='ok'?'当前环境合适。':'当前环境尚未确认。'),
+    lunar:'无权威需要时间沉淀与外部确认。'+(sig.cycle==='yes'?'已满 28 天并问过可信任的人。':'周期或外部反馈还不完整。')
+  };
+  const crossMap={
+    emotional:'自评分数会被情绪状态放大，不能当成长期定论。',
+    sacral:'分数只是功能指标，身体的回答决定要不要推进。',
+    splenic:'分数说明能力状态，直觉决定这一次要不要。',
+    ego:'能否说到做到，比分数更能预测满意度。',
+    environment:'分数说明能力，不说明此刻是否安全放松。',
+    lunar:'功能指标正常与否，都不替代你自己的 28 天采样。'
+  };
+  const stepsMap={
+    emotional:['今晚先不表态，只说"我想想，明天回你"','明天情绪平稳时重问自己"还愿意吗"，只记第一个念头','连续两天清明时都愿意，再按话术沟通'],
+    sacral:['闭眼复述这件事，观察身体第一反应','有"嗯哼"再推进；"嗯"或没感觉都当作不','回应之后给对方一句同步，不让对方猜'],
+    splenic:['抓住听到这件事那一刻的第一反应','过了三秒还没感觉，这次就放下，不制造','决定后立刻行动，不再反复问别人'],
+    ego:['先问自己"明天还愿意兑现吗"','能兑现才说出口，说出口就做到','把承诺说具体：做什么、什么时候'],
+    environment:['检查场所、氛围、对方状态是否合适','不合适就换场景，不在当下推进','到了对的地方再重新问自己一次'],
+    lunar:['先记录感受，暂不表态','找一位可信任的人聊过，听完整反馈','满 28 天再回看，仍不确定就继续采样']
+  };
+  let steps=stepsMap[state.auth].slice();
+  if(r.v==='WAIT') steps[2]='到回访时间（'+sc.review+'）再回来生成一次，用当时的感受重新判断。';
+  if(r.v==='NO') steps=['明确说"不"，不必过度解释','不补偿、不迎合，也不事后反悔','若对方继续施压，使用守护模式寻求帮助'];
+  const script=r.v==='GO'?(sc.base+a.tone):r.v==='WAIT'?'我想认真回应你，但此刻我还不能确定，给我一点时间，我会回来跟你说清楚。':'谢谢你告诉我。这次我想先不，希望你能尊重。';
+  let html='<div class="dcard"><h3><span class="dot"></span>决策卡 · '+a.n+' × '+sc.n+'</h3>';
+  html+='<span class="verdict '+vm[0]+'">'+vm[1]+'</span>';
+  html+='<div class="basis"><strong>判定依据：</strong>'+escapeHtml(basisMap[state.auth])+'</div>';
+  html+='<div class="basis"><strong>与自评交叉：</strong>'+escapeHtml(crossMap[state.auth])+'（你的自评：'+score.total+' 分，'+score.level+'）</div>';
+  if(severe) html+='<div class="warnbox"><strong>优先事项：</strong>自评提示可能存在功能困扰，请优先到正规医院就诊。以下人类图建议仅用于沟通与自我觉察，不能替代医学判断。</div>';
+  html+='<ol class="steps3">'+steps.map(x=>'<li>'+escapeHtml(x)+'</li>').join('')+'</ol>';
+  html+='<div class="script">"'+escapeHtml(script)+'"</div>';
+  html+='<div class="review">⏰ 回来看的时间：'+escapeHtml(state.auth==='lunar'?'28 天后 · 问过可信任的人之后':sc.review)+'</div>';
+  html+='<div class="disclaimer">⚠️ 人类图内容为自我觉察框架，非医学结论。任何胁迫、操控或非自愿情境请优先保护自己并拨打 12356。</div>';
+  html+='</div>';
+  out.innerHTML=html;
+}
+function pickFieldA(k){state.fieldA=k;save();renderCompat();}
+function pickFieldB(k){state.fieldB=k;save();renderCompat();}
+function renderCompat(){
+  renderPickGrid('fieldA',FIELD_ATTRS,state.fieldA,'pickFieldA',true);
+  renderPickGrid('fieldB',FIELD_ATTRS,state.fieldB,'pickFieldB',true);
+  const out=document.getElementById('compatOut');
+  if(!state.fieldA||!state.fieldB){
+    out.innerHTML='<div class="notice" style="margin-bottom:0">请分别选择 A 方与 B 方的能量类型。</div>';
+    return;
+  }
+  const info=compatInfo(state.fieldA,state.fieldB);
+  let html='<div style="font-size:15px;font-weight:700;color:var(--brown);margin-top:18px">'+escapeHtml(info.title)+(info.fine?' <span style="font-size:11px;color:var(--gold)">精修文案</span>':'')+'</div>';
+  html+=fieldSVG(state.fieldA,state.fieldB);
+  html+='<div class="compat-hd">'+escapeHtml(info.intro)+'</div>';
+  html+='<div class="risk-tags">'+info.risks.map(r=>'<span>'+escapeHtml(r)+'</span>').join('')+'</div>';
+  info.blocks.forEach((b,i)=>{
+    html+='<div class="blocker"><b>卡点 '+(i+1)+'：'+escapeHtml(b.point)+'</b><br><span style="color:var(--green)">破法：</span>'+escapeHtml(b.fix)+'</div>';
+  });
+  html+='<div class="duo"><div class="duodiv"><div class="t">A 方要做的</div>'+escapeHtml(info.aDo)+'</div>'+
+        '<div class="duodiv"><div class="t">B 方要做的</div>'+escapeHtml(info.bDo)+'</div></div>';
+  html+='<div class="deal">我们的相处约定："'+escapeHtml(info.deal)+'"</div>';
+  html+='<div class="btn-row"><button class="btn ghost" onclick="copyDeal()">复制相处约定</button></div><div id="copyTip" style="font-size:12px;color:var(--muted);margin-top:6px"></div>';
+  html+='<div class="notice" style="margin-bottom:0"><strong>边界：</strong>这是自我觉察工具，不是匹配度评分，也不预测关系成败。若关系中存在胁迫、操控或非自愿行为，请优先保护自己并拨打 12356。</div>';
+  out.innerHTML=html;
+}
+function copyDeal(){
+  const d=compatInfo(state.fieldA,state.fieldB).deal;
+  try{navigator.clipboard.writeText(d);document.getElementById('copyTip').textContent='已复制到剪贴板';}
+  catch(e){document.getElementById('copyTip').textContent='复制失败，请手动选取约定文字';}
+}
+
+function resetAll(){
+  if(!confirm('确定清空所有答题记录？此操作不可恢复。')) return;
+  state={type:'',gender:'male',answers:{},fsfi:{},auth:'',scene:'s1',signals:{},cycle:'',fieldA:'',fieldB:''};
+  save();
+  document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active',t.dataset.g==='male'));
+  renderTypes();renderQuestions();go(1);
+}
+
+document.querySelectorAll('.tab').forEach(tab=>{
+  tab.addEventListener('click',()=>{
+    state.gender=tab.dataset.g;
+    document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+    tab.classList.add('active');
+    save();renderQuestions();
+  });
+});
+document.querySelectorAll('.step').forEach(s=>{
+  s.addEventListener('click',()=>go(parseInt(s.dataset.s)));
+});
+
+const RISK=['操控','贬低','侮辱','强迫','害怕','恐惧','暴力','被迫','不敢','虐待','疼痛','出血'];
+document.addEventListener('input',e=>{
+  const v=(e.target.value||'');
+  if(RISK.some(k=>v.includes(k))) document.getElementById('guardian').classList.add('show');
+});
+
+document.getElementById('verBadge').textContent=VERSION;
+document.getElementById('footVer').textContent='亲密能量教练 · '+VERSION;
+renderTypes();
+renderAuthority();
+renderCompat();
+if(state.gender==='female') document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active',t.dataset.g==='female'));
+renderQuestions();
+</script>
+</body>
+</html>
