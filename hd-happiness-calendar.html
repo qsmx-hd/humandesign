@@ -1,0 +1,1253 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B672C">
+<meta name="description" content="幸福行动家：按月份与日期整理的中英文幸福行动日历，共 365 条可搜索、可标记、可切换年份的行动建议。">
+<title>幸福行动家 · 中英文行动日历</title>
+<!--
+VERSION = "V5"
+CHANGELOG
+V1 2026-12-02 初版：建立响应式单文件网页；复刻 Action for Happiness 日历视觉语言；接入 365 条中英文行动；支持月份导航、双语切换、搜索、今日行动、完成标记与打印。
+V2 2026-12-02 改版：新增 2026–2045 年份切换（同一套 365 条行动按日期跨年复用，闰日单独处理）；新增 ICS 日历导出（全年/本月）；新增每日打卡统计（完成数、当前/最长连续、完成率、年度热力图、月度柱状图）；修正星期标签 Sunday-first 偏移；本地存储改为跨年统一键并迁移 V1 打卡数据；主文件更名为 hd-happiness-calendar.html，index.html 改为跳转页。
+V3 2026-12-02 微调：footer 新增版权信息「Powered By Kan Man Tang」；优化手机端热力图滚动提示与窄屏细节。
+V4 2026-12-02 修复：日历日期格点击无反应（V2 重构删除了 selectDay 函数但遗留调用，改为 renderMonth），全量点击处理器回归测试通过。
+V5 2026-12-02 调整：移除两处 section-heading 段落的 max-width 以避免自动换行；页脚改为「365 条行动建议」；导航顺序对齐正文（理念→幸福心理学→行动日历→打卡统计→来源）；新增「幸福心理学」PERMA 知识模块。
+-->
+<style>
+:root {
+  --ink: #173126;
+  --ink-soft: #40564B;
+  --muted: #6B7C72;
+  --paper: #FFFDF8;
+  --surface: #FFFFFF;
+  --surface-soft: #F7F4EC;
+  --line: #E4DED2;
+  --green: #0B672C;
+  --green-soft: #E8F3E8;
+  --gold: #F4D64C;
+  --coral: #D9234F;
+  --blue: #1D76BA;
+  --shadow-sm: 0 4px 16px rgba(23, 49, 38, .08);
+  --shadow-lg: 0 22px 60px rgba(23, 49, 38, .13);
+  --radius-sm: 12px;
+  --radius-md: 18px;
+  --radius-lg: 28px;
+  --max: 1240px;
+  --font: "Microsoft YaHei", "PingFang SC", "Hiragino Sans GB", Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: var(--font);
+  color: var(--ink);
+  background: var(--paper);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+button, input, select { font: inherit; }
+button { cursor: pointer; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(255, 253, 248, .92);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--line);
+}
+.header-inner {
+  max-width: var(--max);
+  margin: auto;
+  padding: 14px 24px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  font-weight: 800;
+  letter-spacing: .02em;
+  white-space: nowrap;
+}
+.brand-mark {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--green);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-size: 15px;
+  font-weight: 900;
+}
+.brand-text small {
+  display: block;
+  font-size: 10px;
+  letter-spacing: .16em;
+  color: var(--muted);
+  font-weight: 600;
+}
+.site-nav { display: flex; gap: 22px; margin-left: auto; }
+.site-nav a {
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+.site-nav a:hover { color: var(--green); }
+.header-cta {
+  background: var(--green);
+  color: #fff;
+  text-decoration: none;
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 82px 24px 70px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(300px, .65fr);
+  gap: 56px;
+  align-items: center;
+}
+.hero::before,
+.hero::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(2px);
+  z-index: -1;
+}
+.hero::before { width: 420px; height: 420px; background: #E8F3E8; top: -140px; right: 8%; }
+.hero::after { width: 260px; height: 260px; background: #FFF0B8; bottom: -90px; left: -60px; }
+.eyebrow {
+  margin: 0 0 18px;
+  font-size: 12px;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  font-weight: 800;
+  color: var(--green);
+}
+.hero h1 {
+  margin: 0;
+  font-size: clamp(38px, 5.2vw, 70px);
+  line-height: 1.08;
+  letter-spacing: -.03em;
+  font-weight: 900;
+}
+.hero h1 span { color: var(--coral); }
+.hero-lead {
+  max-width: 680px;
+  margin: 24px 0 0;
+  font-size: 18px;
+  color: var(--ink-soft);
+}
+.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+.btn {
+  border: 0;
+  border-radius: 999px;
+  padding: 13px 22px;
+  font-weight: 800;
+  font-size: 15px;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
+}
+.btn:hover { transform: translateY(-2px); }
+.btn-primary { background: var(--green); color: #fff; box-shadow: var(--shadow-sm); }
+.btn-secondary { background: #fff; color: var(--ink); border: 1px solid var(--line); }
+.btn-gold { background: var(--gold); color: var(--ink); }
+.stats { display: flex; flex-wrap: wrap; gap: 34px; margin-top: 42px; }
+.stat strong { display: block; font-size: 34px; line-height: 1; color: var(--green); }
+.stat span { font-size: 13px; color: var(--muted); }
+
+.today-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: 30px;
+  box-shadow: var(--shadow-lg);
+  position: relative;
+}
+.today-card::before {
+  content: "";
+  position: absolute;
+  inset: 12px -12px -12px 12px;
+  border-radius: var(--radius-lg);
+  background: var(--green-soft);
+  z-index: -1;
+}
+.today-kicker { font-size: 12px; letter-spacing: .14em; font-weight: 800; color: var(--green); }
+.today-date { margin: 10px 0 18px; font-size: 15px; color: var(--muted); }
+.today-cn { font-size: 24px; line-height: 1.35; font-weight: 800; margin: 0 0 12px; }
+.today-en { font-size: 14px; color: var(--ink-soft); margin: 0 0 22px; }
+.today-progress {
+  height: 8px;
+  border-radius: 999px;
+  background: var(--surface-soft);
+  overflow: hidden;
+  margin-bottom: 10px;
+}
+.today-progress > span { display: block; height: 100%; width: 0; background: var(--green); transition: width .3s ease; }
+.today-progress-label { font-size: 12px; color: var(--muted); }
+
+.section { max-width: var(--max); margin: 0 auto; padding: 40px 24px; }
+.section-heading { margin-bottom: 28px; }
+.section-heading h2 {
+  margin: 0 0 8px;
+  font-size: clamp(28px, 3.4vw, 42px);
+  line-height: 1.2;
+  letter-spacing: -.02em;
+}
+.section-heading p { margin: 0; color: var(--muted); }
+
+.pillars { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.pillar {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  padding: 24px;
+  box-shadow: var(--shadow-sm);
+}
+.pillar b { display: block; font-size: 18px; margin-bottom: 8px; }
+.pillar p { margin: 0; color: var(--ink-soft); font-size: 14px; }
+
+.perma-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; }
+.perma-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  padding: 20px 16px;
+  box-shadow: var(--shadow-sm);
+}
+.perma-letter {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  color: #fff;
+  font-size: 20px;
+  font-weight: 900;
+  margin-bottom: 12px;
+}
+.perma-card b { display: block; font-size: 15px; margin-bottom: 3px; }
+.perma-card small { display: block; font-size: 10px; letter-spacing: .08em; color: var(--muted); margin-bottom: 10px; }
+.perma-card p { margin: 0; font-size: 13px; color: var(--ink-soft); }
+.psych-note {
+  margin-top: 18px;
+  background: var(--green-soft);
+  border-radius: var(--radius-md);
+  padding: 18px 22px;
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+
+.calendar-section { padding-top: 24px; }
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 20px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  margin-bottom: 16px;
+}
+.month-nav { display: flex; align-items: center; gap: 12px; }
+.icon-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: #fff;
+  font-size: 18px;
+  color: var(--ink);
+}
+.icon-btn:hover { background: var(--green-soft); }
+.icon-btn.mini { width: 30px; height: 30px; font-size: 12px; }
+.month-nav h3 { margin: 0; min-width: 250px; text-align: center; font-size: 20px; }
+.controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.year-nav { display: flex; align-items: center; gap: 5px; }
+.year-select {
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 9px 10px;
+  background: #fff;
+  color: var(--green);
+  font-weight: 800;
+  font-size: 13px;
+}
+.segmented { display: inline-flex; background: var(--surface-soft); border-radius: 999px; padding: 4px; }
+.segmented button {
+  border: 0;
+  background: transparent;
+  border-radius: 999px;
+  padding: 7px 13px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--muted);
+}
+.segmented button.active { background: #fff; color: var(--green); box-shadow: var(--shadow-sm); }
+.search-input {
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 10px 16px;
+  min-width: 210px;
+  background: #fff;
+  color: var(--ink);
+}
+.small-btn {
+  border: 1px solid var(--line);
+  background: #fff;
+  border-radius: 999px;
+  padding: 10px 15px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+.small-btn:hover { border-color: var(--green); color: var(--green); }
+
+.month-tabs {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 4px 2px 14px;
+  scrollbar-width: thin;
+}
+.month-tab {
+  flex: 0 0 auto;
+  border: 0;
+  border-radius: 999px;
+  padding: 9px 15px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink-soft);
+  background: #fff;
+  border: 1px solid var(--line);
+}
+.month-tab.active { color: #fff; border-color: transparent; }
+
+.calendar-layout { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(290px, .75fr); gap: 20px; align-items: start; }
+.calendar-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: 22px;
+  box-shadow: var(--shadow-sm);
+}
+.weekdays, .calendar-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; }
+.weekdays { margin-bottom: 10px; }
+.weekday {
+  text-align: center;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .04em;
+  color: var(--muted);
+  padding: 6px 0;
+}
+.day, .blank {
+  min-height: 112px;
+  border-radius: var(--radius-sm);
+}
+.blank { background: transparent; }
+.day {
+  position: relative;
+  border: 0;
+  padding: 11px 10px;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  overflow: hidden;
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+.day:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(23,49,38,.18); }
+.day.selected { outline: 3px solid var(--ink); outline-offset: 2px; }
+.day.today::after {
+  content: "TODAY";
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  font-size: 8px;
+  font-weight: 900;
+  letter-spacing: .08em;
+  opacity: .8;
+}
+.day.done::before {
+  content: "✓";
+  position: absolute;
+  right: 9px;
+  bottom: 7px;
+  font-size: 15px;
+  font-weight: 900;
+}
+.day.leap-day { border: 2px dashed var(--gold); }
+.day-num { font-size: 19px; font-weight: 900; line-height: 1; }
+.day-snippet {
+  font-size: 11.5px;
+  line-height: 1.35;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  opacity: .95;
+}
+
+.detail-card {
+  position: sticky;
+  top: 96px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  box-shadow: var(--shadow-lg);
+}
+.detail-kicker { font-size: 12px; letter-spacing: .14em; font-weight: 800; color: var(--green); }
+.detail-day { font-size: 54px; line-height: 1; font-weight: 900; margin: 12px 0 4px; }
+.detail-theme { font-size: 13px; color: var(--muted); margin-bottom: 22px; }
+.detail-block { margin-bottom: 18px; }
+.detail-block h4 { margin: 0 0 6px; font-size: 11px; letter-spacing: .12em; color: var(--muted); text-transform: uppercase; }
+.detail-block p { margin: 0; font-size: 16px; font-weight: 600; line-height: 1.55; }
+.detail-block.en p { font-weight: 500; }
+.detail-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+.progress-line { margin-top: 22px; font-size: 13px; color: var(--muted); }
+
+.search-results {
+  margin-top: 20px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  padding: 20px;
+}
+.search-results h3 { margin: 0 0 14px; font-size: 18px; }
+.result-item {
+  width: 100%;
+  text-align: left;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: transparent;
+  padding: 12px 4px;
+  display: flex;
+  gap: 14px;
+}
+.result-item:hover { background: var(--surface-soft); }
+.result-date { flex: 0 0 74px; font-weight: 800; color: var(--green); }
+.result-text { flex: 1; }
+.result-text small { display: block; color: var(--muted); margin-top: 3px; }
+
+.stats-panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  box-shadow: var(--shadow-sm);
+}
+.kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.kpi { background: var(--surface-soft); border-radius: var(--radius-md); padding: 18px 12px; text-align: center; }
+.kpi strong { display: block; font-size: 30px; line-height: 1.1; color: var(--green); }
+.kpi span { font-size: 12px; color: var(--muted); }
+.panel-sub { margin: 26px 0 12px; font-size: 14px; font-weight: 800; color: var(--ink-soft); }
+.heat-hint { display: none; font-size: 11px; color: var(--muted); text-align: center; margin-bottom: 6px; }
+.heatmap-scroll { overflow-x: auto; padding-bottom: 6px; }
+.heat-row { display: grid; grid-template-columns: 44px repeat(31, 13px); gap: 3px; align-items: center; margin-bottom: 5px; }
+.heat-label { font-size: 11px; color: var(--muted); font-weight: 700; }
+.heat-cell { width: 13px; height: 13px; border: 0; border-radius: 4px; padding: 0; background: #EFECE3; }
+.heat-cell.done { background: var(--green); }
+.heat-cell.today { outline: 2px solid var(--coral); outline-offset: 1px; }
+.heat-cell.leap { background: var(--gold); }
+.heat-cell.void { background: transparent; }
+.heat-legend { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 10px; font-size: 11px; color: var(--muted); }
+.heat-legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -2px; margin-right: 4px; }
+.chart-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 26px; }
+.chart-row { display: flex; align-items: center; gap: 8px; font-size: 11px; }
+.chart-label { width: 30px; color: var(--muted); flex: 0 0 auto; }
+.chart-track { flex: 1; height: 10px; background: var(--surface-soft); border-radius: 999px; overflow: hidden; }
+.chart-fill { height: 100%; background: var(--green); border-radius: 999px; min-width: 0; }
+.chart-value { width: 44px; text-align: right; color: var(--ink-soft); flex: 0 0 auto; }
+
+.source-card {
+  background: var(--green-soft);
+  border-radius: var(--radius-lg);
+  padding: 30px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 24px;
+  align-items: center;
+}
+.source-card h2 { margin: 0 0 8px; font-size: 26px; }
+.source-card p { margin: 0; color: var(--ink-soft); font-size: 14px; }
+
+.site-footer { border-top: 1px solid var(--line); padding: 28px 24px 40px; text-align: center; color: var(--muted); font-size: 13px; }
+.site-footer a { color: var(--green); }
+.footer-credit {
+  display: block;
+  margin-top: 10px;
+  font-size: 12px;
+  letter-spacing: .06em;
+  color: var(--ink-soft);
+  font-weight: 700;
+}
+
+[hidden] { display: none !important; }
+
+@media (max-width: 980px) {
+  .hero { grid-template-columns: 1fr; padding-top: 54px; }
+  .today-card { max-width: 560px; }
+  .calendar-layout { grid-template-columns: 1fr; }
+  .detail-card { position: static; }
+  .pillars { grid-template-columns: 1fr; }
+  .perma-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .source-card { grid-template-columns: 1fr; }
+  .site-nav { display: none; }
+  .month-nav h3 { min-width: 190px; }
+}
+@media (max-width: 640px) {
+  .header-inner { padding: 12px 16px; }
+  .header-cta { display: none; }
+  .hero, .section { padding-left: 16px; padding-right: 16px; }
+  .hero h1 { font-size: 36px; }
+  .stats { gap: 20px; }
+  .toolbar { padding: 14px; }
+  .month-nav h3 { min-width: 150px; font-size: 17px; }
+  .calendar-card { padding: 12px; }
+  .weekdays, .calendar-grid { gap: 5px; }
+  .day, .blank { min-height: 86px; border-radius: 9px; }
+  .day { padding: 7px 6px; }
+  .day-num { font-size: 15px; }
+  .day-snippet { font-size: 9px; -webkit-line-clamp: 2; }
+  .detail-card { padding: 22px; }
+  .detail-day { font-size: 44px; }
+  .search-input { width: 100%; min-width: 0; }
+  .controls { width: 100%; }
+  .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .perma-grid { grid-template-columns: 1fr; }
+  .chart-grid { grid-template-columns: 1fr; }
+  .stats-panel { padding: 18px; }
+  .heat-hint { display: block; }
+  .icon-btn.mini { width: 38px; height: 38px; }
+  .month-tab { padding: 12px 16px; font-size: 14px; }
+}
+@media print {
+  .site-header, .hero, #about, .toolbar, .month-tabs, .detail-card, .search-results, .source-card, .site-footer, #stats { display: none !important; }
+  .calendar-section { padding: 0; }
+  .calendar-card { box-shadow: none; border: 0; padding: 0; }
+  .day { break-inside: avoid; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { scroll-behavior: auto !important; transition: none !important; }
+}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="#top">
+      <span class="brand-mark">幸</span>
+      <span class="brand-text">幸福行动家<small>HAPPIER · KINDER · TOGETHER</small></span>
+    </a>
+    <nav class="site-nav" aria-label="主导航">
+      <a href="#top">首页</a>
+      <a href="#about">理念</a>
+      <a href="#psychology">幸福心理学</a>
+      <a href="#calendar">行动日历</a>
+      <a href="#stats">打卡统计</a>
+      <a href="#source">来源</a>
+    </nav>
+    <a class="header-cta" href="#calendar">开始行动</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow">ACTION FOR HAPPINESS · 365 ACTIONS</p>
+      <h1>让我们一起行动，<br><span>更快乐 · 更友善 · 在一起</span></h1>
+      <p class="hero-lead">把 365 个小行动放进日历：每天花一点点时间，为自己、为他人、为这个世界，做一件真实可做的事。同一套行动每年循环，切换年份即可继续使用。</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#calendar">浏览今日行动</a>
+        <button class="btn btn-secondary" id="hero-random">随机给我一条</button>
+      </div>
+      <div class="stats">
+        <div class="stat"><strong>365</strong><span>条行动建议</span></div>
+        <div class="stat"><strong>12</strong><span>个月份主题</span></div>
+        <div class="stat"><strong>中英</strong><span>双语对照</span></div>
+      </div>
+    </div>
+    <aside class="today-card" aria-live="polite">
+      <div class="today-kicker">TODAY'S ACTION</div>
+      <div class="today-date" id="today-date">—</div>
+      <p class="today-cn" id="today-cn">—</p>
+      <p class="today-en" id="today-en">—</p>
+      <div class="today-progress"><span id="today-progress-bar"></span></div>
+      <div class="today-progress-label" id="today-progress-label">已完成 0 / 365</div>
+    </aside>
+  </section>
+
+  <section class="section" id="about">
+    <div class="section-heading">
+      <h2>三个词，一整年</h2>
+      <p>这份日历沿用 Action for Happiness 的核心表达：快乐不只来自个人感受，也来自我们与他人的连结和共同行动。</p>
+    </div>
+    <div class="pillars">
+      <article class="pillar"><b>Happier · 更快乐</b><p>留意美好、照顾身心、培养觉察与感恩，让快乐成为可练习的能力。</p></article>
+      <article class="pillar"><b>Kinder · 更友善</b><p>用善意的语言和行动对待自己、身边的人，也对待自然与社区。</p></article>
+      <article class="pillar"><b>Together · 在一起</b><p>快乐不是孤岛。每一天的小行动，会在人与人之间产生真实的连结。</p></article>
+    </div>
+  </section>
+
+  <section class="section" id="psychology">
+    <div class="section-heading">
+      <h2>幸福心理学：幸福可以被练习</h2>
+      <p>积极心理学认为，幸福不是天赋，而是可以通过日常行动培养的能力。马丁·塞利格曼提出的 PERMA 模型，把幸福拆解为五个可练习的要素。</p>
+    </div>
+    <div class="perma-grid">
+      <article class="perma-card">
+        <span class="perma-letter" style="background:#D9234F">P</span>
+        <b>积极情绪</b><small>POSITIVE EMOTION</small>
+        <p>感受喜悦、感恩与平静。留意生活中的美好，让好情绪被看见、被放大。</p>
+      </article>
+      <article class="perma-card">
+        <span class="perma-letter" style="background:#1D76BA">E</span>
+        <b>投入</b><small>ENGAGEMENT</small>
+        <p>全神贯注于当下，进入心流。找到让你忘记时间的事，每天投入一点。</p>
+      </article>
+      <article class="perma-card">
+        <span class="perma-letter" style="background:#0B672C">R</span>
+        <b>人际关系</b><small>RELATIONSHIPS</small>
+        <p>快乐来自连结。用善意的语言与行动，滋养你与身边人的关系。</p>
+      </article>
+      <article class="perma-card">
+        <span class="perma-letter" style="background:#ED9410">M</span>
+        <b>意义</b><small>MEANING</small>
+        <p>做对自己与他人有价值的事。意义感让日常行动有了更深的根。</p>
+      </article>
+      <article class="perma-card">
+        <span class="perma-letter" style="background:#6DA641">A</span>
+        <b>成就</b><small>ACCOMPLISHMENT</small>
+        <p>完成小目标，积累掌控感。进步本身，就是幸福的来源之一。</p>
+      </article>
+    </div>
+    <div class="psych-note">这套 365 天行动日历，正是 PERMA 五要素的日常练习：每天一件小事，累积可持续的幸福感。</div>
+  </section>
+
+  <section class="section calendar-section" id="calendar">
+    <div class="section-heading">
+      <h2>幸福行动日历 <span id="calendar-year">—</span></h2>
+      <p>同一套 365 条行动每年按日期循环使用。可切换年份查看真实星期排列、中英文全文、搜索关键词、标记完成，或导出 ICS 到手机日历。</p>
+    </div>
+
+    <div class="toolbar">
+      <div class="month-nav">
+        <button class="icon-btn" id="prev-month" aria-label="上个月">←</button>
+        <h3 id="current-month">—</h3>
+        <button class="icon-btn" id="next-month" aria-label="下个月">→</button>
+      </div>
+      <div class="controls">
+        <div class="year-nav">
+          <button class="icon-btn mini" id="prev-year" aria-label="上一年">«</button>
+          <select class="year-select" id="year-select" aria-label="选择年份"></select>
+          <button class="icon-btn mini" id="next-year" aria-label="下一年">»</button>
+        </div>
+        <div class="segmented" id="lang-toggle" role="group" aria-label="语言切换">
+          <button data-lang="both" class="active">双语</button>
+          <button data-lang="zh">中文</button>
+          <button data-lang="en">English</button>
+        </div>
+        <input class="search-input" id="search-input" type="search" placeholder="搜索：善意 / kindness / 睡眠…" aria-label="搜索行动">
+        <button class="small-btn" id="today-btn">回到今天</button>
+        <button class="small-btn" id="random-btn">随机</button>
+        <button class="small-btn" id="ics-btn">导出 ICS</button>
+        <select class="year-select" id="ics-scope" aria-label="导出范围">
+          <option value="year">全年</option>
+          <option value="month">本月</option>
+        </select>
+        <button class="small-btn" id="print-btn">打印本月</button>
+      </div>
+    </div>
+
+    <div class="month-tabs" id="month-tabs" aria-label="月份选择"></div>
+
+    <div class="calendar-layout">
+      <div class="calendar-card">
+        <div class="weekdays" id="weekdays"></div>
+        <div class="calendar-grid" id="calendar-grid"></div>
+      </div>
+      <aside class="detail-card" aria-live="polite">
+        <div class="detail-kicker" id="detail-kicker">DAY —</div>
+        <div class="detail-day" id="detail-day">—</div>
+        <div class="detail-theme" id="detail-theme">—</div>
+        <div class="detail-block">
+          <h4>中文行动</h4>
+          <p id="detail-cn">—</p>
+        </div>
+        <div class="detail-block en">
+          <h4>English Action</h4>
+          <p id="detail-en">—</p>
+        </div>
+        <div class="detail-actions">
+          <button class="btn btn-primary" id="toggle-done">标记完成</button>
+        </div>
+        <div class="progress-line" id="month-progress">本月完成 0 / 0</div>
+      </aside>
+    </div>
+
+    <div class="search-results" id="search-results" hidden>
+      <h3 id="search-title">搜索结果</h3>
+      <div id="search-list"></div>
+    </div>
+  </section>
+
+  <section class="section" id="stats">
+    <div class="section-heading">
+      <h2>每日打卡统计</h2>
+      <p>打卡记录按真实日期（年-月-日）保存在本机浏览器，切换年份不会丢失；下方热力图可点击任意日期跳转。</p>
+    </div>
+    <div class="stats-panel">
+      <div class="kpi-grid">
+        <div class="kpi"><strong id="kpi-year">0 / 365</strong><span id="kpi-year-label">本年完成</span></div>
+        <div class="kpi"><strong id="kpi-streak">0</strong><span>当前连续（天）</span></div>
+        <div class="kpi"><strong id="kpi-best">0</strong><span>最长连续（天）</span></div>
+        <div class="kpi"><strong id="kpi-rate">0%</strong><span>年度完成率</span></div>
+      </div>
+      <div class="panel-sub">年度热力图 · <span id="heatmap-year">—</span></div>
+      <div class="heat-hint">← 左右滑动查看全年 →</div>
+      <div class="heatmap-scroll"><div id="heatmap"></div></div>
+      <div class="heat-legend">
+        <span><i style="background:#EFECE3"></i>未打卡</span>
+        <span><i style="background:#0B672C"></i>已完成</span>
+        <span><i style="background:#F4D64C"></i>闰日</span>
+        <span><i style="background:#fff;border:2px solid #D9234F"></i>今天</span>
+      </div>
+      <div class="panel-sub">各月完成进度</div>
+      <div class="chart-grid" id="month-chart"></div>
+    </div>
+  </section>
+
+  <section class="section" id="source">
+    <div class="source-card">
+      <div>
+        <h2>信息来源与版权说明</h2>
+        <p>行动文字整理自 Action for Happiness 年度日历图片及官网公开内容（<a href="https://actionforhappiness.org/" target="_blank" rel="noopener">actionforhappiness.org</a>）。本页为个人学习整理版，非官方网站；原图版权归原权利方所有。每年沿用同一套 365 条行动，按日期逐条执行；闰年为额外的一天，不占用 365 条行动。中文转写保留原图用词，包括少量原文疑似笔误。</p>
+      </div>
+      <a class="btn btn-gold" href="https://actionforhappiness.org/" target="_blank" rel="noopener">访问原站</a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <span id="footer-version">幸福行动家 · 365 条行动建议 · 每年循环 · V5</span>
+  <span class="footer-credit">Powered By Kan Man Tang</span>
+</footer>
+
+<script id="calendar-data" type="application/json">{"months":[{"num":1,"zh":"更快乐的一月 2026","en":"Happier January 2026","files":["1-Jan 2026 Simplified Chinese.jpg","1-Jan 2026.jpg"],"items":[["列出三件今年值得期待的事","Find three things to look forward to this year"],["留出时间，善待自己","Make time today to do something kind for yourself"],["为他人做一件善事，照亮他们这一天","Do a kind act for someone else to help brighten their day"],["列出你所感恩的事情及其原因","Write a list of things you feel grateful for and why"],["发现他人的优点，关注他们的长处","Look for the good in others and notice their strengths"],["静坐五分钟，专注于一呼一吸","Take five minutes to sit still and just breathe"],["学习新事物，与他人分享","Learn something new and share it with others"],["对今天遇到的人说些积极的话","Say positive things to the people you meet today"],["动起来，做运动（最好在户外）","Get moving. Do something active (ideally outdoors)"],["向你感激的人致谢，并告诉他们原因","Thank someone you're grateful to and tell them why"],["在睡前至少一小时关闭所有电子装置","Switch off all your tech at least an hour before bedtime"],["与身边的人建立联系：微笑或闲聊","Connect with someone near you – share a smile or chat"],["不走惯常路线，看看会有什么发现","Take a different route today and see what you notice"],["吃健康的食物，真正滋养自己","Eat healthy food which really nourishes you today"],["到户外去寻找五件美好的事物","Get outside and notice five things that are beautiful"],["为自己居住的小区做些贡献","Contribute positively to your local community"],["当犯了错误时，仍要善待自己","Be gentle with yourself when you make mistakes"],["与老朋友叙旧","Get back in contact with an old friend"],["即使今天感觉艰难，专注于美好的一面","Focus on what's good, even if today feels tough"],["按时睡觉，为自己充电","Go to bed in good time and allow yourself to recharge"],["尝试新事物，跳出你的舒适区","Try out something new to get out of your comfort zone"],["设计有趣的活动，邀请他人参加","Plan something fun and invite others to join you"],["收起电子设备，全身心专注于当下","Put away digital devices and focus on being in the moment"],["朝着重要的目标，迈出一小步","Take a small step towards an important goal"],["决定对他人要多鼓励，少责怪","Decide to lift people up rather than put them down"],["选择你的一项优势，今天让它派上用场","Choose one of your strengths and find a way to use it today"],["挑战消极想法，发掘积极的方面","Challenge your negative thoughts and look for the upside"],["询问一下身边的人最近享受的事情","Ask other people about things they've enjoyed recently"],["主动与邻居打招呼，尝试更了解他们","Say hello to a neighbour and get to know them better"],["看看今天你能对多少人展露微笑","See how many people you can smile at today"],["写下对未来的希望或规划","Write down your hopes or plans for the future"]]},{"num":2,"zh":"友爱的二月 2026","en":"Friendly February 2026","files":["2-Feb 2026 Simplified Chinese.jpg","2-Feb 2026.jpg"],"items":[["给朋友发一条信息，传递你的惦念","Send a message to let someone know you're thinking of them"],["问候一位朋友，了解最近如何","Ask a friend how they have been feeling recently"],["做一件善意的小事，让别人过得轻松些","Do an act of kindness to make life easier for someone"],["邀请朋友来喝茶（面对面或线上）","Invite a friend over for a 'tea break' (in person or virtually)"],["抽空与邻居闲聊","Make time to have a friendly chat with a neighbour"],["重新联系一位久未谋面的老朋友","Get back in touch with an old friend you haven't seen for a while"],["与别人聊天时多提问，表现出积极的兴趣","Show an active interest by asking questions when talking to others"],["与真正信任的人分享自己的感受","Share what you're feeling with someone you really trust"],["感谢某人，并告诉他们曾给你带来的改变","Thank someone and tell them how they made a difference for you"],["即使他人令你不满，也请试着去发现他们的优点","Look for good in others, particularly when you feel frustrated with them"],["给需要鼓励的人写一段温暖的留言","Send an encouraging note to someone who needs a boost"],["与其执着对错，不如选择善良","Focus on being kind rather than being right"],["对遇见的人微笑，让他们也开心起来","Smile at the people you see and brighten their day"],["告诉你爱的人或朋友：他们因何与众不同","Tell a loved one or friend why they are special to you"],["支持本地商家，在网上写好评留言","Support a local business with a positive online review or friendly message"],["关心可能正在经历困难的人，并主动提供协助","Check in on someone who may be struggling and offer to help"],["珍惜你生命中某人拥有的美好品质","Appreciate the good qualities of someone in your life"],["友好地回应今天与你交谈的每个人，包括你自己","Respond kindly to everyone you talk to today, including yourself"],["分享一些觉得有启发、有帮助或有趣的事情","Share something you find inspiring, helpful or amusing"],["制定一个计划，联系他人共同参与一项有趣的活动","Make a plan to connect with others and do something fun"],["认真倾听别人的话，不带任何评判","Really listen to what people say, without judging them"],["真诚地赞美与你交谈的人","Give sincere compliments to people you talk to today"],["面对你想批评的人，试着多一份温和","Be gentle with someone who you feel inclined to criticise"],["告诉你所爱的人，你在他们身上看到了哪些优点","Tell a loved one about the strengths that you see in them"],["向三位你感激的人致谢，并告知原因","Thank three people you feel grateful to and tell them why"],["为你所爱的人留出一段不被打扰的专属时光","Make uninterrupted time for your loved ones"],["打电话给朋友叙旧，用心聆听他们的话","Call a friend to catch up and really listen to them"],["今天尽可能多地给别人正面积极的反馈和评价","Give positive comments to as many people as possible today"]]},{"num":3,"zh":"觉知的三月 2026","en":"Mindful March 2026","files":["3-Mar 2026 Simplified Chinese.jpg","3-Mar 2026.jpg"],"items":[["决定带着觉知和善意来过每一天","Set an intention to live with awareness and kindness"],["留意户外世界中三件美好的事情","Notice three things you find beautiful in the outside world"],["醒来时先感谢自己的身体，也感恩此刻仍活着","Start today by appreciating your body and that you're alive"],["留意对自己说话的方式，使用温和的语言","Notice how you speak to yourself and choose to use kind words"],["关注你在乎的人，向他们送上祝福","Bring to mind people you care about and send love to them"],["当发现自己很匆忙时，试着努力放慢节奏","If you find yourself rushing, make an effort to slow down"],["在一天固定的休息时间内，做三次平静的呼吸","Take three calm breaths at regular intervals during your day"],["带着觉察进食，享受食物的味道、口感和气味","Eat mindfully. Appreciate the taste, texture and smell of your food"],["回应他人之前，先做一次深呼吸","Take a full breath in and out before you reply to others"],["到户外走走，用脸颊感受天气","Get outside and notice how the weather feels on your face"],["在喝茶或咖啡时，全然专注于当下","Stay fully present while drinking your cup of tea or coffee"],["专心倾听他人，把别人说的话真正听进心里","Listen deeply to someone and really hear what they are saying"],["暂停几分钟，仰望云朵或天空","Pause to watch the sky or clouds for a few minutes today"],["花点心思试着在日常家务或任务中找到乐趣","Find ways to enjoy any chores or tasks that you do"],["有规律地暂停、呼吸、觉察，然后重复","Stop. Breathe. Notice. Repeat regularly."],["全身心投入到一项有趣或有创意的活动","Get really absorbed with an interesting or creative activity"],["环顾四周，找出三样不同寻常或令人愉悦的事物","Look around and spot three things you find unusual or pleasant"],["过一个无计划日，看自己感觉如何","Have a 'no plans' day and notice how that feels"],["培养自己对他人的慈悲之心","Cultivate a feeling of loving-kindness towards others today"],["专注于今日让你和他人快乐之事","Focus on what makes you and others happy today"],["专注聆听一段音乐，不分心做其他事情","Listen to a piece of music without doing anything else"],["即使今日并不如意，也能留意到进展顺利的事情","Notice something that is going well, even if today feels difficult"],["接纳自己的情绪，不评判不试图改变","Tune into your feelings, without judging or trying to change them"],["感恩你的这双手，它们能让你做到许多事","Appreciate your hands and all the things they enable you to do"],["把注意力放在那些你习以为常的美好事物之上","Focus your attention on the good things you take for granted"],["今天有意识地减少屏幕时间","Choose to spend less time looking at screens today"],["无论身处何方，多留意身边的自然之美","Appreciate nature around you, wherever you are"],["当感到疲惫时，尽快停下来歇一歇","Notice when you're tired and take a break as soon as possible"],["改变惯常路线，看看有什么新发现","Choose a different route today and see what you notice"],["进行意识身体扫描，觉察自己的感受","Mentally scan your body and notice what it is feeling"],["在平淡简单生活中发现小确幸","Discover the joy in the simple things of life"]]},{"num":4,"zh":"活力四月 2026","en":"Active April 2026","files":["4-Apr 2026 Simplified Chinese.jpg","4-Apr 2026.jpg"],"items":[["承诺从今天开始，在本月更加活跃","Commit to being more active this month, starting today"],["今天尽量多待在户外","Spend as much time as possible outdoors today"],["倾听自己的身体，感恩它能做的一切","Listen to your body and be grateful for what it can do"],["选择健康天然的食物，多喝水","Eat healthy and natural food today and drink lots of water"],["把一个日常活动变成有趣的小游戏","Turn a regular activity into a playful game today"],["进行身体扫描冥想，留意身体的感觉","Do a body-scan meditation and really notice how your body feels"],["白天享受自然光，晚上调暗灯光","Get natural light early in the day. Dim the lights in the evening"],["大笑或逗别人笑，用笑声为身体注入能量","Give your body a boost by laughing or making someone laugh"],["把家务变成一种有趣的运动方式","Turn your housework or chores into a fun form of exercise"],["少看屏幕，多活动身体","Have a day with less screen time and more movement"],["设定锻炼目标或报名参加活动挑战","Set yourself an exercise goal or sign up to an activity challenge"],["即使待在室内，也要尽量多动一动","Move as much as possible, even if you're stuck inside"],["优先睡眠需求，早上床休息","Make sleep a priority and go to bed in good time"],["通过瑜伽、太极或冥想放松身心","Relax your body & mind with yoga, tai chi or meditation"],["放声歌唱保持活跃（即使你认为自己五音不全！）","Get active by singing today (even if you think you can't sing!)"],["探索附近四周，发现一些新事物","Go exploring around your local area and notice new things"],["到户外活动播种，感受生命成长","Be active outside. Plant some seeds and encourage growth"],["尝试一种新的运动、活动或舞蹈课程","Try out a new exercise, activity or dance class"],["少坐一会儿，多起身活动","Spend less time sitting today. Get up and move more often"],["尝试“彩虹饮食法”，吃不同颜色的蔬菜","Focus on 'eating a rainbow' of multi-coloured vegetables today"],["经常停下手头工作，伸展身体调整呼吸","Regularly pause to stretch and breathe during the day"],["跟着喜爱的音乐动起来，尽情投入","Enjoy moving to your favourite music. Really go for it"],["出门帮家人或邻居跑跑腿","Go out and do an errand for a loved one or neighbour"],["到大自然中活动，喂鸟观察野生动物","Get active in nature. Feed the birds or go wildlife-spotting"],["过个“无屏幕之夜”，让自己好好充电","Have a 'no screens' night and take time to recharge yourself"],["留出多点休息时间，户外散步 15 分钟","Take an extra break in your day and walk outside for 15 minutes"],["在等水烧开时，做点简单小运动","Find a fun exercise to do while waiting for the kettle to boil"],["约朋友在户外见面，散步聊天","Meet a friend outside for a walk and a chat"],["为你真正认同的理念主动发声，行动起来","Become an activist for a cause you really believe in"],["抽出时间来跑步、游泳、跳舞、骑自行车或拉伸","Make time to run, swim, dance, cycle or stretch today"]]},{"num":5,"zh":"有意义的五月 2026","en":"Meaningful May 2026","files":["5-May 2026 Simplified Chinese.jpg","5-May 2026.jpg"],"items":[["为你真正在乎的人做一件善意的小事","Do something kind for someone you really care about"],["专注于你力所能及而非遥不可及的事","Focus on what you can do rather than what you can't do"],["朝重要的目标迈进一步，无论多小","Take a step towards an important goal, however small"],["给朋友发一张共度美好时光的照片","Send your friend a photo from a time you enjoyed together"],["告诉某人他们对你有多重要及其原因","Let someone know how much they mean to you and why"],["多留意身边的善意行为，也为自己找到快乐的理由","Look for people doing good and reasons to be cheerful"],["列一份清单，写下对你重要的事和原因","Make a list of what matters most to you and why"],["给自己布置一个帮助他人的小任务","Set yourself a kindness mission to help others today"],["想想什么对你最有价值，在今天付诸实践","What values are important to you? Find ways to use them today"],["即使在困难时，也要对生活中的小事心存感激","Be grateful for the little things, even in difficult times"],["环顾四周寻找令人敬畏惊喜的事物","Look around for things that bring you a sense of awe and wonder"],["听一首你喜爱的音乐，想想它对你的特殊意义","Listen to a favourite piece of music and remember what it means to you"],["发掘另一种文化的价值观或传统","Find out about the values or traditions of another culture"],["到户外去，欣赏大自然之美","Get outside and notice the beauty in nature"],["为你所在的社区做点有益的实事","Do something to contribute to your local community"],["感谢那些让世界变得更美好的人","Show your gratitude to people who are helpful to make things better"],["试着让你今天做的事更有意义","Find a way to make what you do today more meaningful"],["给一位你在乎的人亲手写一封信","Send a hand-written note to someone you care about"],["回顾令你感到有价值和被认可的事情","Reflect on what makes you feel valued and purposeful"],["分享三张有意义和值得怀念的照片","Share photos of 3 things you find meaningful or memorable"],["仰望天空，记住我们都是更广阔世界的一部分","Look up at the sky. Remember we are all part of something bigger"],["找一种方式来支持你关心的公益项目或慈善行动","Find a way to help a project or charity you care about"],["回忆三件让你感到自豪的事情","Recall three things you've done that you are proud of"],["今天做对他人有积极影响的选择","Make choices that have a positive impact on others today"],["问问别人什么对他最重要，及其原因","Ask someone else what matters most to them and why"],["回忆一件对你人生意义非凡的事情","Remember an event in your life that was really meaningful"],["留意你的行动如何为他人带来改变","Focus on how your actions make a difference for others"],["做一件特别的事情，并于今晚回味一下","Do something special and revisit it in your memory tonight"],["今天做一件对大自然有益的事情","Today do something to care for the natural world"],["分享一句对你有启发的话，鼓舞他人","Share a quote you find inspiring to give others a boost"],["想出三个让你对未来充满希望的理由","Find three reasons to be hopeful about the future"]]},{"num":6,"zh":"快乐的六月 2026","en":"Joyful June 2026","files":["6-Jun 2026 Simplified Chinese.jpg","6-Jun 2026.jpg"],"items":[["这个月决定每天都留意生活中的美好","Decide to look for what's good every day this month"],["和别人交流时多说一些让人舒服的话","Say positive things in your conversations with others"],["换个角度看待你所担忧的事，尝试往好的方面想","Re-frame a worry and try to find a helpful way to think about it"],["拍下一个让你会心一笑的瞬间，并分享给别人","Take a photo of something that brings you joy and share it"],["想想三件值得感恩的事，并记录下来","Think of 3 things you're grateful for and write them down"],["走进绿色的大自然，感受当中的愉悦","Get out into green space and feel the joy that nature brings"],["做一件有益身心、感觉良好的事","Do something healthy which makes you feel good"],["在音乐中找到快乐：唱歌、演奏、跳舞、聆听或分享","Find joy in music: sing, play, dance, listen or share"],["问问朋友最近有什么开心事","Ask a friend what made them happy recently"],["做一件善意小事，让别人心里暖一下","Bring joy to others by doing something kind for them"],["仔细品味让你开心的美食","Eat good food that makes you happy and really savour it"],["写一封感谢信，向某个人表达谢意","Write a gratitude letter to thank someone"],["轻松一点，试着发现生活中有趣的一面","Take a light-hearted approach. Choose to see the funny side"],["和重要的人分享一段愉快的回忆","Share a happy memory with someone who means a lot to you"],["在最不经意的地方发现值得感恩的事","Look for something to be thankful for where you least expect it"],["用温暖友善的方式与他人交谈","Speak to others in a warm and friendly way"],["花点时间欣赏生活中的美好事物","Take time to notice things that you find beautiful"],["在困境中试着发现积极的一面","Look for something good in a difficult situation"],["到户外去，感受动起来的愉快","Get outside and find the joy in being active"],["重新体验一个童年时喜欢的趣味活动","Rediscover and enjoy a fun childhood activity"],["给需要鼓励的朋友发一条温暖的信息","Send a positive note to a friend who needs encouragement"],["看一些有趣的内容，尽情开怀大笑","Watch something funny and enjoy how it feels to laugh"],["创建一个能令自己振奋心情的歌单","Create a playlist of uplifting songs to listen to"],["回想一段自己心怀感激的美好回忆","Bring to mind a favourite memory you feel grateful for"],["向那些帮助他人的人表达感谢与欣赏","Show your appreciation to people who are helping others"],["给自己留出时间，做点纯粹好玩的事","Make time to do something playful, just for the fun of it"],["善待自己，做一件能让你开心的事","Be kind to you. Do something that brings you joy"],["留意积极情绪在人与人之间的感染力","Notice how positive emotions are contagious between people"],["对今天遇见的人友善地笑一笑","Share a friendly smile with people you see today"],["列出生活中的快乐来源，并不断补充","Make a list of the joys in your life (and keep adding to it)"]]},{"num":7,"zh":"振作的七月 2026","en":"Jump Up July 2026","files":["7-Jul 2026 Simplified Chinese.jpg","7-Jul 2026.jpg"],"items":[["迈出一小步，去面对烦恼或难题","Take a small step to help overcome a problem or worry"],["试试成长型思维，把“做不到”改为“还没做到”","Adopt a growth mindset. Change \"I can't\" into \"I can't...yet\""],["在需要时，勇敢开口求助","Be willing to ask for help when you need it"],["为今天找一件期待的事情","Find something to look forward to today"],["照顾好基本需求：好好吃饭、保持运动、按时睡觉","Get the basics right: eat well, exercise and go to bed on time"],["停下来、深呼吸，感觉到脚踏实地","Pause, breathe and feel your feet firmly on the ground"],["做一件能让你真正开心的事，转换一下心情","Shift your mood by doing something you really enjoy"],["试试别对自己说“必须”或“应该”","Avoid saying \"must\" or \"should\" to yourself today"],["跳出眼前的问题，看到更大的全局","Put a problem in perspective by seeing the bigger picture"],["联系一个信任的人，分享自己的感受","Reach out to someone you trust and share your feelings with them"],["在困难的处境下寻找积极的一面","Look for something positive in a difficult situation"],["把烦恼写下来，留待专属的“担忧时间”再去想它","Write your worries down and save them for a specific 'worry time'"],["挑战消极想法，试着换个角度理解","Challenge negative thoughts. Find an alternative interpretation"],["到户外活动，保持头脑清醒","Get outside and move to help clear your head"],["定一个可实现的小目标，迈出第一步","Set yourself an achievable goal and take the first step"],["想点好玩的事，把自己从胡思乱想中拉出来","Find fun ways to distract yourself from unhelpful thoughts"],["用自己的一项优势来迎接今天的挑战","Use one of your strengths to overcome a challenge today"],["放下那些小事，专注于真正重要的","Let go of the small stuff and focus on the things that matter"],["改变不了的事情，就换个方式看待它","If you can't change it, change the way you think about it"],["诸事不顺时，暂停一下，温柔地对待自己","When things go wrong, pause and be kind to yourself"],["想想是什么曾经帮你熬过了人生的低谷","Identify what helped you get through a tough time in your life"],["写下三件让你觉得充满希望的事情","Find 3 things you feel hopeful about and write them down"],["请记住，所有的情绪和处境终将过去","Remember that all feelings and situations pass in time"],["在出错的事情里，主动发掘好的一面","Choose to see something good about what has gone wrong"],["当意识到自己爱评判别人时，请尝试善意地对待","Notice when you are feeling judgemental and be kind instead"],["警觉到自己反应过度时，做个深呼吸","Catch yourself over-reacting and take a deep breath"],["哪怕今天不顺利，也请写下三件值得感激的事","Write down 3 things you're grateful for (even if today was hard)"],["想想最近遇到的问题能教会你什么","Think about what you can learn from a recent problem"],["做个理性的乐观派，多关注事情可能往好的方向发展","Be a realistic optimist. Focus on what could go right"],["向朋友、家人或同事寻求支持","Reach out to a friend, family member or colleague for support"],["记住我们难免会有挣扎和痛苦，这是人生的一部分","Remember we all struggle at times - it's part of being human"]]},{"num":8,"zh":"乐善好施的八月 2026","en":"Altruistic August 2026","files":["8-Aug 2026 Simplified Chinese.jpg","8-Aug 2026.jpg"],"items":[["立意在本月友善待人，包括你自己","Set an intention to be kind to others (and yourself) this month"],["发一条鼓舞人心的信息给一位无法相见的人","Send an uplifting message to someone you can't be with"],["支持并善待每一位你遇到的人","Be kind and supportive to everyone you interact with"],["询问身边人的近况，认真倾听他们的回答","Ask someone how they feel and really listen to their reply"],["花点时间为别人的幸福和健康许愿","Spend time wishing for other people to be happy and well"],["向今天碰面的人微笑，友善对待","Smile and be friendly to the people you see today"],["为一项你关注的公益项目或慈善事业贡献时间","Give time to help a project or cause you care about"],["为懂得欣赏的人亲手烹饪美食","Make some tasty food for someone who will appreciate it"],["向你心存感激的人表达谢意，并告诉他们原因","Thank someone you're grateful to and tell them why"],["关心一下可能感到孤独或焦虑的人","Check in with someone who may be lonely or feeling anxious"],["分享一则激励人心的新闻以启发他人","Share an encouraging news story to inspire others"],["联系一位朋友，表达你的挂念","Contact a friend to let them know you're thinking of them"],["今天是无计划日！善待自己才能善待他人","No plans day! Be kind to yourself so you can be kind to others too"],["爱护地球，做一件保护大自然的事","Take an action to be kind to nature and care for our planet"],["即使有人令你厌烦，也请善待他，换位思考可能别人","If someone annoys you, be kind. Imagine how they may be feeling"],["为某人用心准备一份惊喜的小礼物","Make a thoughtful gift as a surprise for someone"],["在网络也请友善地评论和留言","Be kind online. Share positive and supportive comments"],["做一件能让别人生活轻松点的事情","Today do something to make life easier for someone else"],["感谢每一餐，也感谢让它成为可能的人","Be thankful for your food and the people who made it possible"],["试着发现你遇见的每一个人身上的闪光点","Look for the good in everyone you meet today"],["捐赠闲置物品、衣服或食物，以帮助本地慈善机构","Donate unused items, clothes or food to help a local charity"],["与他人共处时，全神贯注地陪伴","Give people the gift of your full attention"],["分享有用的文章、书籍或播客信息","Share an article, book or podcast you found helpful"],["尝试原谅过去曾伤害过你的人","Forgive someone who hurt you in the past"],["为有需要的人贡献时间和精力","Give your time, energy or attention to help someone in need"],["找到一种方式来让爱传递，或支持一个慈善事业","Find a way to 'pay it forward' or support a good cause"],["留意到他人情绪低落时，努力帮他振作起来","Notice when someone is down and try to brighten their day"],["与不太相熟的人友好地闲聊","Have a friendly chat with someone you don't know very well"],["为自己所在的社区做些有意义的事","Do something kind to help in your local community"],["向不如你富足的人分享一些物品","Give away something to help those who don't have as much as you"],["与他人分享这份幸福行动日历","Share Action for Happiness with other people today"]]},{"num":9,"zh":"关爱自己的九月 2026","en":"Self-Care September 2026","files":["9-Sep 2026 Simplified Chinese.jpg","9-Sep 2026.jpg"],"items":[["抽出时间好好关爱自己：这并不自私，而是必须","Find time for self-care. It's not selfish, it's essential"],["留意自己做得好的事情，哪怕很小","Notice the things you do well, however small"],["放下自我批评，温柔地与自己对话","Let go of self-criticism and speak to yourself kindly"],["计划一项轻松有趣的活动，并预留时间去做","Plan a fun or relaxing activity and make time for it"],["人人都会犯错，事情进展不顺时原谅自己","Forgive yourself when things go wrong. Everyone makes mistakes"],["关注最基本的事情：好好吃饭、坚持锻炼、按时睡觉","Focus on the basics: eat well, exercise and go to bed on time"],["允许自己说“不”","Give yourself permission to say 'no'"],["愿意表达自己的感受，在需要时寻求帮助","Be willing to share how you feel and ask for help when needed"],["“好”已足够，不必事事追求完美","Aim to be good enough, rather than perfect"],["遇到困难时，允许自己不开心","When you find things hard, remember it's ok not to be ok"],["抽出时间做一件自己真正喜欢的事情","Make time to do something you really enjoy"],["到户外活动，让身心充满自然活力","Get active outside and give your mind and body a natural boost"],["像善待你所爱的人一样善待自己","Be as kind to yourself as you would to a loved one"],["如果很忙，允许自己暂停休息一下","If you're busy, allow yourself to pause and take a break"],["挑选一句温暖且能安抚情绪的话，在低落时对自己说","Find a caring, calming phrase to use when you feel low"],["定期给自己写一些积极正面的留言","Leave positive messages for yourself to see regularly"],["“无计划日”，放慢脚步，善待自己","No plans day. Make time to slow down and be kind to yourself"],["请一位值得信赖的朋友告诉你，他眼中的你的优点","Ask a trusted friend to tell you strengths they see in you"],["不带评判地觉察自己的感受","Notice what you are feeling, without any judgement"],["翻阅旧日留存着美好回忆的照片","Enjoy photos from a time with happy memories"],["不要拿自己内心的感受与他人的表情比较","Don't compare how you feel inside to how others appear outside"],["留点时间慢下来，一呼一吸保持平静","Take your time. Make space to just breathe and be still"],["不必执着于别人对你的期待","Let go of other people's expectations of you"],["接纳自己，并记住你值得被爱","Accept yourself and remember that you are worthy of love"],["少说“我应该”，留出点时间，什么都不做","Avoid saying 'I should' and make time to do nothing"],["找一种新方式来发挥你的天赋特长","Find a new way to use one of your strengths or talents"],["为生活留白，取消不必要的安排","Free up time by cancelling any unnecessary plans"],["把犯错视为学习成长的必经之路","Choose to see your mistakes as steps to help you learn"],["写下三件你最欣赏自己的事","Write down three things you appreciate about yourself"],["提醒自己：本来的你已足够好","Remind yourself that you are enough, just as you are"]]},{"num":10,"zh":"乐观的十月 2026","en":"Optimistic October 2026","files":["10-Oct 2026 Simplified Chinese.jpg","10-Oct 2026.jpg"],"items":[["写下这个月值得期待的三件事","Write down three things you look forward to this month"],["即使在困难时，仍要找到一件让你感到乐观的事","Find something to be optimistic about (even if it's a difficult time)"],["朝着一个对你真正重要的目标迈出一小步","Take a small step towards a goal that really matters to you"],["从代办事项中最重要的一件事开启新的一天","Start your day with the most important thing on your to-do list"],["做个现实的乐观主义者：正视生活真相，但选择关注其美好的一面","Be a realistic optimist. See life as it is, but focus on what's good"],["提醒自己：事情会向好方面发展","Remind yourself that things can change for the better"],["今天发掘一下身边人们的优点","Look for the good in people around you today"],["在一项拖着没做的项目或任务上努力取得进展","Make some progress on a project or task you have been avoiding"],["和你信任的人分享一个重要目标","Share an important goal with someone you trust"],["花点时间回顾一下你最近取得的成就","Take time to reflect on what you have accomplished recently"],["无需责怪自己或他人，尝试寻找方法来解决问题","Avoid blaming yourself or others. Find a helpful way forward"],["多留意正面的新闻，找个理由让今天开心起来","Look out for positive news and reasons to be cheerful today"],["寻求帮助来解决一个正面面对的困难","Ask for help to overcome an obstacle you are facing"],["做一件建设性的事，让困境有所改善","Do something constructive to improve a difficult situation"],["感激自己完成了那些平时被视作理所当然的事情","Thank yourself for achieving things you often take for granted"],["暂时放下待办事项，做点有趣的或能令人振奋的事","Put down your to-do list and do something fun or uplifting"],["为你希望在社会中看到的积极改变迈出一小步","Take a small step towards a positive change you want to see in society"],["为未来的日子定下充满希望又切合实际的目标","Set hopeful but realistic goals for the days ahead"],["找出你的一个优点，想想它将来能怎样帮助你","Identify one of your positive qualities that will be helpful in the future"],["处理一件拖延已久的事，从中找到完成任务的乐趣","Find joy in tackling a task you've put off for some time"],["放下别人的看法，把注意力放在对你真正重要的事情上","Let go of the expectations of others and focus on what matters to you"],["与朋友或同事分享能鼓舞人心的话语、图片或视频","Share a hopeful quote, picture or video with a friend or colleague"],["意识到你有选择什么最值得优先做","Recognise that you have a choice about what to prioritise"],["写下最近进展顺利的三件具体的事情","Write down three specific things that have gone well recently"],["人不可能事事兼顾，你当下最重要的三个任务是什么","You can't do everything! What are your three priorities right now?"],["换一个新的视角看待面对的问题","Find a new perspective on a problem you face"],["对自己温柔一些，记住事情的进展是需要时间的","Be kind to yourself today. Remember, progress takes time"],["问问自己，一年后的今天这事还那么重要吗","Ask yourself, will this still matter a year from now?"],["安排一项有趣或令人兴奋的活动，让自己有所期待","Plan a fun or exciting activity to look forward to"],["找出三件让你对未来充满希望的事情","Identify three things that give you hope for the future"],["为下个月设定一个有意义感的目标","Set a goal that brings a sense of purpose for the coming month"]]},{"num":11,"zh":"新的 11 月 2026","en":"New Ways November 2026","files":["11-Nov 2026 Simplified Chinese_0.jpg","11-Nov 2026.jpg"],"items":[["列出本月想尝试的新鲜事","Make a list of new things you want to do this month"],["换一种方式去应对困难","Respond to a difficult situation in a different way"],["走出户外，观察身边大自然的变化","Get outside and observe the changes in nature around you"],["报名一门新课程、一项活动或一个线上社群","Sign up to join a new course, activity or online community"],["今天打破日常惯例，感受自己有何不同","Change your normal routine today and notice how you feel"],["尝试一种全新的运动方式","Try out a new way of being physically active"],["发挥创意去下厨、绘画、写作、做手工，或是启发他人","Be creative. Cook, draw, write, paint, make or inspire"],["规划一项本周想尝试的新活动或新点子","Plan a new activity or idea you want to try out this week"],["当觉得自己做不到某事时，改用“我还没学会”","When you feel you can't do something, add the word \"yet\""],["保持好奇心，了解一个新主题或一个启发人心的想法","Be curious. Learn about a new topic or an inspiring idea"],["换一条线路，看看沿途有何新发现","Choose a different route and notice what you see on the way"],["探索一件关于你所在乎的人的新鲜事","Find out something new about someone you care about"],["到户外做些轻松有趣的事：散步、慢跑、探索或放松","Do something playful outdoors - walk, run, explore, relax"],["找到一种新方式帮助或支持你所关心的公益事业","Find a new way to help or support a cause you care about"],["顺着新点子延伸，试着说“是的，那如果……呢？”","Build on new ideas by thinking \"Yes, and what if...\""],["透过他人的眼睛看世界，体会对方的视角","Look at life through someone else's eyes and see their perspective"],["尝试一种新的自我关爱方式，善待自己","Try a new way to practice self-care and be kind to yourself"],["与一位不同年龄层的人聊聊","Connect with someone from a different generation"],["拓宽视野：阅读立场不同的报纸、杂志或网站","Broaden your perspective: read a different paper, magazine or site"],["用从未尝试过的食谱或食材来烹饪","Make a meal using a recipe or ingredient you've not tried before"],["向朋友学习一项新技能，或与他们分享你的拿手绝活","Learn a new skill from a friend or share one of yours with them"],["找一种新方式向你欣赏的人表达感谢","Find a new way to tell someone you appreciate them"],["固定拨出一段时间，投入你热爱的事物","Set aside a regular time to pursue an activity you love"],["与朋友分享一件你最近学会的实用小技能","Share with a friend something helpful you learned recently"],["以崭新或富有创意的方式发挥你的一项优势","Use one of your strengths in a new or creative way"],["尝试换个电台，或追一档新电视节目","Try out a different radio station or new TV show"],["了解朋友的业余爱好及其原因，和他们一起体验","Join a friend doing their hobby and find out why they love it"],["发挥你的艺术天分，设计一张暖心贺卡","Discover your artistic side. Design a friendly greeting card"],["尽情享受音乐：演奏、唱歌、舞动，或单纯用心聆听","Enjoy new music today. Play, sing, dance or listen"],["即使身处低谷，也要让自己满怀希望","Look for new reasons to be hopeful, even in tough times"]]},{"num":12,"zh":"十二月的善意 2026","en":"Kindness December 2026","files":["12-Dec 2026 Simplified Chinese.jpg","12-Dec 2026.jpg"],"items":[["传递善意，把这份 12 月的日历分享给更多人","Spread kindness and share the December calendar with others"],["联系一位无法见面的人，问问近况如何","Contact someone you can't see with to see how they are"],["主动帮助一位眼下正遇到困难的人","Offer to help someone who is facing difficulties at the moment"],["支持一个你真正在乎的公益组织或倡议","Support a charity, cause or campaign you really care about"],["送一份礼物给无家可归或感到孤单的人","Give a gift to someone who is homeless or feeling lonely"],["留下一句温暖的话，让有心人发现","Leave a positive message for someone else to find"],["今天尽可能多地对人送上善意的赞美","Give kind comments to as many people as possible today"],["为朋友或家人做一件贴心的小事","Do something helpful for a friend or family member"],["察觉自己或他人被苛责时，改用善意回应","Notice when you're hard on yourself or others and be kind instead"],["不带评判地全然倾听他人","Listen wholeheartedly to others without judging them"],["多买一份食品，捐给社区食物银行","Buy an extra item and donate it to a local food bank"],["慷慨一点，今天用食物、爱或善意款待他人","Be generous. Feed someone with food, love or kindness today"],["看看今天你能对多少个不同的人微笑","See how many different people you can smile at today"],["与所爱之人分享一段快乐回忆或一句启发","Share a happy memory or inspiring thought with a loved one"],["和邻居打个招呼，点亮对方的一天","Say hello to your neighbour and brighten up their day"],["对每个交谈的人都找出一句肯定的话","Look for something positive to say to everyone you speak to"],["表达感谢，列出别人为你做过的好事","Give thanks. List the kind things others have done for you"],["主动求助，让别人也体会到给予的快乐","Ask for help and let someone else discover the joy of giving"],["联系一位可能独处或感到孤立的人","Contact someone who may be alone or feeling isolated"],["送出你不需要的东西，去帮助有需要的人","Help others by giving away something that you don't need"],["珍惜善意，向为你付出的人道一声谢","Appreciate kindness and thank people who do things for you"],["祝贺一位成就可能被忽略的人","Congratulate someone for an achievement that may go unnoticed"],["选择给予或接受宽恕这份礼物","Choose to give or receive the gift of forgiveness"],["把快乐带给他人，分享一件让你笑出来的事","Bring joy to others. Share something which made you laugh"],["今天善待每一个人，也包括你自己！","Treat everyone with kindness today, including yourself!"],["走到户外，捡垃圾，为自然做件好事","Get outside. Pick up litter or do something kind for nature"],["给远方的亲人打个电话，问候聊聊","Call a relative who is far away to say hello and have a chat"],["善待地球：少吃一点肉，少用一点能源","Be kind to the planet. Eat less meat and use less energy"],["关掉电子设备，真正用心听人说话","Turn off digital devices and really listen to people"],["让某人知道你有多欣赏对方，以及为什么","Let someone know how much you appreciate them and why"],["为 2027 年规划一些新的善举","Plan some new acts of kindness to do in 2027"]]}],"meta":[{"num":1,"zh":"更快乐的一月 2026","en":"Happier January 2026","palette":["#D9234F","#FE908E","#1D76BA","#7ECAD7"],"weekStart":1},{"num":2,"zh":"友爱的二月 2026","en":"Friendly February 2026","palette":["#D9234F","#FE908E","#ED9410","#F4D64C"],"weekStart":1},{"num":3,"zh":"觉知的三月 2026","en":"Mindful March 2026","palette":["#6DA641","#DFD548","#ED9410","#F2EFA3"],"weekStart":0},{"num":4,"zh":"活力四月 2026","en":"Active April 2026","palette":["#1D76BA","#7ECAD7","#6DA641","#CAD444"],"weekStart":1},{"num":5,"zh":"有意义的五月 2026","en":"Meaningful May 2026","palette":["#D9234F","#FE908E","#1D76BA","#7ECAD7"],"weekStart":1},{"num":6,"zh":"快乐的六月 2026","en":"Joyful June 2026","palette":["#D9234F","#FE908E","#ED9410","#F4D64C"],"weekStart":1},{"num":7,"zh":"振作的七月 2026","en":"Jump Up July 2026","palette":["#6DA641","#DFD548","#E48D10","#F2EFA3"],"weekStart":1},{"num":8,"zh":"乐善好施的八月 2026","en":"Altruistic August 2026","palette":["#6DA641","#1D76BA","#7ECAD7","#CAD444"],"weekStart":6},{"num":9,"zh":"关爱自己的九月 2026","en":"Self-Care September 2026","palette":["#D9234F","#FE908E","#1C76BB","#7ECAD7"],"weekStart":1},{"num":10,"zh":"乐观的十月 2026","en":"Optimistic October 2026","palette":["#D9234F","#FE908E","#ED9410","#F4D64C"],"weekStart":1},{"num":11,"zh":"新的 11 月 2026","en":"New Ways November 2026","palette":["#6DA641","#DFD548","#E48D10","#F2EFA3"],"weekStart":0},{"num":12,"zh":"十二月的善意 2026","en":"Kindness December 2026","palette":["#6DA641","#1D76BA","#7ECAD7","#CAD444"],"weekStart":1}]}</script>
+<script>
+(function () {
+  "use strict";
+
+  const VERSION = "V5";
+  const STORAGE_KEY = "hd-happiness-calendar-" + VERSION;
+  const OLD_STORAGE_KEY = "happiness-calendar-2026-V1";
+  const MIN_YEAR = 2026;
+  const MAX_YEAR = 2045;
+  const data = JSON.parse(document.getElementById("calendar-data").textContent);
+  const months = data.months;
+  const meta = data.meta;
+
+  const realNow = new Date();
+  const today = {
+    y: realNow.getFullYear(),
+    m: realNow.getMonth() + 1,
+    d: realNow.getDate()
+  };
+  let currentYear = Math.min(MAX_YEAR, Math.max(MIN_YEAR, today.y));
+  let currentMonth = 1;
+  let currentDay = 1;
+  let lang = "both";
+  let done = new Set();
+
+  const $ = (id) => document.getElementById(id);
+  const pad = (n) => String(n).padStart(2, "0");
+  const keyOf = (y, m, d) => y + "-" + pad(m) + "-" + pad(d);
+  const isLeap = (y) => (y % 4 === 0 && y % 100 !== 0) || y % 400 === 0;
+  const daysIn = (y, m) => (m === 2 ? (isLeap(y) ? 29 : 28) : new Date(y, m, 0).getDate());
+  const actionAt = (m, d) => (m === 2 && d === 29 ? null : months[m - 1].items[d - 1]);
+  const cleanTitle = (s) => s.replace(/\s*20\d{2}\s*$/, "");
+  const serialOf = (y, m, d) => Math.floor(Date.UTC(y, m - 1, d) / 86400000);
+
+  function loadDone() {
+    try {
+      JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]").forEach((k) => done.add(k));
+    } catch (e) {}
+    try {
+      JSON.parse(localStorage.getItem(OLD_STORAGE_KEY) || "[]").forEach((k) => done.add(k));
+    } catch (e) {}
+    persist();
+  }
+  function persist() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify([...done])); } catch (e) {}
+  }
+  loadDone();
+
+  function luminance(hex) {
+    const c = hex.replace("#", "");
+    const r = parseInt(c.slice(0, 2), 16) / 255;
+    const g = parseInt(c.slice(2, 4), 16) / 255;
+    const b = parseInt(c.slice(4, 6), 16) / 255;
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  }
+  function textOn(hex) { return luminance(hex) > 0.58 ? "#173126" : "#FFFFFF"; }
+
+  function yearDoneCount() {
+    let n = 0;
+    done.forEach((k) => {
+      if (k.indexOf(currentYear + "-") !== 0) return;
+      const p = k.split("-");
+      if (+p[1] === 2 && +p[2] === 29) return;
+      n++;
+    });
+    return n;
+  }
+  function monthDoneCount(m) {
+    let n = 0;
+    for (let d = 1; d <= daysIn(currentYear, m); d++) {
+      if (d === 29 && m === 2) continue;
+      if (done.has(keyOf(currentYear, m, d))) n++;
+    }
+    return n;
+  }
+  function streakInfo() {
+    const serials = [];
+    done.forEach((k) => {
+      if (k.indexOf(currentYear + "-") !== 0) return;
+      const p = k.split("-");
+      if (+p[1] === 2 && +p[2] === 29) return;
+      serials.push(serialOf(+p[0], +p[1], +p[2]));
+    });
+    serials.sort((a, b) => a - b);
+    const set = new Set(serials);
+    let best = 0, run = 0, prev = null;
+    serials.forEach((s) => {
+      run = prev !== null && s === prev + 1 ? run + 1 : 1;
+      if (run > best) best = run;
+      prev = s;
+    });
+    let cur = 0;
+    if (currentYear === today.y) {
+      let anchor = serialOf(today.y, today.m, today.d);
+      if (!set.has(anchor)) anchor -= 1;
+      while (set.has(anchor)) { cur++; anchor--; }
+    } else {
+      let anchor = serials.length ? serials[serials.length - 1] : -1;
+      while (anchor >= 0 && set.has(anchor)) { cur++; anchor--; }
+    }
+    return { cur: cur, best: best };
+  }
+
+  function weekdayLabels(weekStart) {
+    const cn = ["日", "一", "二", "三", "四", "五", "六"];
+    const en = ["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"];
+    const out = [];
+    for (let i = 0; i < 7; i++) {
+      const idx = (weekStart + i) % 7;
+      out.push({ cn: cn[idx], en: en[idx] });
+    }
+    return out;
+  }
+
+  function renderYearSelect() {
+    const sel = $("year-select");
+    if (!sel.options.length) {
+      for (let y = MIN_YEAR; y <= MAX_YEAR; y++) {
+        const o = document.createElement("option");
+        o.value = String(y);
+        o.textContent = y + " 年";
+        sel.appendChild(o);
+      }
+    }
+    sel.value = String(currentYear);
+    $("prev-year").disabled = currentYear <= MIN_YEAR;
+    $("next-year").disabled = currentYear >= MAX_YEAR;
+  }
+
+  function renderMonthTabs() {
+    const wrap = $("month-tabs");
+    wrap.innerHTML = "";
+    meta.forEach((m) => {
+      const btn = document.createElement("button");
+      btn.className = "month-tab" + (m.num === currentMonth ? " active" : "");
+      btn.textContent = pad(m.num) + " 月";
+      if (m.num === currentMonth) btn.style.background = m.palette[0];
+      btn.addEventListener("click", () => renderMonth(m.num, 1));
+      wrap.appendChild(btn);
+    });
+  }
+
+  function renderWeekdays(weekStart) {
+    const wrap = $("weekdays");
+    wrap.innerHTML = "";
+    weekdayLabels(weekStart).forEach((w) => {
+      const div = document.createElement("div");
+      div.className = "weekday";
+      div.textContent = lang === "en" ? w.en : lang === "zh" ? w.cn : w.cn + " " + w.en;
+      wrap.appendChild(div);
+    });
+  }
+
+  function renderCalendar() {
+    const m = meta[currentMonth - 1];
+    const dim = daysIn(currentYear, currentMonth);
+    const firstWeekday = new Date(currentYear, currentMonth - 1, 1).getDay();
+    const leading = (firstWeekday - m.weekStart + 7) % 7;
+    const grid = $("calendar-grid");
+    grid.innerHTML = "";
+
+    for (let i = 0; i < leading; i++) {
+      const blank = document.createElement("div");
+      blank.className = "blank";
+      grid.appendChild(blank);
+    }
+
+    for (let d = 1; d <= dim; d++) {
+      const item = actionAt(currentMonth, d);
+      const leapDay = !item;
+      const col = (leading + d - 1) % 7;
+      const bg = m.palette[col % m.palette.length];
+      const btn = document.createElement("button");
+      btn.className = "day";
+      if (leapDay) btn.classList.add("leap-day");
+      if (d === currentDay) btn.classList.add("selected");
+      if (currentYear === today.y && today.m === currentMonth && today.d === d) btn.classList.add("today");
+      if (done.has(keyOf(currentYear, currentMonth, d))) btn.classList.add("done");
+      btn.style.background = bg;
+      btn.style.color = textOn(bg);
+      btn.setAttribute("aria-label", currentYear + "年" + currentMonth + "月" + d + "日：" + (leapDay ? "闰日" : item[0]));
+
+      const num = document.createElement("span");
+      num.className = "day-num";
+      num.textContent = d;
+
+      const snippet = document.createElement("span");
+      snippet.className = "day-snippet";
+      snippet.textContent = leapDay ? "闰日 · Extra Day" : (lang === "en" ? item[1] : item[0]);
+
+      btn.append(num, snippet);
+      btn.addEventListener("click", () => renderMonth(currentMonth, d));
+      grid.appendChild(btn);
+    }
+  }
+
+  function renderDetail() {
+    const m = meta[currentMonth - 1];
+    const item = actionAt(currentMonth, currentDay);
+    const title = cleanTitle(m.zh) + " " + currentYear + " / " + cleanTitle(m.en) + " " + currentYear;
+    $("detail-kicker").textContent = "DAY " + pad(currentDay) + " · " + currentYear;
+    $("detail-day").textContent = pad(currentDay);
+    $("detail-theme").textContent = title;
+
+    if (!item) {
+      $("detail-cn").textContent = "闰日：365 条行动照常继续。今天是额外的一天，适合回顾与感恩。";
+      $("detail-en").textContent = "Leap Day: an extra day. The 365 actions continue as usual — a good day to reflect and give thanks.";
+      $("toggle-done").hidden = true;
+    } else {
+      $("detail-cn").textContent = item[0];
+      $("detail-en").textContent = item[1];
+      const isDone = done.has(keyOf(currentYear, currentMonth, currentDay));
+      $("toggle-done").hidden = false;
+      $("toggle-done").textContent = isDone ? "取消完成" : "标记完成";
+      $("toggle-done").classList.toggle("btn-secondary", isDone);
+      $("toggle-done").classList.toggle("btn-primary", !isDone);
+    }
+    $("detail-cn").parentElement.hidden = lang === "en";
+    $("detail-en").parentElement.hidden = lang === "zh";
+    $("month-progress").textContent = "本月完成 " + monthDoneCount(currentMonth) + " / " + daysIn(currentMonth === 2 ? 2025 : currentYear, currentMonth);
+  }
+
+  function renderTodayCard() {
+    const item = actionAt(today.m, today.d);
+    $("today-date").textContent = today.y + " 年 " + today.m + " 月 " + today.d + " 日";
+    $("today-cn").textContent = item ? item[0] : "闰日：回顾与感恩";
+    $("today-en").textContent = item ? item[1] : "Leap Day: reflect and give thanks.";
+    const n = yearDoneCount();
+    $("today-progress-bar").style.width = (n / 365 * 100).toFixed(1) + "%";
+    $("today-progress-label").textContent = currentYear + " 年已完成 " + n + " / 365";
+  }
+
+  function renderStats() {
+    const n = yearDoneCount();
+    const st = streakInfo();
+    $("kpi-year").textContent = n + " / 365";
+    $("kpi-year-label").textContent = currentYear + " 年完成";
+    $("kpi-streak").textContent = st.cur;
+    $("kpi-best").textContent = st.best;
+    $("kpi-rate").textContent = (n / 365 * 100).toFixed(1) + "%";
+    $("heatmap-year").textContent = currentYear;
+
+    const heat = $("heatmap");
+    heat.innerHTML = "";
+    for (let m = 1; m <= 12; m++) {
+      const row = document.createElement("div");
+      row.className = "heat-row";
+      const label = document.createElement("span");
+      label.className = "heat-label";
+      label.textContent = pad(m) + " 月";
+      row.appendChild(label);
+      const dim = daysIn(currentYear, m);
+      for (let d = 1; d <= 31; d++) {
+        const cell = document.createElement("button");
+        if (d > dim) {
+          cell.className = "heat-cell void";
+          cell.disabled = true;
+        } else {
+          cell.className = "heat-cell";
+          if (m === 2 && d === 29) cell.classList.add("leap");
+          else if (done.has(keyOf(currentYear, m, d))) cell.classList.add("done");
+          if (currentYear === today.y && today.m === m && today.d === d) cell.classList.add("today");
+          cell.title = currentYear + "-" + pad(m) + "-" + pad(d) + (m === 2 && d === 29 ? " 闰日" : (done.has(keyOf(currentYear, m, d)) ? " 已完成" : " 未打卡"));
+          cell.addEventListener("click", () => {
+            renderMonth(m, d);
+            $("calendar").scrollIntoView({ behavior: "smooth" });
+          });
+        }
+        row.appendChild(cell);
+      }
+      heat.appendChild(row);
+    }
+
+    const chart = $("month-chart");
+    chart.innerHTML = "";
+    for (let m = 1; m <= 12; m++) {
+      const doneN = monthDoneCount(m);
+      const total = m === 2 && isLeap(currentYear) ? 28 : daysIn(currentYear, m);
+      const row = document.createElement("div");
+      row.className = "chart-row";
+      const label = document.createElement("span");
+      label.className = "chart-label";
+      label.textContent = pad(m) + "月";
+      const track = document.createElement("div");
+      track.className = "chart-track";
+      const fill = document.createElement("div");
+      fill.className = "chart-fill";
+      fill.style.width = (doneN / total * 100).toFixed(1) + "%";
+      track.appendChild(fill);
+      const value = document.createElement("span");
+      value.className = "chart-value";
+      value.textContent = doneN + "/" + total;
+      row.append(label, track, value);
+      chart.appendChild(row);
+    }
+  }
+
+  function renderAll() {
+    renderYearSelect();
+    $("calendar-year").textContent = currentYear;
+    const m = meta[currentMonth - 1];
+    $("current-month").textContent = pad(currentMonth) + " 月 · " + cleanTitle(m.zh) + " / " + cleanTitle(m.en);
+    renderMonthTabs();
+    renderWeekdays(m.weekStart);
+    renderCalendar();
+    renderDetail();
+    renderTodayCard();
+    renderStats();
+  }
+
+  function renderMonth(m, d) {
+    currentMonth = m;
+    currentDay = d || 1;
+    renderAll();
+  }
+
+  function setLang(mode) {
+    lang = mode;
+    document.querySelectorAll("#lang-toggle button").forEach((b) => {
+      b.classList.toggle("active", b.dataset.lang === mode);
+    });
+    renderWeekdays(meta[currentMonth - 1].weekStart);
+    renderCalendar();
+    renderDetail();
+  }
+
+  function randomDay() {
+    const m = 1 + Math.floor(Math.random() * 12);
+    const total = daysIn(currentYear, m);
+    let d = 1 + Math.floor(Math.random() * total);
+    if (m === 2 && d === 29) d = 28;
+    renderMonth(m, d);
+    if (window.innerWidth < 980) $("calendar").scrollIntoView({ behavior: "smooth" });
+  }
+
+  function runSearch() {
+    const q = $("search-input").value.trim().toLowerCase();
+    const box = $("search-results");
+    if (!q) { box.hidden = true; return; }
+    const results = [];
+    months.forEach((m, mi) => {
+      m.items.forEach((item, i) => {
+        if (item[0].toLowerCase().includes(q) || item[1].toLowerCase().includes(q)) {
+          results.push({ m: mi + 1, d: i + 1, cn: item[0], en: item[1] });
+        }
+      });
+    });
+    $("search-title").textContent = "找到 " + results.length + " 条结果";
+    const list = $("search-list");
+    list.innerHTML = "";
+    results.slice(0, 40).forEach((r) => {
+      const btn = document.createElement("button");
+      btn.className = "result-item";
+      const date = document.createElement("span");
+      date.className = "result-date";
+      date.textContent = pad(r.m) + "/" + pad(r.d);
+      const text = document.createElement("span");
+      text.className = "result-text";
+      text.textContent = r.cn;
+      const small = document.createElement("small");
+      small.textContent = r.en;
+      text.appendChild(small);
+      btn.append(date, text);
+      btn.addEventListener("click", () => {
+        renderMonth(r.m, r.d);
+        $("calendar").scrollIntoView({ behavior: "smooth" });
+      });
+      list.appendChild(btn);
+    });
+    box.hidden = false;
+  }
+
+  function icsEscape(s) {
+    return String(s)
+      .replace(/\\/g, "\\\\")
+      .replace(/;/g, "\\;")
+      .replace(/,/g, "\\,")
+      .replace(/\r?\n/g, "\\n");
+  }
+  function icsFold(line) {
+    const encoder = new TextEncoder();
+    let out = "", bytes = 0;
+    for (const ch of line) {
+      const size = encoder.encode(ch).length;
+      if (bytes + size > 73) { out += "\r\n "; bytes = 1; }
+      out += ch;
+      bytes += size;
+    }
+    return out;
+  }
+  function nextDateStamp(y, m, d) {
+    const dt = new Date(Date.UTC(y, m - 1, d + 1));
+    return String(dt.getUTCFullYear()) + pad(dt.getUTCMonth() + 1) + pad(dt.getUTCDate());
+  }
+  function exportICS() {
+    const scope = $("ics-scope").value;
+    const stamp = realNow.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
+    const lines = [
+      "BEGIN:VCALENDAR",
+      "VERSION:2.0",
+      "PRODID:-//幸福行动家//Happiness Calendar//ZH",
+      "CALSCALE:GREGORIAN",
+      "METHOD:PUBLISH",
+      "X-WR-CALNAME:幸福行动家 " + currentYear + " 行动日历"
+    ];
+    const monthList = scope === "month" ? [currentMonth] : Array.from({ length: 12 }, (_, i) => i + 1);
+    monthList.forEach((m) => {
+      const dim = daysIn(currentYear, m);
+      for (let d = 1; d <= dim; d++) {
+        const item = actionAt(m, d);
+        if (!item) continue;
+        const summary = lang === "en" ? item[1] : lang === "zh" ? item[0] : item[0] + " / " + item[1];
+        const other = lang === "en" ? item[0] : item[1];
+        const dateStamp = String(currentYear) + pad(m) + pad(d);
+        lines.push(
+          "BEGIN:VEVENT",
+          "UID:happiness-" + dateStamp + "@hd-happiness-calendar",
+          "DTSTAMP:" + stamp,
+          "DTSTART;VALUE=DATE:" + dateStamp,
+          "DTEND;VALUE=DATE:" + nextDateStamp(currentYear, m, d),
+          "SUMMARY:" + icsEscape(summary),
+          "DESCRIPTION:" + icsEscape(other + "\n来源：https://actionforhappiness.org/"),
+          "STATUS:CONFIRMED",
+          "TRANSP:TRANSPARENT",
+          "END:VEVENT"
+        );
+      }
+    });
+    lines.push("END:VCALENDAR");
+    const text = lines.map(icsFold).join("\r\n") + "\r\n";
+    const blob = new Blob([text], { type: "text/calendar;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "幸福行动家-" + currentYear + (scope === "month" ? "-" + pad(currentMonth) + "月" : "") + ".ics";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  $("prev-month").addEventListener("click", () => renderMonth(currentMonth === 1 ? 12 : currentMonth - 1, 1));
+  $("next-month").addEventListener("click", () => renderMonth(currentMonth === 12 ? 1 : currentMonth + 1, 1));
+  $("prev-year").addEventListener("click", () => {
+    if (currentYear > MIN_YEAR) { currentYear--; renderAll(); }
+  });
+  $("next-year").addEventListener("click", () => {
+    if (currentYear < MAX_YEAR) { currentYear++; renderAll(); }
+  });
+  $("year-select").addEventListener("change", (e) => {
+    currentYear = +e.target.value;
+    renderAll();
+  });
+  $("today-btn").addEventListener("click", () => {
+    currentYear = Math.min(MAX_YEAR, Math.max(MIN_YEAR, today.y));
+    renderMonth(today.m, today.d);
+  });
+  $("random-btn").addEventListener("click", randomDay);
+  $("hero-random").addEventListener("click", () => {
+    randomDay();
+    $("calendar").scrollIntoView({ behavior: "smooth" });
+  });
+  $("ics-btn").addEventListener("click", exportICS);
+  $("print-btn").addEventListener("click", () => window.print());
+  $("search-input").addEventListener("input", runSearch);
+  document.querySelectorAll("#lang-toggle button").forEach((b) => {
+    b.addEventListener("click", () => setLang(b.dataset.lang));
+  });
+  $("toggle-done").addEventListener("click", () => {
+    const k = keyOf(currentYear, currentMonth, currentDay);
+    if (done.has(k)) done.delete(k); else done.add(k);
+    persist();
+    renderCalendar();
+    renderDetail();
+    renderTodayCard();
+    renderStats();
+  });
+  document.addEventListener("keydown", (e) => {
+    if (["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement.tagName)) return;
+    if (e.key === "ArrowLeft") renderMonth(currentMonth === 1 ? 12 : currentMonth - 1, 1);
+    if (e.key === "ArrowRight") renderMonth(currentMonth === 12 ? 1 : currentMonth + 1, 1);
+  });
+
+  $("footer-version").textContent = "幸福行动家 · 365 条行动建议 · 每年循环 · " + VERSION;
+  // footer-credit 为静态文案，避免 JS 覆盖导致丢失
+  renderMonth(today.m, today.d);
+})();
+</script>
+</body>
+</html>
