@@ -7,13 +7,15 @@
 <meta name="description" content="幸福行动家：按月份与日期整理的中英文幸福行动日历，共 365 条可搜索、可标记、可切换年份的行动建议。">
 <title>幸福行动家 · 中英文行动日历</title>
 <!--
-VERSION = "V5"
+VERSION = "V7"
 CHANGELOG
 V1 2026-12-02 初版：建立响应式单文件网页；复刻 Action for Happiness 日历视觉语言；接入 365 条中英文行动；支持月份导航、双语切换、搜索、今日行动、完成标记与打印。
 V2 2026-12-02 改版：新增 2026–2045 年份切换（同一套 365 条行动按日期跨年复用，闰日单独处理）；新增 ICS 日历导出（全年/本月）；新增每日打卡统计（完成数、当前/最长连续、完成率、年度热力图、月度柱状图）；修正星期标签 Sunday-first 偏移；本地存储改为跨年统一键并迁移 V1 打卡数据；主文件更名为 hd-happiness-calendar.html，index.html 改为跳转页。
 V3 2026-12-02 微调：footer 新增版权信息「Powered By Kan Man Tang」；优化手机端热力图滚动提示与窄屏细节。
 V4 2026-12-02 修复：日历日期格点击无反应（V2 重构删除了 selectDay 函数但遗留调用，改为 renderMonth），全量点击处理器回归测试通过。
 V5 2026-12-02 调整：移除两处 section-heading 段落的 max-width 以避免自动换行；页脚改为「365 条行动建议」；导航顺序对齐正文（理念→幸福心理学→行动日历→打卡统计→来源）；新增「幸福心理学」PERMA 知识模块。
+V6 2026-12-05 修复与新增：① 12 月 31 日「为 20XX 年规划一些新的善举」的年份写死为 2027，改为按所选年份动态指向下一年（2026→2027、2027→2028 … 2045→2046），中英文同步，覆盖日历格、详情卡、今日卡、搜索与 ICS 导出全部出口；② 新增「幸福感评估」科学量表表格（SWLS / SHS / PANAS / PWBS / PERMA-Profiler / FS），放在「幸福心理学」之后并同步导航；③ 打卡数据的 localStorage 键与界面版本解耦并迁移历史键，避免升级版本后丢失打卡记录。
+V7 2026-12-05 新增：在「幸福感评估」内复刻 PERMA-Profiler 完整 23 题自测问卷（0–10 的 11 点量尺，五维各 3 题 + 负向情绪、健康、孤独感、总体幸福），实时计分与五维剖面、结果本地保存、重置；严格保留原题与量尺、不设官方切点，附作者授权与署名声明。
 -->
 <style>
 :root {
@@ -260,6 +262,138 @@ a { color: inherit; }
   font-size: 14px;
   color: var(--ink-soft);
 }
+
+/* 幸福感评估量表 */
+.scale-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  padding: 6px;
+}
+.scale-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.scale-table {
+  width: 100%;
+  min-width: 880px;
+  border-collapse: collapse;
+  font-size: 13px;
+  line-height: 1.65;
+}
+.scale-table caption {
+  caption-side: top;
+  text-align: left;
+  padding: 14px 14px 10px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.scale-table thead th {
+  background: var(--green);
+  color: #fff;
+  text-align: left;
+  font-size: 12px;
+  letter-spacing: .04em;
+  padding: 12px 14px;
+  white-space: nowrap;
+}
+.scale-table thead th:first-child { border-radius: 10px 0 0 0; }
+.scale-table thead th:last-child { border-radius: 0 10px 0 0; }
+.scale-table td {
+  padding: 14px;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink-soft);
+  vertical-align: top;
+}
+.scale-table tbody tr:last-child td { border-bottom: 0; }
+.scale-table tbody tr:nth-child(even) { background: var(--surface-soft); }
+.scale-table td:first-child { color: var(--ink); font-weight: 700; min-width: 155px; }
+.scale-name small {
+  display: block; font-weight: 400; color: var(--muted);
+  font-size: 11px; letter-spacing: .02em; margin-top: 3px;
+}
+.scale-tag {
+  display: inline-block; margin-top: 7px; padding: 2px 9px;
+  border-radius: 999px; background: var(--green-soft); color: var(--green);
+  font-size: 11px; font-weight: 700; text-decoration: none;
+}
+.scale-table .evidence { color: var(--ink); font-size: 12.5px; }
+.scale-hint { display: none; margin: 10px 0 0; font-size: 12px; color: var(--muted); text-align: center; }
+.scale-foot {
+  margin-top: 18px;
+  background: var(--green-soft);
+  border-radius: var(--radius-md);
+  padding: 18px 22px;
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+.scale-foot b { color: var(--ink); }
+.scale-foot ul { margin: 8px 0 10px; padding-left: 20px; }
+.scale-foot li { margin: 5px 0; }
+.scale-foot .refs { margin: 0; font-size: 12px; color: var(--muted); line-height: 1.7; }
+
+/* PERMA-Profiler 自测问卷 */
+.quiz-card {
+  margin-top: 22px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+.quiz-head {
+  display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: space-between;
+  padding: 20px 22px;
+  background: linear-gradient(135deg, #0B672C, #12823A);
+  color: #fff;
+}
+.quiz-head h3 { margin: 0; font-size: 19px; }
+.quiz-head p { margin: 5px 0 0; font-size: 12.5px; opacity: .9; }
+.quiz-progress { font-size: 13px; font-weight: 700; white-space: nowrap; }
+.quiz-body { padding: 8px 22px 22px; }
+.quiz-intro { font-size: 13px; color: var(--ink-soft); margin: 14px 0 4px; }
+.quiz-item {
+  display: grid; grid-template-columns: 34px 1fr; gap: 12px;
+  padding: 14px 0; border-bottom: 1px solid var(--line);
+}
+.quiz-item:last-child { border-bottom: 0; }
+.quiz-num {
+  width: 30px; height: 30px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: var(--surface-soft); border: 1px solid var(--line);
+  font-size: 12px; font-weight: 700; color: var(--muted);
+}
+.quiz-item.answered .quiz-num { background: var(--green); border-color: var(--green); color: #fff; }
+.quiz-q { font-size: 14px; color: var(--ink); font-weight: 600; margin: 3px 0 10px; }
+.quiz-slider-row { display: flex; align-items: center; gap: 12px; }
+.quiz-anchor { font-size: 11px; color: var(--muted); white-space: nowrap; }
+.quiz-range { flex: 1; min-width: 0; accent-color: var(--green); }
+.quiz-value {
+  width: 42px; text-align: center; font-weight: 800; font-size: 16px;
+  color: var(--green); background: var(--green-soft); border-radius: 8px; padding: 4px 0;
+}
+.quiz-value.empty { color: var(--muted); background: var(--surface-soft); font-size: 12px; font-weight: 400; }
+.quiz-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 18px; }
+.quiz-msg { font-size: 12.5px; color: var(--muted); }
+.quiz-result { margin-top: 18px; border-top: 1px solid var(--line); padding-top: 18px; }
+.quiz-result h4 { margin: 0 0 4px; font-size: 16px; }
+.quiz-result .sub { margin: 0 0 16px; font-size: 12px; color: var(--muted); }
+.quiz-overall {
+  display: flex; align-items: baseline; gap: 12px;
+  background: var(--green-soft); border-radius: var(--radius-md);
+  padding: 14px 18px; margin-bottom: 16px;
+}
+.quiz-overall strong { font-size: 34px; color: var(--green); line-height: 1; }
+.quiz-overall span { font-size: 12.5px; color: var(--ink-soft); }
+.quiz-bar-row { display: grid; grid-template-columns: 92px 1fr 46px; gap: 10px; align-items: center; margin: 9px 0; }
+.quiz-bar-label { font-size: 12.5px; font-weight: 700; }
+.quiz-bar-track { height: 12px; background: var(--surface-soft); border-radius: 999px; overflow: hidden; }
+.quiz-bar-fill { height: 100%; border-radius: 999px; transition: width .4s ease; }
+.quiz-bar-score { font-size: 12.5px; font-weight: 700; text-align: right; }
+.quiz-extra { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 16px; }
+.quiz-extra div { background: var(--surface-soft); border-radius: 10px; padding: 10px 12px; font-size: 12px; color: var(--ink-soft); }
+.quiz-extra b { display: block; font-size: 18px; color: var(--ink); }
+.quiz-tip { margin-top: 14px; background: #FFF8E1; border-left: 3px solid var(--gold); border-radius: 8px; padding: 12px 16px; font-size: 13px; color: var(--ink-soft); }
+.quiz-credit { margin: 16px 0 0; font-size: 11.5px; line-height: 1.7; color: var(--muted); }
+.quiz-credit a { color: var(--green); }
 
 .calendar-section { padding-top: 24px; }
 .toolbar {
@@ -542,6 +676,13 @@ a { color: inherit; }
   .controls { width: 100%; }
   .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .perma-grid { grid-template-columns: 1fr; }
+  .scale-hint { display: block; }
+  .quiz-body { padding: 8px 16px 18px; }
+  .quiz-head { padding: 18px 16px; }
+  .quiz-item { grid-template-columns: 28px 1fr; gap: 8px; }
+  .quiz-anchor { font-size: 10px; }
+  .quiz-extra { grid-template-columns: repeat(2, 1fr); }
+  .quiz-bar-row { grid-template-columns: 76px 1fr 40px; gap: 7px; }
   .chart-grid { grid-template-columns: 1fr; }
   .stats-panel { padding: 18px; }
   .heat-hint { display: block; }
@@ -549,7 +690,7 @@ a { color: inherit; }
   .month-tab { padding: 12px 16px; font-size: 14px; }
 }
 @media print {
-  .site-header, .hero, #about, .toolbar, .month-tabs, .detail-card, .search-results, .source-card, .site-footer, #stats { display: none !important; }
+  .site-header, .hero, #about, #psychology, #wellbeing, #perma-quiz, .toolbar, .month-tabs, .detail-card, .search-results, .source-card, .site-footer, #stats { display: none !important; }
   .calendar-section { padding: 0; }
   .calendar-card { box-shadow: none; border: 0; padding: 0; }
   .day { break-inside: avoid; }
@@ -570,6 +711,7 @@ a { color: inherit; }
       <a href="#top">首页</a>
       <a href="#about">理念</a>
       <a href="#psychology">幸福心理学</a>
+      <a href="#wellbeing">幸福感评估</a>
       <a href="#calendar">行动日历</a>
       <a href="#stats">打卡统计</a>
       <a href="#source">来源</a>
@@ -649,6 +791,116 @@ a { color: inherit; }
       </article>
     </div>
     <div class="psych-note">这套 365 天行动日历，正是 PERMA 五要素的日常练习：每天一件小事，累积可持续的幸福感。</div>
+  </section>
+
+  <section class="section" id="wellbeing">
+    <div class="section-heading">
+      <h2>幸福感评估：有科学依据的量表</h2>
+      <p>幸福不只是「感觉不错」。积极心理学已把它发展成可测量的构念，并形成两条主要传统：以快乐与生活满意度为核心的<strong>主观幸福感（SWB）</strong>，以及以成长与自我实现为核心的<strong>心理幸福感（PWB）</strong>。下表列出经同行评议发表、具备信度与效度证据的常用自评量表。</p>
+    </div>
+    <div class="scale-card">
+      <div class="scale-scroll">
+        <table class="scale-table">
+          <caption>按「想测什么」选量表 · 题量越少越适合日常自评，维度越多越适合研究或教练场景</caption>
+          <thead>
+            <tr>
+              <th>量表</th>
+              <th>提出者 / 年份</th>
+              <th>测量内容</th>
+              <th>题量与计分</th>
+              <th>科学性证据（信度 / 效度）</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="scale-name">生活满意度量表<small>SWLS · Satisfaction With Life Scale</small></td>
+              <td>Diener, Emmons, Larsen &amp; Griffin<br>1985</td>
+              <td>主观幸福感的<strong>认知成分</strong>：对整体生活的满意度评价</td>
+              <td>5 题 · 7 点同意度<br>总分 5–35</td>
+              <td class="evidence">原始验证 α = .87、两个月重测 r = .82，单因素结构解释 66% 方差；经四十年跨文化检验具测量不变性，被视为生活满意度测量的「金标准」。</td>
+            </tr>
+            <tr>
+              <td class="scale-name">主观幸福量表<small>SHS · Subjective Happiness Scale</small></td>
+              <td>Lyubomirsky &amp; Lepper<br>1999</td>
+              <td>整体主观幸福：绝对幸福感、与同侪比较的相对幸福感、幸福特质</td>
+              <td>4 题 · 7 点<br>最简约的自评工具</td>
+              <td class="evidence">跨地区内部一致性 α = .74–.86；中文版 α = .84，验证性因素分析显示单因素模型适配最佳（Chien 等, 2020）。</td>
+            </tr>
+            <tr>
+              <td class="scale-name">正性负性情绪量表<small>PANAS · Positive and Negative Affect Schedule</small></td>
+              <td>Watson, Clark &amp; Tellegen<br>1988</td>
+              <td>主观幸福感的<strong>情感成分</strong>：正向情感与负向情感两个相互独立的维度</td>
+              <td>20 题（PA / NA 各 10 题）· 5 点频率</td>
+              <td class="evidence">与 SHS、SWLS 并列为主观幸福感三大标准计量工具；在大量研究中维持稳定良好的信效度品质（《教育心理学报》, 2025 综述）。</td>
+            </tr>
+            <tr>
+              <td class="scale-name">心理幸福感量表<small>PWBS · Psychological Well-Being Scale</small></td>
+              <td>Ryff<br>1989</td>
+              <td>心理幸福感六维度：自我接纳、正向关系、自主性、环境精熟、个人成长、生活目的</td>
+              <td>原版 84 题 / 简式 18 题 · 6 点</td>
+              <td class="evidence">简式中文版已完成信效度及测量不变性检验；各维度与生活满意度、正负向情感、自尊的相关方向均符合理论预期，具法则效度与区辨效度（《辅导与谘商学报》）。</td>
+            </tr>
+            <tr>
+              <td class="scale-name">PERMA 积极富能剖面<small>PERMA-Profiler</small><a class="scale-tag" href="#perma-quiz">与本页模型对应 · 立即自测 ↓</a></td>
+              <td>Butler &amp; Kern<br>2016</td>
+              <td>把 Seligman 的 PERMA 五支柱操作化为可测量维度，另含负向情绪、身体健康与孤独感</td>
+              <td>23 题 · 0–10 分<br>输出五维剖面，而非单一总分</td>
+              <td class="evidence">原始验证样本逾 30,000 人，各维度 α = .71–.95；中文版五因素 CFA 适配良好（CFI = .94、TLI = .92），α = .72–.90，五周重测 r = .65–.80，并具聚敛效度与区辨效度（2022）。</td>
+            </tr>
+            <tr>
+              <td class="scale-name">繁荣感量表<small>FS · Flourishing Scale</small></td>
+              <td>Diener 等<br>2010</td>
+              <td>自我实现取向的繁荣感：目标、关系、投入、胜任、乐观、社会价值等</td>
+              <td>8 题 · 7 点同意度<br>总分 8–56</td>
+              <td class="evidence">多国样本 α = .86–.90、一个月重测 r = .71，单因子结构 CFI ≥ .95；与 SWLS 相关 r = .62–.71；中文版在中国大学生中 α = .87、单因子拟合良好（Li 等, 2021）。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <p class="scale-hint">← 表格可左右滑动查看完整内容 →</p>
+    <div class="scale-foot">
+      <b>怎么读这张表</b>
+      <ul>
+        <li><b>先分清想测什么</b>：想快速看整体感受，用 SHS / SWLS；想看情绪起伏，用 PANAS；想看成长与意义，用 PWBS / FS；想对照本页 PERMA 五要素逐项盘点，用 PERMA-Profiler。</li>
+        <li><b>「信度」看稳定性，「效度」看是否真测到了幸福</b>：α 与重测 r 反映测量结果的一致性，因素分析与效标相关反映构念是否被正确测量；上表所列量表均经过同行评议发表及中文或跨文化验证。</li>
+        <li><b>使用边界</b>：这些是自评量表，用于自我探索、教学研究与教练场景，<b>不是临床诊断工具</b>；若持续处于情绪困扰，请寻求专业心理或医疗协助。</li>
+        <li><b>版权提示</b>：SWLS 可免费用于非商业学术研究（需引用原文）；PERMA-Profiler 由原作者团队公开免费提供；正式施测或商业使用前请查阅各量表授权条款。</li>
+      </ul>
+      <p class="refs">主要依据：Diener 等 (1985, <i>Journal of Personality Assessment</i>)；Lyubomirsky &amp; Lepper (1999)；Watson 等 (1988)；Ryff (1989)；Butler &amp; Kern (2016, <i>International Journal of Wellbeing</i>)；《教育心理学报》德福关系研究 (2025)、《辅导与谘商学报》心理幸福感量表简式中文版信效度研究、大学生「PERMA 积极富能量表—中文版」心理计量特性研究 (2022)。</p>
+    </div>
+
+    <div class="quiz-card" id="perma-quiz">
+      <div class="quiz-head">
+        <div>
+          <h3>立即自测 · PERMA-Profiler 完整 23 题</h3>
+          <p>0–10 分作答，约 3 分钟。作答与结果只保存在你本机浏览器，不上传、不记录。</p>
+        </div>
+        <div class="quiz-progress" id="quiz-progress">已答 0 / 23</div>
+      </div>
+      <div class="quiz-body">
+        <p class="quiz-intro">请依据「一般而言」的状态作答，凭第一感觉即可，答案没有好坏对错。每题拖动滑块选择 0–10 分，左右两端文字为该题的锚点。</p>
+        <div id="quiz-items"></div>
+        <div class="quiz-actions">
+          <button class="btn btn-primary" id="quiz-submit">查看我的 PERMA 剖面</button>
+          <button class="btn btn-secondary" id="quiz-reset">重新作答</button>
+          <span class="quiz-msg" id="quiz-msg"></span>
+        </div>
+        <div class="quiz-result" id="quiz-result" hidden>
+          <h4>你的 PERMA 五维剖面</h4>
+          <p class="sub">分数为各维度 3 题的平均分（0–10）。作者未设官方切点，请勿据此给自己贴标签。</p>
+          <div class="quiz-overall"><strong id="quiz-overall-score">—</strong><span>综合幸福参考分 · 15 道 PERMA 题 + 总体幸福题的平均</span></div>
+          <div id="quiz-bars"></div>
+          <div class="quiz-extra" id="quiz-extra"></div>
+          <div class="quiz-tip" id="quiz-tip"></div>
+        </div>
+        <p class="quiz-credit">
+          题目依据 Butler, J. &amp; Kern, M. L. (2016). <i>The PERMA-Profiler: A brief multidimensional measure of flourishing. International Journal of Wellbeing, 6(3), 1–48.</i> 原量表为 23 题、0–10 的 11 点量尺；本页完整保留题目、顺序、量尺与计分方式，未删题、未改尺度、未设切点。量表由作者公开免费提供用于研究与非商业用途（须署名），商业使用请联系 The Wellbeing Lab：
+          <a href="https://www.peggykern.org/questionnaires.html" target="_blank" rel="noopener">peggykern.org/questionnaires.html</a>。
+          中文题目为学习整理转写，正式研究请使用作者团队发布的官方译本并核对授权条款。本页为个人学习自用，<b>非临床诊断工具</b>。
+        </p>
+      </div>
+    </div>
   </section>
 
   <section class="section calendar-section" id="calendar">
@@ -756,7 +1008,7 @@ a { color: inherit; }
 </main>
 
 <footer class="site-footer">
-  <span id="footer-version">幸福行动家 · 365 条行动建议 · 每年循环 · V5</span>
+  <span id="footer-version">幸福行动家 · 365 条行动建议 · 每年循环 · V7</span>
   <span class="footer-credit">Powered By Kan Man Tang</span>
 </footer>
 
@@ -765,9 +1017,13 @@ a { color: inherit; }
 (function () {
   "use strict";
 
-  const VERSION = "V5";
-  const STORAGE_KEY = "hd-happiness-calendar-" + VERSION;
-  const OLD_STORAGE_KEY = "happiness-calendar-2026-V1";
+  const VERSION = "V7";
+  // 打卡数据与界面版本解耦，避免每次改版换 key 导致历史记录丢失
+  const STORAGE_KEY = "hd-happiness-calendar-done";
+  const LEGACY_KEYS = [
+    "hd-happiness-calendar-V5", "hd-happiness-calendar-V4", "hd-happiness-calendar-V3",
+    "hd-happiness-calendar-V2", "hd-happiness-calendar-V1", "happiness-calendar-2026-V1"
+  ];
   const MIN_YEAR = 2026;
   const MAX_YEAR = 2045;
   const data = JSON.parse(document.getElementById("calendar-data").textContent);
@@ -791,17 +1047,28 @@ a { color: inherit; }
   const keyOf = (y, m, d) => y + "-" + pad(m) + "-" + pad(d);
   const isLeap = (y) => (y % 4 === 0 && y % 100 !== 0) || y % 400 === 0;
   const daysIn = (y, m) => (m === 2 ? (isLeap(y) ? 29 : 28) : new Date(y, m, 0).getDate());
-  const actionAt = (m, d) => (m === 2 && d === 29 ? null : months[m - 1].items[d - 1]);
+  // 12 月 31 日文案含具体年份（「为 20XX 年规划一些新的善举」）。
+  // JSON 中保留 2027 作为基准模板（对应最早可选年份 2026），渲染时按所选年份
+  // 动态指向下一年：2026→2027、2027→2028 … 2045→2046，中英文同步替换。
+  const actionAt = (m, d, y) => {
+    if (m === 2 && d === 29) return null;
+    const base = months[m - 1].items[d - 1];
+    const year = y === undefined ? currentYear : y;
+    if (m === 12 && d === 31) {
+      const next = String(year + 1);
+      return [base[0].replace(/20\d{2}/, next), base[1].replace(/20\d{2}/, next)];
+    }
+    return base;
+  };
   const cleanTitle = (s) => s.replace(/\s*20\d{2}\s*$/, "");
   const serialOf = (y, m, d) => Math.floor(Date.UTC(y, m - 1, d) / 86400000);
 
   function loadDone() {
-    try {
-      JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]").forEach((k) => done.add(k));
-    } catch (e) {}
-    try {
-      JSON.parse(localStorage.getItem(OLD_STORAGE_KEY) || "[]").forEach((k) => done.add(k));
-    } catch (e) {}
+    [STORAGE_KEY].concat(LEGACY_KEYS).forEach((k) => {
+      try {
+        JSON.parse(localStorage.getItem(k) || "[]").forEach((d) => done.add(d));
+      } catch (e) {}
+    });
     persist();
   }
   function persist() {
@@ -929,7 +1196,7 @@ a { color: inherit; }
     }
 
     for (let d = 1; d <= dim; d++) {
-      const item = actionAt(currentMonth, d);
+      const item = actionAt(currentMonth, d, currentYear);
       const leapDay = !item;
       const col = (leading + d - 1) % 7;
       const bg = m.palette[col % m.palette.length];
@@ -959,7 +1226,7 @@ a { color: inherit; }
 
   function renderDetail() {
     const m = meta[currentMonth - 1];
-    const item = actionAt(currentMonth, currentDay);
+    const item = actionAt(currentMonth, currentDay, currentYear);
     const title = cleanTitle(m.zh) + " " + currentYear + " / " + cleanTitle(m.en) + " " + currentYear;
     $("detail-kicker").textContent = "DAY " + pad(currentDay) + " · " + currentYear;
     $("detail-day").textContent = pad(currentDay);
@@ -984,7 +1251,7 @@ a { color: inherit; }
   }
 
   function renderTodayCard() {
-    const item = actionAt(today.m, today.d);
+    const item = actionAt(today.m, today.d, today.y);
     $("today-date").textContent = today.y + " 年 " + today.m + " 月 " + today.d + " 日";
     $("today-cn").textContent = item ? item[0] : "闰日：回顾与感恩";
     $("today-en").textContent = item ? item[1] : "Leap Day: reflect and give thanks.";
@@ -1102,7 +1369,8 @@ a { color: inherit; }
     if (!q) { box.hidden = true; return; }
     const results = [];
     months.forEach((m, mi) => {
-      m.items.forEach((item, i) => {
+      m.items.forEach((base, i) => {
+        const item = actionAt(mi + 1, i + 1, currentYear);
         if (item[0].toLowerCase().includes(q) || item[1].toLowerCase().includes(q)) {
           results.push({ m: mi + 1, d: i + 1, cn: item[0], en: item[1] });
         }
@@ -1170,7 +1438,7 @@ a { color: inherit; }
     monthList.forEach((m) => {
       const dim = daysIn(currentYear, m);
       for (let d = 1; d <= dim; d++) {
-        const item = actionAt(m, d);
+        const item = actionAt(m, d, currentYear);
         if (!item) continue;
         const summary = lang === "en" ? item[1] : lang === "zh" ? item[0] : item[0] + " / " + item[1];
         const other = lang === "en" ? item[0] : item[1];
@@ -1246,6 +1514,177 @@ a { color: inherit; }
 
   $("footer-version").textContent = "幸福行动家 · 365 条行动建议 · 每年循环 · " + VERSION;
   // footer-credit 为静态文案，避免 JS 覆盖导致丢失
+
+  /* ---------- PERMA-Profiler 自测问卷（Butler & Kern, 2016） ----------
+     完整 23 题：15 道 PERMA 核心题（五维各 3 题）+ 负向情绪 3 + 健康 3
+     + 孤独感 1 + 总体幸福 1。保留官方题目顺序、0–10 的 11 点量尺与三种锚点：
+     a = 从不→总是，b = 完全没有→完全如此，c = 非常差→非常好。
+     计分：各维度取所属题目的平均分；不设官方切点，不做二分判断。 */
+  const QUIZ_KEY = "hd-perma-profiler-answers-v1";
+  const QUIZ_ANCHORS = {
+    a: ["从不", "总是"],
+    b: ["完全没有", "完全如此"],
+    c: ["非常差", "非常好"]
+  };
+  const QUIZ_ITEMS = [
+    { k: "A1",  q: "你有多经常感觉到自己正在朝目标前进、取得进展？", a: "a" },
+    { k: "E1",  q: "你有多经常完全沉浸在自己所做的事情里？", a: "a" },
+    { k: "P1",  q: "总的来说，你有多经常感到开心、喜悦？", a: "a" },
+    { k: "NE1", q: "总的来说，你有多经常感到焦虑？", a: "a" },
+    { k: "A2",  q: "你有多经常达成自己为自己设定的重要目标？", a: "a" },
+    { k: "H1",  q: "总体而言，你如何评价自己的健康状况？", a: "c" },
+    { k: "M1",  q: "在多大程度上，你过着有目标、有意义的人生？", a: "b" },
+    { k: "R1",  q: "在需要的时候，你能在多大程度上得到他人的帮助和支持？", a: "b" },
+    { k: "M2",  q: "在多大程度上，你觉得自己所做的事有价值、值得做？", a: "b" },
+    { k: "E2",  q: "总的来说，你在多大程度上对事物感到兴奋和有兴趣？", a: "b" },
+    { k: "Lon", q: "在日常生活中，你感到有多孤单？", a: "b" },
+    { k: "H2",  q: "你对自己目前的身体健康状况有多满意？", a: "b" },
+    { k: "P2",  q: "总的来说，你有多经常有正面、积极的感觉？", a: "a" },
+    { k: "NE2", q: "总的来说，你有多经常感到生气、愤怒？", a: "a" },
+    { k: "A3",  q: "你有多经常感到自己有能力处理好该做的事、担起责任？", a: "a" },
+    { k: "NE3", q: "总的来说，你有多经常感到悲伤、沮丧？", a: "a" },
+    { k: "E3",  q: "做自己喜欢的事情时，你有多经常忘记时间？", a: "a" },
+    { k: "H3",  q: "与同龄、同性别的人相比，你的健康状况如何？", a: "c" },
+    { k: "R2",  q: "在多大程度上，你感觉到被人所爱？", a: "b" },
+    { k: "M3",  q: "总的来说，你在多大程度上觉得自己的人生有方向？", a: "b" },
+    { k: "R3",  q: "你对自己的人际关系有多满意？", a: "b" },
+    { k: "P3",  q: "在多大程度上，你感到满足、心安？", a: "b" },
+    { k: "O",   q: "综合各方面来看，你觉得自己有多幸福？", a: "b" }
+  ];
+  const QUIZ_DOMAINS = [
+    { key: "P", name: "积极情绪", color: "#D9234F", keys: ["P1", "P2", "P3"] },
+    { key: "E", name: "投入",     color: "#1D76BA", keys: ["E1", "E2", "E3"] },
+    { key: "R", name: "人际关系", color: "#0B672C", keys: ["R1", "R2", "R3"] },
+    { key: "M", name: "意义",     color: "#ED9410", keys: ["M1", "M2", "M3"] },
+    { key: "A", name: "成就",     color: "#6DA641", keys: ["A1", "A2", "A3"] }
+  ];
+  const QUIZ_TIPS = {
+    P: "从留意并记下一天里的美好小事开始，例如本日历 1 月的「列出你所感恩的事情及其原因」。",
+    E: "给自己留一段不被打断的时间，做一件会让你忘记时间的事。",
+    R: "主动联系一个人，或给身边的人一句真诚的感谢。",
+    M: "写下你真正在意的价值，再把一件日常小事与它连起来。",
+    A: "把大目标拆成一个今天就能完成的小步骤，完成后记下来。"
+  };
+  let quizAnswers = {};
+
+  function loadQuiz() {
+    try {
+      const obj = JSON.parse(localStorage.getItem(QUIZ_KEY) || "{}");
+      QUIZ_ITEMS.forEach((it) => {
+        const v = obj[it.k];
+        if (typeof v === "number" && v >= 0 && v <= 10) quizAnswers[it.k] = v;
+      });
+    } catch (e) {}
+  }
+  function persistQuiz() {
+    try { localStorage.setItem(QUIZ_KEY, JSON.stringify(quizAnswers)); } catch (e) {}
+  }
+  function quizAnswered() {
+    return QUIZ_ITEMS.filter((it) => quizAnswers[it.k] !== undefined).length;
+  }
+  function quizScore(keys) {
+    const vals = keys.map((k) => quizAnswers[k]).filter((v) => v !== undefined);
+    if (!vals.length) return 0;
+    return vals.reduce((a, b) => a + b, 0) / vals.length;
+  }
+  function updateQuizProgress() {
+    $("quiz-progress").textContent = "已答 " + quizAnswered() + " / 23";
+  }
+  function renderQuizItems() {
+    $("quiz-items").innerHTML = QUIZ_ITEMS.map((it, i) => {
+      const v = quizAnswers[it.k];
+      const has = v !== undefined;
+      const left = QUIZ_ANCHORS[it.a][0];
+      const right = QUIZ_ANCHORS[it.a][1];
+      return '<div class="quiz-item' + (has ? " answered" : "") + '" id="qi-' + it.k + '">' +
+        '<div class="quiz-num">' + (i + 1) + '</div>' +
+        '<div>' +
+          '<div class="quiz-q">' + it.q + '</div>' +
+          '<div class="quiz-slider-row">' +
+            '<span class="quiz-anchor">' + left + '</span>' +
+            '<input class="quiz-range" type="range" min="0" max="10" step="1" ' +
+              'data-k="' + it.k + '" value="' + (has ? v : 5) + '" ' +
+              'aria-label="第' + (i + 1) + '题：' + it.q + '">' +
+            '<span class="quiz-anchor">' + right + '</span>' +
+            '<span class="quiz-value' + (has ? "" : " empty") + '" id="qv-' + it.k + '">' +
+              (has ? v : "未答") + '</span>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+    }).join("");
+    updateQuizProgress();
+  }
+  function onQuizInput(e) {
+    const t = e.target;
+    if (!t || !t.classList || !t.classList.contains("quiz-range")) return;
+    const k = t.dataset.k;
+    quizAnswers[k] = +t.value;
+    const item = $("qi-" + k);
+    if (item) item.classList.add("answered");
+    const badge = $("qv-" + k);
+    if (badge) { badge.textContent = t.value; badge.classList.remove("empty"); }
+    updateQuizProgress();
+    persistQuiz();
+    $("quiz-msg").textContent = "";
+  }
+  function renderQuizResult() {
+    const scores = QUIZ_DOMAINS.map((d) => ({
+      key: d.key, name: d.name, color: d.color, score: quizScore(d.keys)
+    }));
+    const coreKeys = QUIZ_DOMAINS.reduce((acc, d) => acc.concat(d.keys), []).concat(["O"]);
+    $("quiz-overall-score").textContent = quizScore(coreKeys).toFixed(1);
+    $("quiz-bars").innerHTML = scores.map((d) =>
+      '<div class="quiz-bar-row">' +
+        '<span class="quiz-bar-label" style="color:' + d.color + '">' + d.key + " · " + d.name + '</span>' +
+        '<span class="quiz-bar-track"><span class="quiz-bar-fill" style="width:' +
+          (d.score * 10).toFixed(1) + "%;background:" + d.color + '"></span></span>' +
+        '<span class="quiz-bar-score">' + d.score.toFixed(1) + '</span>' +
+      '</div>'
+    ).join("");
+    const extras = [
+      ["负向情绪 N", quizScore(["NE1", "NE2", "NE3"]), "焦虑 / 生气 / 悲伤出现频率"],
+      ["身体健康 H", quizScore(["H1", "H2", "H3"]), "自评健康状况"],
+      ["孤独感",     quizScore(["Lon"]),             "单题，越高越常感到孤单"],
+      ["总体幸福 O", quizScore(["O"]),               "单题，综合自评"]
+    ];
+    $("quiz-extra").innerHTML = extras.map((x) =>
+      '<div><b>' + x[1].toFixed(1) + "</b>" + x[0] + "<br><small>" + x[2] + "</small></div>"
+    ).join("");
+    const lowest = scores.slice().sort((a, b) => a.score - b.score)[0];
+    $("quiz-tip").innerHTML = "<b>可以先用行动照顾「" + lowest.name + "」这一维</b>（本次 " +
+      lowest.score.toFixed(1) + " 分，五维中相对最低）：" + QUIZ_TIPS[lowest.key] +
+      " 分数只是当下的快照，幸福是流动的。";
+  }
+  function submitQuiz() {
+    const n = quizAnswered();
+    if (n < 23) {
+      $("quiz-msg").textContent = "还有 " + (23 - n) + " 题未作答，请全部完成后再查看结果。";
+      $("quiz-result").hidden = true;
+      return;
+    }
+    $("quiz-msg").textContent = "";
+    renderQuizResult();
+    $("quiz-result").hidden = false;
+    if ($("quiz-result").scrollIntoView) $("quiz-result").scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
+  function resetQuiz() {
+    quizAnswers = {};
+    persistQuiz();
+    renderQuizItems();
+    $("quiz-result").hidden = true;
+    $("quiz-msg").textContent = "已清空，可重新开始作答。";
+  }
+
+  loadQuiz();
+  renderQuizItems();
+  $("quiz-items").addEventListener("input", onQuizInput);
+  $("quiz-submit").addEventListener("click", submitQuiz);
+  $("quiz-reset").addEventListener("click", resetQuiz);
+  if (quizAnswered() === 23) {
+    renderQuizResult();
+    $("quiz-result").hidden = false;
+  }
+
   renderMonth(today.m, today.d);
 })();
 </script>
