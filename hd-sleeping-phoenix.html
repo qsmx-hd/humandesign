@@ -1,0 +1,1107 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2027 沉睡凤凰 · 蜕变三部曲｜能量圈 · 邓勤敏</title>
+<meta name="description" content="跨越四百年的时代交界：2027 年 2 月 15 日，计划的轮回交叉交棒沉睡凤凰的轮回交叉。三场线上讲座，带你从生活应用到底层原理，再到新年实践，稳住内在坐标。">
+<style>
+/* ============================================================
+   能量圈 · 量子人类图  |  暖棕金禅意配色
+   ink #2D2118 / paper #F5F0E8 / tan #C4956A / gold #D4A843
+   ============================================================ */
+:root{
+  --ink:#2D2118;
+  --ink-2:#3B2C20;
+  --ink-3:#584434;
+  --paper:#F5F0E8;
+  --paper-2:#FBF7F0;
+  --paper-3:#EFE7DA;
+  --tan:#C4956A;
+  --tan-soft:#D9B892;
+  --gold:#D4A843;
+  --gold-deep:#B28A2C;
+  --gold-pale:#F0E2BE;
+  --line:rgba(196,149,106,.30);
+  --line-strong:rgba(196,149,106,.55);
+  --muted:#7C6A57;
+  --white:#FFFCF7;
+  --shadow:0 18px 48px rgba(45,33,24,.10);
+  --shadow-sm:0 6px 20px rgba(45,33,24,.07);
+  --radius:16px;
+  --radius-lg:24px;
+  --serif:"Songti SC","STSong","Noto Serif SC","Source Han Serif SC",serif;
+  --sans:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:78px}
+body{
+  font-family:var(--sans);
+  background:var(--paper);
+  color:var(--ink);
+  line-height:1.85;
+  font-size:16px;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.serif{font-family:var(--serif)}
+.gold{color:var(--gold-deep)}
+
+/* ---------- top nav ---------- */
+.topbar{
+  position:sticky;top:0;z-index:100;
+  background:rgba(45,33,24,.94);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid rgba(212,168,67,.22);
+}
+.topbar-inner{
+  max-width:1120px;margin:0 auto;padding:12px 24px;
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+}
+.brand{display:flex;align-items:center;gap:10px;color:var(--paper-2)}
+.brand-mark{
+  width:34px;height:34px;border-radius:50%;
+  border:1px solid var(--gold);
+  display:grid;place-items:center;
+  font-family:var(--serif);font-size:17px;color:var(--gold);
+  background:radial-gradient(circle at center,rgba(212,168,67,.18),transparent 70%);
+}
+.brand-txt strong{font-family:var(--serif);font-size:16px;letter-spacing:2px;display:block;line-height:1.2}
+.brand-txt small{font-size:10px;letter-spacing:2.5px;color:var(--tan-soft);opacity:.85}
+.topnav{display:flex;align-items:center;gap:22px;font-size:13px;color:var(--tan-soft)}
+.topnav a:hover{color:var(--gold)}
+.topnav .nav-cta{
+  display:inline-flex;align-items:center;justify-content:center;line-height:1;
+  border:1px solid var(--gold);color:var(--gold);
+  padding:9px 16px;border-radius:999px;transition:.25s;
+}
+.topnav .nav-cta:hover{background:var(--gold);color:var(--ink)}
+.menu-btn{display:none;background:none;border:1px solid var(--tan);color:var(--gold);border-radius:8px;padding:6px 10px;font-size:13px}
+
+/* ---------- hero ---------- */
+.hero{
+  position:relative;overflow:hidden;
+  background:
+    radial-gradient(ellipse at 78% 12%,rgba(212,168,67,.16),transparent 46%),
+    radial-gradient(ellipse at 12% 88%,rgba(196,149,106,.12),transparent 50%),
+    linear-gradient(160deg,#2D2118 0%,#33251A 52%,#241A12 100%);
+  color:var(--paper-2);
+  padding:84px 0 76px;
+}
+.hero::before{
+  content:"";position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(212,168,67,.045) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(212,168,67,.045) 1px,transparent 1px);
+  background-size:64px 64px;
+  mask-image:radial-gradient(ellipse at 60% 40%,#000,transparent 78%);
+  pointer-events:none;
+}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center;position:relative;z-index:2}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:10px;
+  font-size:12px;letter-spacing:3px;color:var(--gold);
+  border:1px solid var(--line-strong);border-radius:999px;
+  padding:7px 16px;margin-bottom:26px;
+}
+.eyebrow::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--gold);box-shadow:0 0 12px var(--gold)}
+.hero h1{
+  font-family:var(--serif);
+  font-size:clamp(38px,5.2vw,64px);
+  line-height:1.25;letter-spacing:2px;font-weight:600;
+  margin-bottom:20px;
+}
+.hero h1 .glow{
+  background:linear-gradient(100deg,var(--gold-pale),var(--gold),var(--tan-soft));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero .lede{font-size:18px;color:var(--tan-soft);max-width:600px;margin-bottom:14px;line-height:1.9}
+.hero .lede2{font-size:15px;color:rgba(245,240,232,.66);max-width:600px;margin-bottom:32px}
+.hero-meta{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:34px}
+.meta-pill{
+  display:flex;align-items:center;gap:8px;
+  background:rgba(255,252,247,.055);
+  border:1px solid rgba(212,168,67,.22);
+  border-radius:10px;padding:10px 15px;font-size:13px;color:var(--paper-2);
+}
+.meta-pill b{color:var(--gold);font-weight:600}
+.meta-pill .ic{font-size:15px;opacity:.9}
+.hero-actions{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:14px 30px;border-radius:999px;font-size:15px;font-weight:600;
+  transition:transform .2s,box-shadow .2s,background .2s;cursor:pointer;border:none;
+}
+.btn-gold{
+  background:linear-gradient(135deg,var(--gold),var(--gold-deep));
+  color:var(--ink);box-shadow:0 10px 30px rgba(212,168,67,.28);
+}
+.btn-gold:hover{transform:translateY(-2px);box-shadow:0 14px 36px rgba(212,168,67,.42)}
+.btn-ghost{border:1px solid var(--line-strong);color:var(--gold);background:transparent}
+.btn-ghost:hover{background:rgba(212,168,67,.10)}
+.hero-note{font-size:12px;color:rgba(245,240,232,.5);margin-top:16px}
+
+/* mandala */
+.mandala-wrap{display:grid;place-items:center;position:relative}
+.mandala{
+  width:min(100%,430px);aspect-ratio:1;
+  animation:spin 90s linear infinite;
+  filter:drop-shadow(0 0 30px rgba(212,168,67,.22));
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+.mandala-core{
+  position:absolute;inset:0;display:grid;place-items:center;
+  text-align:center;pointer-events:none;
+}
+.mandala-core .ph{
+  font-family:var(--serif);font-size:clamp(52px,8vw,86px);
+  color:var(--gold);line-height:1;
+  text-shadow:0 0 26px rgba(212,168,67,.45);
+}
+.mandala-core .sub{font-size:11px;letter-spacing:5px;color:var(--tan-soft);margin-top:12px}
+.mandala-core .yr{font-family:var(--serif);font-size:15px;color:var(--gold-pale);margin-top:6px;letter-spacing:3px}
+
+/* hero bottom ribbon */
+.hero-ribbon{
+  position:relative;z-index:2;margin-top:64px;
+  border-top:1px solid rgba(212,168,67,.18);
+  padding-top:26px;
+  display:grid;grid-template-columns:repeat(4,1fr);gap:20px;
+}
+.ribbon-item{text-align:center}
+.ribbon-item .n{font-family:var(--serif);font-size:26px;color:var(--gold);display:block;line-height:1.2}
+.ribbon-item .t{font-size:12px;color:var(--tan-soft);letter-spacing:1px;margin-top:6px}
+
+/* ---------- section shell ---------- */
+section{padding:88px 0}
+.sec-head{text-align:center;max-width:960px;margin:0 auto 52px}
+.sec-kicker{
+  font-size:12px;letter-spacing:4px;color:var(--gold-deep);
+  font-weight:700;margin-bottom:14px;
+}
+.sec-head h2{
+  font-family:var(--serif);font-size:clamp(26px,3vw,34px);
+  line-height:1.4;letter-spacing:1px;margin-bottom:16px;
+  text-wrap:balance;text-align:center;
+}
+.sec-head h2 .nowrap{white-space:nowrap}
+@media(max-width:640px){.sec-head h2{font-size:clamp(22px,6vw,28px)}}
+.sec-head p{color:var(--muted);font-size:16px}
+.sec-num{
+  display:inline-grid;place-items:center;
+  width:34px;height:34px;border-radius:50%;
+  border:1px solid var(--line-strong);color:var(--gold-deep);
+  font-family:var(--serif);font-size:14px;margin-bottom:18px;
+}
+.sec-num.wide{
+  width:auto;min-width:34px;padding:0 13px;border-radius:999px;
+  white-space:nowrap;letter-spacing:1px;
+}
+.bg-alt{background:var(--paper-2)}
+.bg-dark{
+  background:linear-gradient(160deg,#2D2118,#33251A);
+  color:var(--paper-2);
+}
+.bg-dark .sec-head p,.bg-dark .sec-head h2{color:inherit}
+.bg-dark .sec-head p{color:var(--tan-soft)}
+
+/* ---------- toc ---------- */
+.toc-strip{
+  background:var(--paper-3);border-bottom:1px solid var(--line);
+}
+.toc-strip .wrap{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding-top:18px;padding-bottom:18px}
+.toc-strip a{
+  font-size:13px;padding:7px 14px;border-radius:999px;
+  border:1px solid var(--line);color:var(--ink-3);
+  transition:.2s;background:var(--paper-2);
+}
+.toc-strip a:hover{background:var(--ink);color:var(--gold);border-color:var(--ink)}
+
+/* ---------- cards ---------- */
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+.card{
+  background:var(--white);border:1px solid var(--line);
+  border-radius:var(--radius);padding:30px 28px;
+  box-shadow:var(--shadow-sm);transition:transform .25s,box-shadow .25s;
+}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.card .icon{
+  width:46px;height:46px;border-radius:12px;
+  background:linear-gradient(135deg,var(--gold-pale),var(--paper-3));
+  display:grid;place-items:center;font-size:22px;margin-bottom:18px;
+  border:1px solid var(--line);
+}
+.card h3{font-family:var(--serif);font-size:20px;margin-bottom:10px;letter-spacing:.5px}
+.card p{font-size:14px;color:var(--muted);line-height:1.85}
+.card .tag{
+  display:inline-block;margin-top:16px;font-size:11px;letter-spacing:1px;
+  color:var(--gold-deep);border-bottom:1px solid var(--gold);padding-bottom:2px;
+}
+
+/* intro feature */
+.intro-box{
+  background:var(--white);border:1px solid var(--line);
+  border-radius:var(--radius-lg);padding:44px;box-shadow:var(--shadow);
+  position:relative;overflow:hidden;
+}
+.intro-box::after{
+  content:"";position:absolute;right:-70px;top:-70px;width:220px;height:220px;
+  border-radius:50%;border:1px solid var(--line);
+}
+.intro-box p{font-size:17px;line-height:2;margin-bottom:18px;color:var(--ink-2)}
+.intro-box p:last-child{margin-bottom:0}
+.intro-list{list-style:none;margin-top:26px;display:grid;gap:12px}
+.intro-list li{
+  display:flex;gap:12px;align-items:flex-start;font-size:15px;color:var(--ink-2);
+}
+.intro-list li::before{
+  content:"✦";color:var(--gold-deep);font-size:14px;flex:none;margin-top:4px;
+}
+
+/* fact band */
+.fact-band{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:1px;
+  background:var(--line-strong);border-radius:var(--radius);overflow:hidden;
+  margin-top:36px;
+}
+.fact-band>div{background:var(--white);padding:26px 22px;text-align:center}
+.fact-band .k{font-family:var(--serif);font-size:24px;color:var(--gold-deep);display:block;margin-bottom:6px}
+.fact-band .v{font-size:13px;color:var(--muted)}
+
+/* ---------- impact ---------- */
+.impact-card{
+  background:rgba(255,252,247,.055);
+  border:1px solid rgba(212,168,67,.24);
+  border-radius:var(--radius);padding:32px 28px;
+  transition:.25s;
+}
+.impact-card:hover{background:rgba(255,252,247,.09);transform:translateY(-4px)}
+.impact-card .ch{
+  display:inline-block;font-family:var(--serif);font-size:15px;
+  color:var(--ink);background:var(--gold);
+  border-radius:8px;padding:3px 12px;margin-bottom:18px;letter-spacing:1px;
+}
+.impact-card h3{font-family:var(--serif);font-size:21px;margin-bottom:14px;color:var(--gold-pale)}
+.impact-card p{font-size:14.5px;color:var(--tan-soft);line-height:1.9}
+
+/* table */
+.table-wrap{overflow-x:auto;margin-top:44px;border-radius:var(--radius);border:1px solid var(--line);background:var(--white)}
+table{width:100%;border-collapse:collapse;min-width:880px;table-layout:fixed;font-size:14.5px}
+th,td{padding:16px 16px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere}
+thead th{
+  background:var(--ink);color:var(--gold-pale);
+  font-family:var(--serif);font-weight:500;letter-spacing:1px;font-size:15px;
+}
+thead th:first-child{color:var(--tan-soft)}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:nth-child(even){background:var(--paper-2)}
+/* 五列配比：场次窄 / 日期中 / 主题中 / 适合对象宽 / 核心收获宽 */
+thead th:nth-child(1),tbody td:nth-child(1){width:9%}
+thead th:nth-child(2),tbody td:nth-child(2){width:17%}
+thead th:nth-child(3),tbody td:nth-child(3){width:23%}
+thead th:nth-child(4),tbody td:nth-child(4){width:25%}
+thead th:nth-child(5),tbody td:nth-child(5){width:26%}
+tbody td:first-child{font-weight:600;color:var(--ink)}
+tbody td:nth-child(2){color:var(--muted)}
+tbody td:nth-child(3){color:var(--ink-2)}
+td .old{color:var(--muted)}
+td .new{color:var(--gold-deep);font-weight:600}
+
+/* ---------- session cards ---------- */
+.session{
+  background:var(--white);border:1px solid var(--line);
+  border-radius:var(--radius-lg);overflow:hidden;
+  box-shadow:var(--shadow-sm);margin-bottom:28px;
+  display:grid;grid-template-columns:250px 1fr;
+}
+.session:last-child{margin-bottom:0}
+.session-side{
+  background:linear-gradient(165deg,var(--ink),var(--ink-2));
+  color:var(--paper-2);padding:34px 28px;
+  display:flex;flex-direction:column;justify-content:space-between;
+  position:relative;overflow:hidden;
+}
+.session-side::after{
+  content:"";position:absolute;width:180px;height:180px;border-radius:50%;
+  border:1px solid rgba(212,168,67,.16);bottom:-90px;left:-60px;
+}
+.session-num{font-family:var(--serif);font-size:52px;color:var(--gold);line-height:1;opacity:.85}
+.session-date{font-size:13px;color:var(--gold-pale);letter-spacing:1px;margin-top:18px;line-height:1.7}
+.session-time{font-size:12px;color:var(--tan-soft);margin-top:4px}
+.session-audience{
+  margin-top:26px;padding-top:18px;border-top:1px solid rgba(212,168,67,.22);
+  font-size:12px;color:var(--tan-soft);line-height:1.7;
+}
+.session-audience b{color:var(--gold);display:block;margin-bottom:4px;letter-spacing:1px}
+.session-body{padding:36px 38px}
+.session-body h3{
+  font-family:var(--serif);font-size:clamp(21px,2.4vw,28px);
+  line-height:1.5;margin-bottom:14px;letter-spacing:.5px;
+}
+.session-body .lead{font-size:15px;color:var(--muted);margin-bottom:22px;line-height:1.9}
+.outline{list-style:none;counter-reset:ol;display:grid;gap:12px}
+.outline li{
+  position:relative;padding-left:38px;font-size:14.5px;color:var(--ink-2);
+  counter-increment:ol;line-height:1.75;
+}
+.outline li::before{
+  content:"0" counter(ol);
+  position:absolute;left:0;top:1px;
+  font-family:var(--serif);font-size:13px;color:var(--gold-deep);
+  border-bottom:1px solid var(--gold);line-height:1.4;
+}
+.outline li b{color:var(--ink)}
+
+/* ---------- prepare ---------- */
+.prepare-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.prepare-card{
+  background:rgba(255,252,247,.05);
+  border:1px solid rgba(212,168,67,.24);
+  border-radius:var(--radius);padding:34px 28px;
+}
+.prepare-card .step{
+  font-family:var(--serif);font-size:13px;color:var(--ink);
+  background:var(--gold);border-radius:6px;padding:2px 10px;display:inline-block;margin-bottom:20px;
+}
+.prepare-card h3{font-family:var(--serif);font-size:20px;margin-bottom:12px;color:var(--gold-pale)}
+.prepare-card p{font-size:14px;color:var(--tan-soft);line-height:1.9}
+.prepare-card .hint{display:block;margin-top:16px;font-size:12px;color:var(--gold);border-top:1px solid rgba(212,168,67,.2);padding-top:14px}
+
+/* ---------- faq ---------- */
+.faq{max-width:840px;margin:0 auto;display:grid;gap:14px}
+details{
+  background:var(--white);border:1px solid var(--line);
+  border-radius:12px;padding:0 22px;transition:.2s;
+}
+details[open]{border-color:var(--line-strong);box-shadow:var(--shadow-sm)}
+summary{
+  cursor:pointer;list-style:none;padding:20px 44px 20px 0;
+  font-family:var(--serif);font-size:17px;color:var(--ink);
+  position:relative;font-weight:600;
+}
+summary::-webkit-details-marker{display:none}
+summary::after{
+  content:"+";position:absolute;right:4px;top:50%;transform:translateY(-50%);
+  font-family:var(--sans);font-size:22px;color:var(--gold-deep);font-weight:400;
+}
+details[open] summary::after{content:"−"}
+details p{padding:0 30px 22px 0;font-size:14.5px;color:var(--muted);line-height:1.9}
+details p b{color:var(--gold-deep)}
+
+/* ---------- teacher ---------- */
+.teacher{
+  display:grid;grid-template-columns:300px 1fr;gap:48px;align-items:center;
+  background:var(--white);border:1px solid var(--line);
+  border-radius:var(--radius-lg);padding:44px;box-shadow:var(--shadow);
+}
+.teacher-portrait{
+  aspect-ratio:1;border-radius:50%;
+  background:
+    radial-gradient(circle at 50% 46%,rgba(212,168,67,.18),transparent 62%),
+    linear-gradient(160deg,var(--paper-3),var(--white));
+  border:1px solid var(--line-strong);
+  display:grid;place-items:center;position:relative;
+}
+.teacher-portrait::before,.teacher-portrait::after{
+  content:"";position:absolute;border-radius:50%;border:1px dashed var(--line-strong);
+}
+.teacher-portrait::before{inset:14px}
+.teacher-portrait::after{inset:32px;border-style:solid;opacity:.5}
+.teacher-portrait .zi{
+  font-family:var(--serif);font-size:96px;color:var(--gold-deep);
+  text-shadow:0 4px 18px rgba(212,168,67,.3);z-index:1;
+}
+.teacher-info .name{font-family:var(--serif);font-size:30px;margin-bottom:6px}
+.teacher-info .title{font-size:14px;color:var(--gold-deep);letter-spacing:2px;margin-bottom:22px}
+.teacher-info p{font-size:15px;color:var(--ink-2);line-height:2;margin-bottom:16px}
+.teacher-tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.teacher-tags span{
+  font-size:12px;padding:7px 14px;border-radius:999px;
+  background:var(--paper-3);border:1px solid var(--line);color:var(--ink-3);
+}
+.teacher-quote{
+  margin-top:26px;padding:18px 22px;border-left:3px solid var(--gold);
+  background:var(--paper-2);font-family:var(--serif);font-size:16px;color:var(--ink-2);
+}
+
+/* ---------- enroll ---------- */
+.enroll{
+  background:linear-gradient(160deg,#2D2118,#35271B);
+  color:var(--paper-2);position:relative;overflow:hidden;
+}
+.enroll::before{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(ellipse at 50% 0%,rgba(212,168,67,.16),transparent 55%);
+}
+.enroll-inner{position:relative;z-index:2;display:grid;grid-template-columns:1fr 400px;gap:56px;align-items:center}
+.enroll-copy h2{font-family:var(--serif);font-size:clamp(28px,3.6vw,42px);line-height:1.4;margin-bottom:18px}
+.enroll-copy p{font-size:16px;color:var(--tan-soft);line-height:1.95;margin-bottom:14px}
+.enroll-copy .deadline{
+  display:inline-flex;align-items:center;gap:8px;margin-top:18px;
+  font-size:13px;color:var(--gold);border:1px solid var(--line-strong);
+  padding:8px 16px;border-radius:999px;
+}
+.price-card{
+  background:var(--white);color:var(--ink);
+  border-radius:var(--radius-lg);padding:34px 30px;
+  box-shadow:0 24px 60px rgba(0,0,0,.28);
+  border:1px solid var(--gold);
+}
+.price-card .phead{text-align:center;border-bottom:1px dashed var(--line-strong);padding-bottom:22px;margin-bottom:22px}
+.price-card .phead small{font-size:12px;letter-spacing:2px;color:var(--muted)}
+.price-card .price{font-family:var(--serif);font-size:54px;color:var(--gold-deep);line-height:1.2;margin:8px 0}
+.price-card .price sup{font-size:24px;vertical-align:super}
+.price-card .price del{font-family:var(--sans,serif);font-size:24px;color:var(--muted);
+  text-decoration:line-through;text-decoration-thickness:2px;margin-left:14px;vertical-align:middle;opacity:.85}
+.price-card .pn{font-size:12px;color:var(--muted)}
+.price-card ul{list-style:none;display:grid;gap:12px;margin-bottom:26px}
+.price-card li{font-size:14px;color:var(--ink-2);display:flex;gap:10px;align-items:flex-start;line-height:1.6}
+.price-card li::before{content:"✓";color:var(--gold-deep);font-weight:700;flex:none}
+.price-card .btn{width:100%}
+.price-card .fine{font-size:11px;color:var(--muted);text-align:center;margin-top:14px;line-height:1.7}
+
+/* ---------- footer ---------- */
+footer{background:#1F1710;color:var(--tan-soft);padding:38px 0;font-size:12px}
+.footer-inner{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:center}
+.footer-inner .fl{display:flex;gap:18px;flex-wrap:wrap}
+.footer-inner a:hover{color:var(--gold)}
+.footer-ver{color:var(--gold);letter-spacing:1px}
+
+/* ---------- responsive ---------- */
+@media (max-width:960px){
+  .hero-grid{grid-template-columns:1fr;gap:34px}
+  .mandala{width:min(74vw,340px)}
+  .hero-ribbon{grid-template-columns:repeat(2,1fr);gap:22px}
+  .grid-3,.prepare-grid{grid-template-columns:1fr}
+  .grid-2{grid-template-columns:1fr}
+  .session{grid-template-columns:1fr}
+  .session-side{flex-direction:row;align-items:center;gap:22px;flex-wrap:wrap}
+  .session-audience{margin-top:0;padding-top:0;border-top:none;border-left:1px solid rgba(212,168,67,.22);padding-left:20px}
+  .teacher{grid-template-columns:1fr;gap:30px;padding:30px}
+  .teacher-portrait{width:220px;margin:0 auto}
+  .enroll-inner{grid-template-columns:1fr;gap:40px}
+  .price-card{max-width:440px;margin:0 auto;width:100%}
+  .fact-band{grid-template-columns:1fr}
+}
+@media (max-width:680px){
+  section{padding:64px 0}
+  .hero{padding:60px 0 56px}
+  .topnav{display:none}
+  .topnav.open{
+    display:flex;position:absolute;top:100%;left:0;right:0;
+    flex-direction:column;gap:0;background:var(--ink);
+    padding:12px 24px 20px;border-bottom:1px solid var(--line-strong);
+  }
+  .topnav.open a{padding:10px 0;border-bottom:1px solid rgba(212,168,67,.12)}
+  .menu-btn{display:block}
+  .intro-box{padding:28px 22px}
+  .session-body{padding:28px 24px}
+  .toc-strip .wrap{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;padding-left:24px}
+  .toc-strip a{white-space:nowrap}
+  .price-card{padding:28px 22px}
+  .teacher-info .name{font-size:26px}
+}
+
+/* ---------- 微信报名弹窗 ---------- */
+.qr-modal{position:fixed;inset:0;z-index:1000;display:none;align-items:center;justify-content:center;
+  padding:24px;background:rgba(20,14,10,.78);backdrop-filter:blur(6px)}
+.qr-modal.open{display:flex}
+.qr-modal-card{position:relative;background:var(--paper);color:var(--ink);border:1px solid var(--gold);
+  border-radius:22px;padding:34px 40px 30px;max-width:420px;width:100%;text-align:center;
+  box-shadow:0 30px 80px rgba(0,0,0,.5);animation:qrIn .25s ease}
+@keyframes qrIn{from{transform:translateY(14px) scale(.96);opacity:0}to{transform:none;opacity:1}}
+.qr-modal-close{position:absolute;top:12px;right:16px;background:none;border:none;color:var(--muted);
+  font-size:26px;line-height:1;cursor:pointer;padding:4px 8px}
+.qr-modal-close:hover{color:var(--terra,#A8553A)}
+.qr-modal-card h3{font-family:var(--serif);font-size:24px;color:var(--gold-deep);margin-bottom:6px}
+.qr-modal-card .sub{font-size:14px;color:var(--muted);margin-bottom:18px}
+.qr-modal-card img{width:240px;height:240px;object-fit:contain;margin:0 auto 14px;
+  border:1px solid var(--line);border-radius:14px;background:#fff;padding:10px}
+.qr-modal-card .tip{font-size:14px;color:var(--ink-3);line-height:1.7}
+.qr-modal-card .tip b{color:var(--gold-deep)}
+</style>
+</head>
+<body>
+
+<!-- ============ TOP NAV ============ -->
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#top">
+      <span class="brand-mark">勤</span>
+      <span class="brand-txt"><strong>勤敏人类图</strong><small>QINMIN HUMAN DESIGN</small></span>
+    </a>
+    <nav class="topnav" id="topnav">
+      <a href="#what">课程介绍</a>
+      <a href="#why">时代交界</a>
+      <a href="#impact">三大影响</a>
+      <a href="#sessions">三部曲</a>
+      <a href="#faq">常见问题</a>
+      <a class="nav-cta" href="#enroll">立即报名</a>
+    </nav>
+    <button class="menu-btn" id="menuBtn" aria-label="打开菜单">☰ 菜单</button>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="top">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <span class="eyebrow">2027 · 四百年一遇的时代交界</span>
+        <h1><span class="glow">沉睡凤凰</span><br>蜕变三部曲</h1>
+        <p class="lede">2027 年 2 月 15 日，主导 1615–2027 年的「计划的轮回交叉」正式退场，交棒给未来四百年的「沉睡凤凰的轮回交叉」。</p>
+        <p class="lede2">这不是末日预言，而是一次文明底层频率的换轨。三场线上讲座，陪你从生活应用到底层原理，再到新年实践——在旧秩序退场前，找回最稳固的内在坐标。</p>
+        <div class="hero-meta">
+          <span class="meta-pill"><span class="ic">◷</span><b>三场直播</b> · 每场 1 小时</span>
+          <span class="meta-pill"><span class="ic">▣</span><b>线上进行</b> · 无限回放</span>
+          <span class="meta-pill"><span class="ic">◎</span><b>主讲</b> · 邓勤敏</span>
+        </div>
+        <div class="hero-actions">
+          <a class="btn btn-gold" href="#enroll">立即锁定席位 →</a>
+          <a class="btn btn-ghost" href="#sessions">查看三部曲大纲</a>
+        </div>
+        <p class="hero-note">※ 报名后即开放课前资料；完整回放可不限次数反复观看。</p>
+      </div>
+      <div class="mandala-wrap">
+        <svg class="mandala" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="mg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#D4A843"/><stop offset="100%" stop-color="#C4956A"/>
+            </linearGradient>
+          </defs>
+          <g fill="none" stroke="url(#mg)" stroke-width="1">
+            <circle cx="200" cy="200" r="190" opacity=".35"/>
+            <circle cx="200" cy="200" r="168" opacity=".55"/>
+            <circle cx="200" cy="200" r="140" opacity=".4"/>
+            <circle cx="200" cy="200" r="106" opacity=".7"/>
+            <circle cx="200" cy="200" r="72" opacity=".5"/>
+            <circle cx="200" cy="200" r="42" opacity=".8"/>
+            <g id="spokes">
+              <line x1="200" y1="10" x2="200" y2="390" opacity=".22"/>
+              <line x1="10" y1="200" x2="390" y2="200" opacity=".22"/>
+              <line x1="66" y1="66" x2="334" y2="334" opacity=".18"/>
+              <line x1="334" y1="66" x2="66" y2="334" opacity=".18"/>
+              <line x1="125" y1="34" x2="275" y2="366" opacity=".13"/>
+              <line x1="34" y1="125" x2="366" y2="275" opacity=".13"/>
+              <line x1="275" y1="34" x2="125" y2="366" opacity=".13"/>
+              <line x1="366" y1="125" x2="34" y2="275" opacity=".13"/>
+            </g>
+            <g id="petals" opacity=".5">
+              <path d="M200 60 Q230 100 200 140 Q170 100 200 60Z"/>
+              <path d="M200 260 Q230 300 200 340 Q170 300 200 260Z"/>
+              <path d="M60 200 Q100 170 140 200 Q100 230 60 200Z"/>
+              <path d="M260 200 Q300 170 340 200 Q300 230 260 200Z"/>
+            </g>
+            <g id="ticks">
+              <circle cx="200" cy="32" r="3" fill="#D4A843" stroke="none"/>
+              <circle cx="368" cy="200" r="3" fill="#D4A843" stroke="none"/>
+              <circle cx="200" cy="368" r="3" fill="#D4A843" stroke="none"/>
+              <circle cx="32" cy="200" r="3" fill="#D4A843" stroke="none"/>
+            </g>
+          </g>
+          <g fill="#D4A843" opacity=".65">
+            <circle cx="200" cy="106" r="2.5"/><circle cx="294" cy="153" r="2.5"/>
+            <circle cx="294" cy="247" r="2.5"/><circle cx="200" cy="294" r="2.5"/>
+            <circle cx="106" cy="247" r="2.5"/><circle cx="106" cy="153" r="2.5"/>
+          </g>
+        </svg>
+        <div class="mandala-core">
+          <div>
+            <div class="ph">凤</div>
+            <div class="sub">SLEEPING PHOENIX</div>
+            <div class="yr">2027 · 2 · 15</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-ribbon">
+      <div class="ribbon-item"><span class="n">400 年</span><span class="t">一遇的周期切换</span></div>
+      <div class="ribbon-item"><span class="n">3 场</span><span class="t">递进式线上讲座</span></div>
+      <div class="ribbon-item"><span class="n">64 闸门</span><span class="t">曼陀罗底层结构</span></div>
+      <div class="ribbon-item"><span class="n">∞ 回放</span><span class="t">不限次数反复观看</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TOC ============ -->
+<div class="toc-strip">
+  <div class="wrap">
+    <a href="#what">01 什么是三部曲</a>
+    <a href="#why">02 为何是 2027</a>
+    <a href="#impact">03 三大影响</a>
+    <a href="#choose">04 如何选择</a>
+    <a href="#prepare">05 如何准备</a>
+    <a href="#sessions">06-08 三部曲</a>
+    <a href="#faq">09 常见问题</a>
+    <a href="#teacher">10 讲师介绍</a>
+  </div>
+</div>
+
+<!-- ============ 01 WHAT ============ -->
+<section id="what">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">01</div>
+      <div class="sec-kicker">WHAT IS IT</div>
+      <h2><span class="nowrap">《2027 沉睡凤凰 · 蜕变三部曲》</span>是什么？</h2>
+      <p>三场循序渐进的线上深度讲座，带你在全球周期切换前，看懂这场时代的底层逻辑。</p>
+    </div>
+    <div class="intro-box">
+      <p>过去我们深信不疑的世界规则，正在快速失效——产业剧变、经济震荡、教育与医疗体系的压力、人际与亲密关系的重新洗牌。这一切并不是随机的混乱，而是一场横跨四百年的宏观周期转换。</p>
+      <p>《2027 沉睡凤凰 · 蜕变三部曲》不是贩卖焦虑的末日预言，而是一套结合<strong>理性结构、天文岁差原理与生活实践</strong>的时代导航。从宏观的历史转折，深入地球 frequency 的底层运作机制，最后在 2027 人类图新年前夕，看懂「失序」背后的演化真相。</p>
+      <ul class="intro-list">
+        <li><span><strong>第一部 · 用得上</strong>：从生活案例切入，看懂大转变，找到新活法。</span></li>
+        <li><span><strong>第二部 · 看得懂</strong>：拆解岁差、G 中心双锁与渗透十字，理解底层机制。</span></li>
+        <li><span><strong>第三部 · 稳得住</strong>：破除对「失序」的恐惧，在 2027 新年前完成内在对齐。</span></li>
+      </ul>
+    </div>
+    <div class="fact-band">
+      <div><span class="k">2026.12.30</span><span class="v">第一部 · 四百年世界规则重洗</span></div>
+      <div><span class="k">2027.01.08</span><span class="v">第二部 · 地球命运的锁与钥匙</span></div>
+      <div><span class="k">2027.01.14</span><span class="v">第三部 · 2027 人类图新年</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 02 WHY ============ -->
+<section class="bg-alt" id="why">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">02</div>
+      <div class="sec-kicker">WHY 2027</div>
+      <h2>为什么 2027 是四百年一次的时代交界？</h2>
+      <p>在人类图系统中，这是一次全球背景频率的世纪切换。</p>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <div class="icon">☼</div>
+        <h3>退场：计划的轮回交叉</h3>
+        <p>主导过去四百多年（1615–2027）的「计划的轮回交叉（Cross of Planning）」，其底层是 37-40 通道所代表的部落逻辑：透过付出与忠诚，换取集体保障。工业革命、民族国家、制度化教育、医院护理与传统家庭契约，皆建立于此。</p>
+        <span class="tag">1615 — 2027</span>
+      </div>
+      <div class="card">
+        <div class="icon">✦</div>
+        <h3>接棒：沉睡凤凰的轮回交叉</h3>
+        <p>2027 年 2 月 15 日起，「沉睡凤凰的轮回交叉（Cross of the Sleeping Phoenix）」接棒未来四百年。核心背景通道从 37-40 切换为 34-20——从「顾全大局」翻转为「纯粹的个体动能与活在当下」，文明全面转向极致个体化与自我赋权。</p>
+        <span class="tag">2027 — 2427</span>
+      </div>
+    </div>
+    <div class="toc-strip" style="background:transparent;border:none;margin-top:36px">
+      <div class="wrap" style="padding-top:0;padding-bottom:0">
+        <a href="#sessions" class="btn btn-gold" style="pointer-events:auto">继续看三部曲详细大纲 →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 03 IMPACT ============ -->
+<section class="bg-dark" id="impact">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num" style="color:var(--ink);background:var(--gold)">03</div>
+      <div class="sec-kicker">THE IMPACT</div>
+      <h2>2027 对全球人们的影响是什么？</h2>
+      <p>全球周期就像主导人类社会长达四百年的「大气候」。当背景频率切换，每个人都身处以下三大剧变之中。</p>
+    </div>
+    <div class="grid-3">
+      <div class="impact-card">
+        <span class="ch">37-40 断开</span>
+        <h3>旧秩序与集体安全网瓦解</h3>
+        <p>过去四百年，工业、教育、医疗与家庭契约皆建立在「付出换保障」的部落逻辑上。2027 年后，维系集体互助的背景电流将断开，依赖体制与大团体生存的模式将面临前所未有的考验。</p>
+      </div>
+      <div class="impact-card">
+        <span class="ch">34-20 启动</span>
+        <h3>极致个体化与自我负责崛起</h3>
+        <p>新纪元的能量核心是纯粹个体动能与活在当下。每个人都得更清楚地为自己的生存、选择与热爱负起全责，不再期待外部权威或体制为我们兜底。这不是孤立，而是真正的自我赋权。</p>
+      </div>
+      <div class="impact-card">
+        <span class="ch">55 闸门演化</span>
+        <h3>情绪突变与关系重组</h3>
+        <p>太阳神经丛（情绪中心）迎来深层突变，从动力马达演化出新的精神觉察；维系数万年的 19-49 通道断联，改写人类对饮食、婚姻、信仰与「牺牲自我成全他人」的旧有惯性。</p>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>比较维度</th><th>旧时代（1615–2027）</th><th>新时代（2027.2.15 起）</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>全球周期主题</td><td class="old">计划的轮回交叉<br>Cross of Planning</td><td class="new">沉睡凤凰的轮回交叉<br>Cross of the Sleeping Phoenix</td></tr>
+          <tr><td>核心背景通道</td><td class="old">37-40 社群通道：集体互助、契约保障</td><td class="new">34-20 魅力通道：个体动能、活在当下</td></tr>
+          <tr><td>社会运作模式</td><td class="old">依赖体制、大企业、传统家庭与制度化保障</td><td class="new">高度个体化、自我赋权、为个人选择负全责</td></tr>
+          <tr><td>情绪与关系演化</td><td class="old">19-49 敏感通道：维系传统婚姻、饮食与信仰</td><td class="new">19-49 断联、55 闸门演化，情绪觉察转型</td></tr>
+          <tr><td>个人功课</td><td class="old">融入集体、符合规范、换取安全</td><td class="new">回到内在权威、建立边界、真实连结</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 04 CHOOSE ============ -->
+<section id="choose">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">04</div>
+      <div class="sec-kicker">WHICH ONE FOR YOU</div>
+      <h2>如何选择适合我的讲座？</h2>
+      <p>三部曲各自独立成篇，也层层递进。依你对人类图的熟悉度与最关心的议题，挑选最适合自己的场次。</p>
+    </div>
+    <div class="table-wrap" style="margin-top:0">
+      <table>
+        <thead>
+          <tr><th>场次</th><th>日期与时间</th><th>讲座主题</th><th>适合对象</th><th>核心收获</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>第一部</td>
+            <td>2026/12/30（三）<br>20:00–21:00</td>
+            <td>四百年世界规则重洗：我们该怎么活？</td>
+            <td>人类图初学者、对世界变局感到迷茫的大众</td>
+            <td>用生活化视角看懂大转变，掌握未来十年的应对方向</td>
+          </tr>
+          <tr>
+            <td>第二部</td>
+            <td>2027/01/06（三）<br>20:00–21:00</td>
+            <td>掌握地球命运的「锁与钥匙」，谁打开关键之门？</td>
+            <td>进阶爱好者、对天文与易经结构好奇者</td>
+            <td>搞懂岁差、G 中心双锁、沉睡凤凰与渗透十字</td>
+          </tr>
+          <tr>
+            <td>第三部</td>
+            <td>2027/01/13（三）<br>20:00–21:00</td>
+            <td>2027 人类图新年 · 世界即将失序？</td>
+            <td>面对动荡不安、想做好年度心理与行动布局者</td>
+            <td>破除对「失序」的恐惧，完成内在对齐</td>
+          </tr>
+          <tr>
+            <td class="gold">完整收藏</td>
+            <td>以上三场完整参与<br>（含无限回放）</td>
+            <td>生活应用 → 底层原理 → 新年实践</td>
+            <td>想一次打通 2027 全貌的学习者</td>
+            <td class="new">完整拼凑时代拼图，无痛跨越四百年交界</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 05 PREPARE ============ -->
+<section class="bg-dark" id="prepare">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num" style="color:var(--ink);background:var(--gold)">05</div>
+      <div class="sec-kicker">HOW TO PREPARE</div>
+      <h2>2027 年该如何预先准备？</h2>
+      <p>面对无法逆转的时代换轨，我们不需要恐慌，但需要提早校准自己的内在导航系统。</p>
+    </div>
+    <div class="prepare-grid">
+      <div class="prepare-card">
+        <span class="step">练习 01</span>
+        <h3>回到内在权威与策略</h3>
+        <p>当外部的标准答案、体制与旧经验逐渐失灵，唯有熟悉并信任自己身体的「内在权威」，才能在变局中做出不后悔的决定。</p>
+        <span class="hint">生产者＝回应 · 显示者＝告知 · 投射者＝邀请 · 反映者＝采样</span>
+      </div>
+      <div class="prepare-card">
+        <span class="step">练习 02</span>
+        <h3>练习情绪觉察，停止无效牺牲</h3>
+        <p>在情绪中心突变的前夕，学习看懂自己的情绪波浪，放下「为了维持和谐而委屈自己」的旧部落契约，建立健康的个人边界。</p>
+        <span class="hint">情绪不是敌人，是被压抑的讯息。</span>
+      </div>
+      <div class="prepare-card">
+        <span class="step">练习 03</span>
+        <h3>重塑真实连结，培养独立底气</h3>
+        <p>检视身边的人际与合作关系，从「利益交换与互相捆绑」，转向「频率契合、彼此独立又真诚共鸣」的深度连结。</p>
+        <span class="hint">独立不是疏离，是更自由地靠近。</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 06-08 SESSIONS ============ -->
+<section id="sessions">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num wide">06–08</div>
+      <div class="sec-kicker">THE TRILOGY</div>
+      <h2>三部曲详细大纲</h2>
+      <p>生活应用 → 底层原理 → 新年实践，一次打通 2027 全貌。</p>
+    </div>
+
+    <!-- session 1 -->
+    <article class="session">
+      <div class="session-side">
+        <div>
+          <div class="session-num">01</div>
+          <div class="session-date">2026 / 12 / 30（三）</div>
+          <div class="session-time">20:00 – 21:00 · 线上直播</div>
+        </div>
+        <div class="session-audience">
+          <b>适合对象</b>
+          初学者 · 对世界变局感到迷茫的人
+        </div>
+      </div>
+      <div class="session-body">
+        <h3>四百年世界规则重洗<br>人类图大转变：我们该怎么活？</h3>
+        <p class="lead">从 1615 年至今，我们熟悉的现代社会、教育制度、职场阶梯与家庭观念，其实都运行在同一套长达四百年的「计划十字」背景程式里。当这套程式在 2027 年走到终点，过去「努力读书、进大公司、求稳定」的剧本，为什么越来越行不通？</p>
+        <ol class="outline">
+          <li><b>回望四百年：</b>1615 年发生了什么？我们如何一步步建构出「地球村」与集体制度？</li>
+          <li><b>计划十字的黄昏：</b>为什么教育、医疗、婚姻与社会安全网正在同时松动？</li>
+          <li><b>迎接沉睡凤凰：</b>从 37-40 集体互助切换到 34-20 个体赋权，世界规则将如何翻盘？</li>
+          <li><b>2027 生存指南：</b>面对高度个体化的时代，四大类型（显示者／生产者／投射者／反映者）该如何安身立命？</li>
+        </ol>
+      </div>
+    </article>
+
+    <!-- session 2 -->
+    <article class="session">
+      <div class="session-side">
+        <div>
+          <div class="session-num">02</div>
+          <div class="session-date">2027 / 01 / 06（三）</div>
+          <div class="session-time">20:00 – 21:00 · 线上直播</div>
+        </div>
+        <div class="session-audience">
+          <b>适合对象</b>
+          进阶爱好者 · 对天文与易经结构好奇者
+        </div>
+      </div>
+      <div class="session-body">
+        <h3>掌握地球命运的「锁与钥匙」<br>谁打开关键之门？</h3>
+        <p class="lead">2027 年的转变并非凭空而来的神秘学臆测，而是建立在真实的天文物理——「昼夜均分岁差」与人类图 64 闸门曼陀罗的精密几何之上。这场讲座揭开人类图最迷人的底层结构。</p>
+        <ol class="outline">
+          <li><b>宇宙的巨大时钟：</b>天文岁差（25,772 年）如何精准切出每 400 年一次的時代大转变？</li>
+          <li><b>解密 G 中心双锁：</b>为什么「爱之船（Vessel of Love）」与「人面狮身（Sphinx）」能透过磁单极，将无形频率锚定在地球上？</li>
+          <li><b>新时代的双重钥匙：</b>拆解「沉睡凤凰（引擎运作）」与「渗透十字（文明方向）」如何联手改写未来。</li>
+          <li><b>跨文化视角对照：</b>从人类图 400 年周期到印度宇迦循环，看懂人类观看宇宙时间的不同维度。</li>
+        </ol>
+      </div>
+    </article>
+
+    <!-- session 3 -->
+    <article class="session">
+      <div class="session-side">
+        <div>
+          <div class="session-num">03</div>
+          <div class="session-date">2027 / 01 / 13（三）</div>
+          <div class="session-time">20:00 – 21:00 · 线上直播</div>
+        </div>
+        <div class="session-audience">
+          <b>适合对象</b>
+          面对动荡不安 · 想做好年度布局者
+        </div>
+      </div>
+      <div class="session-body">
+        <h3>2027 人类图新年<br>世界即将失序？</h3>
+        <p class="lead">每年 1 月下旬，太阳进入 41 号闸门，象征「人类图新年」正式启动。而 2027 年的新年，更是跨入全新四百年纪元前的最后一道门槛。当人们口中的「失序」来临——情绪更敏感、饮食与身体需求改变、旧有关系断裂——这真的是灾难吗？</p>
+        <ol class="outline">
+          <li><b>新年能量解析：</b>迎接新纪元前夕，我们正处于什么样的过渡风暴中？</li>
+          <li><b>19-49 断联与组胺酸突变：</b>情绪中心的深层演化，将如何改变饮食、亲密关系与内在觉察？</li>
+          <li><b>失序还是重组？</b>从现代身心趋势与新物种 Rave 的诞生脉络，重新理解人类正在经历的演化跃迁。</li>
+          <li><b>给 2027 的新年定锚：</b>在旧世界退场之际，如何为自己建立稳定的内在秩序？</li>
+        </ol>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ============ 09 FAQ ============ -->
+<section class="bg-alt" id="faq">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">09</div>
+      <div class="sec-kicker">FAQ</div>
+      <h2>常见问题</h2>
+      <p>关于 2027 人类图大转变与讲座，你可能想问的。</p>
+    </div>
+    <div class="faq">
+      <details open>
+        <summary>2027 年人类图大转变是世界末日吗？</summary>
+        <p>不是末日，而是每四百年发生一次的<b>全球背景频率转换</b>。过去我们习惯依赖集体制度、企业与传统契约运作，2027 年起则切换为强调个体独立与自我负责的新周期。与其说世界毁灭，不如说是旧的社会运作规则退场，新的生存逻辑正式上场。</p>
+      </details>
+      <details>
+        <summary>2027 年全球周期确切从什么时候开始？</summary>
+        <p><b>2027 年 2 月 15 日</b>正式进入全新四百年周期（沉睡凤凰的轮回交叉）。若单独看 2027 单年度的流年运势，则从 1 月下旬太阳进入 41 号闸门的「人类图新年」之后起算。</p>
+      </details>
+      <details>
+        <summary>完全没学过人类图，适合参加吗？</summary>
+        <p>推荐从<b>第一部</b>（从生活与时代案例切入）与<b>第三部</b>（聚焦 2027 趋势与心理调适）开始，两场皆不需要任何基础即可听懂。建议课前先跑出自己的人类图，上课时对照自己的类型与中心，会更有共鸣。</p>
+      </details>
+      <details>
+        <summary>报名后若当天无法上线，有回放吗？</summary>
+        <p>有的。活动结束后提供完整回放链接，<b>不限时间、不限次数</b>反复观看复习，方便你依自己的节奏消化。</p>
+      </details>
+      <details>
+        <summary>三场都要参加吗？可以只报单场吗？</summary>
+        <p>三部曲各自独立，可依需求单场参与；但若想完整理解「生活应用 → 底层原理 → 新年实践」的逻辑链，建议完整收藏。完整报名另享课前资料与课后社群答疑。</p>
+      </details>
+      <details>
+        <summary>这个转变跟我的个人人类图有什么关系？</summary>
+        <p>全球周期是「大气候」，个人人类图是你的「小气候」。大气候改变的是背景规则，而你如何回应，取决于你的类型、内在权威与能量配置。课程会带你把宏观趋势落到自己的图上，找到个人的应对方式。</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 10 TEACHER ============ -->
+<section id="teacher">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">10</div>
+      <div class="sec-kicker">YOUR GUIDE</div>
+      <h2>讲师介绍</h2>
+    </div>
+    <div class="teacher">
+      <div class="teacher-portrait"><span class="zi">邓</span></div>
+      <div class="teacher-info">
+        <div class="name">邓勤敏</div>
+        <div class="title">量子人类图分析师 / 教练 · 能量圈创始人</div>
+        <p>长期深耕人类图与东方智慧的整合应用，擅长把庞大抽象的人类图机械原理、易经结构与天文周期，转译为清晰易懂的视觉模型与可落地的生命策略。</p>
+        <p>同时是企业培训师与资深头马会员（三轮 DTM），常年将「淬炼」与「成长」的理念带进课堂。擅长用马拉松式的长期主义视角，陪你穿越不确定——不是给你标准答案，而是帮你找回自己的节奏。</p>
+        <p>在他的课堂上，没有玄虚的恐吓与标签化的宿命论，只有抽丝剥茧的逻辑推演与温暖务实的生命洞察。</p>
+        <div class="teacher-tags">
+          <span>量子人类图</span><span>64 闸门体系</span><span>内在权威</span><span>能量圈社群</span><span>领导力淬炼</span>
+        </div>
+        <div class="teacher-quote">「看懂时代的规则，不是为了预测未来，而是为了在变化时，仍能稳稳做自己。」</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ENROLL ============ -->
+<section class="enroll" id="enroll">
+  <div class="wrap enroll-inner">
+    <div class="enroll-copy">
+      <div class="sec-kicker" style="color:var(--gold)">JOIN THE TRILOGY</div>
+      <h2>在旧世界退场之前<br>稳住你的内在坐标</h2>
+      <p>与其在动荡中被动适应，不如提前理解规则、校准内在。三场讲座，一次跨越四百年的认知升级。</p>
+      <p>报名即享：三场直播 + 无限回放 + 课前资料 + 课后社群答疑。</p>
+      <div class="deadline">◎ 席位开放中 · 额满即止</div>
+    </div>
+    <div class="price-card">
+      <div class="phead">
+        <small>三部曲完整收藏</small>
+        <div class="price"><sup>¥</sup>299 <del>¥1,314</del></div>
+        <div class="pn">限时特惠 · 一次走完四百年的交界</div>
+      </div>
+      <ul>
+        <li>三场线上直播（每场 1 小时）</li>
+        <li>课后无限次回放，随时复习</li>
+        <li>课前准备资料与预习指引</li>
+        <li>专属社群课后答疑交流</li>
+        <li>四大类型 2027 生存指南（电子版）</li>
+      </ul>
+      <button class="btn btn-gold" type="button" id="enrollQrBtn">立即报名 · 锁定席位 →</button>
+      <p class="fine">※ 报名后请留意确认邮件；如需协助可联系能量圈助理。<br>本页为课程介绍页，付款与席位确认以实际沟通为准。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 微信报名二维码弹窗 ============ -->
+<div class="qr-modal" id="qrModal" role="dialog" aria-modal="true" aria-label="扫码报名">
+  <div class="qr-modal-card">
+    <button class="qr-modal-close" id="qrModalClose" aria-label="关闭">×</button>
+    <h3>扫码报名 · 锁定席位</h3>
+    <p class="sub">微信扫码，添加助理完成报名确认</p>
+    <img src="wechat-qr.png" alt="报名微信二维码">
+    <p class="tip">扫码后请备注 <b>「沉睡凤凰」</b>，<br>助理将发送报名确认与课前资料。</p>
+  </div>
+</div>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap footer-inner">
+    <div>© 勤敏人类图 · Powered By Kan Man Tang</div>
+    <div class="fl">
+      <a href="#top">回到顶部</a>
+      <a href="#sessions">课程大纲</a>
+      <a href="#faq">常见问题</a>
+    </div>
+    <div class="footer-ver" id="verTag">V1</div>
+  </div>
+</footer>
+
+<script>
+/*
+ * ============================================================
+ * CHANGELOG · 版本开发记录（便于溯源）
+ * ------------------------------------------------------------
+ * V3.1 | 2026-12-20 | 章节编号 06–08 单行显示优化
+ *   - .sec-num 新增 .wide 变体（宽度自适应 + 药丸圆角 + white-space:nowrap），
+ *     修复「06–08」在 34px 圆形里被挤成两行（06- / 08）的问题，现与 06 同格式单行显示
+ *   - 修正 document.title 遗留旧品牌名「能量圈」→「勤敏人类图」
+ * V3 | 2026-12-20 | 品牌升级「勤敏人类图」+ 三讲改周三 + 排版优化 + 报名弹窗
+ *   - 品牌：导航 logo「能量圈/QUANTUM HUMAN DESIGN」→「勤敏人类图/QINMIN HUMAN DESIGN」
+ *     （brand-mark「能」→「勤」）；footer 改为「© 勤敏人类图 · Powered By Kan Man Tang」
+ *   - 时间：三讲统一周三晚 8–9 点 → 12/30(三)、01/06(三)、01/13(三)，间隔整齐各 7 天
+ *   - 导航：nav-cta 改 inline-flex 垂直居中，与左侧菜单对齐（原来偏下）
+ *   - 标题：sec-head 限宽 760→960px、字号上限 40→34px、text-wrap:balance，长标题不拆行
+ *   - 表格：5 列 table-layout:fixed 重分配 9/17/23/25/26%，第4/5列不再竖排；手机端横向滚动
+ *   - 报名：点击「立即报名·锁定席位」弹出微信二维码弹窗
+ * V2 | 2026-12-20 | 价格调整为限时特惠 ¥299，原价 ¥1,314 划线保留
+ *   - 报名卡价格 ¥1,314 → ¥299，原价以 <del> 划线呈现（不删除，保留锚定）
+ *   - 副标「一生一世」改为「限时特惠」，与新价格口径一致
+ * V1 | 2026-12-19 | 初始版本
+ *   - 复刻《2027人类图蜕变三部曲》招生页结构，定制为「能量圈 · 邓勤敏」自有课程
+ *   - 主题：2027.2.15 计划的轮回交叉 → 沉睡凤凰的轮回交叉
+ *   - 10 个章节：课程介绍 / 时代交界 / 三大影响 / 如何选择 / 如何准备 /
+ *     三部曲大纲 / 常见问题 / 讲师介绍 / 报名区
+ *   - 配色：暖棕金禅意（ink #2D2118 / paper #F5F0E8 / tan #C4956A / gold #D4A843）
+ *   - 术语统一：闸门；四大类型＝显示者/生产者/投射者/反映者
+ *   - 内嵌 64 闸门曼陀罗 SVG、版本常量与版本号 UI 同步
+ * ============================================================
+ */
+const VERSION = 'V3.1';
+
+const yearEl = document.getElementById('year');
+if(yearEl) yearEl.textContent = new Date().getFullYear();
+document.getElementById('verTag').textContent = VERSION;
+document.title = '2027 沉睡凤凰 · 蜕变三部曲｜勤敏人类图 · 邓勤敏 · ' + VERSION;
+
+// mobile menu
+const menuBtn = document.getElementById('menuBtn');
+const topnav = document.getElementById('topnav');
+menuBtn.addEventListener('click', () => {
+  topnav.classList.toggle('open');
+  menuBtn.textContent = topnav.classList.contains('open') ? '✕ 收起' : '☰ 菜单';
+});
+topnav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+  topnav.classList.remove('open');
+  menuBtn.textContent = '☰ 菜单';
+}));
+
+// scroll reveal
+const reveal = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.style.opacity = '1';
+      e.target.style.transform = 'translateY(0)';
+      reveal.unobserve(e.target);
+    }
+  });
+}, { threshold: .08 });
+document.querySelectorAll('.card,.impact-card,.prepare-card,.session,.intro-box,.teacher,.price-card').forEach((el, i) => {
+  el.style.opacity = '0';
+  el.style.transform = 'translateY(22px)';
+  el.style.transition = 'opacity .6s ease, transform .6s ease';
+  el.style.transitionDelay = (i % 3) * 70 + 'ms';
+  reveal.observe(el);
+});
+
+// 微信报名二维码弹窗
+const qrModal = document.getElementById('qrModal');
+const enrollQrBtn = document.getElementById('enrollQrBtn');
+const qrModalClose = document.getElementById('qrModalClose');
+function openQr(){ if(qrModal) qrModal.classList.add('open'); }
+function closeQr(){ if(qrModal) qrModal.classList.remove('open'); }
+if(enrollQrBtn) enrollQrBtn.addEventListener('click', openQr);
+if(qrModalClose) qrModalClose.addEventListener('click', closeQr);
+if(qrModal) qrModal.addEventListener('click', (e) => { if(e.target === qrModal) closeQr(); });
+document.addEventListener('keydown', (e) => { if(e.key === 'Escape') closeQr(); });
+</script>
+</body>
+</html>
