@@ -1,0 +1,1300 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>四等分与 16 神性｜进阶分析师 / 教练班 · 勤敏人类图 · 邓勤敏</title>
+<meta name="description" content="从曼陀罗几何到生命主题的 120 分钟进阶课程：64 闸门 ÷ 4 等分 = 16 组神性 × 4 闸门，辨识死神话，学会说频率而不贴标签。主讲：邓勤敏。">
+<style>
+/* ============================================================
+   勤敏人类图 · 量子人类图  |  暖棕金禅意配色
+   ink #2D2118 / paper #F5F0E8 / tan #C4956A / gold #D4A843
+   ============================================================ */
+:root{
+  --ink:#2D2118;
+  --ink-2:#3B2C20;
+  --ink-3:#584434;
+  --paper:#F5F0E8;
+  --paper-2:#FBF7F0;
+  --paper-3:#EFE7DA;
+  --tan:#C4956A;
+  --tan-soft:#D9B892;
+  --gold:#D4A843;
+  --gold-deep:#B28A2C;
+  --gold-pale:#F0E2BE;
+  --line:rgba(196,149,106,.30);
+  --line-strong:rgba(196,149,106,.55);
+  --muted:#7C6A57;
+  --white:#FFFCF7;
+  --shadow:0 18px 48px rgba(45,33,24,.10);
+  --shadow-sm:0 6px 20px rgba(45,33,24,.07);
+  --radius:16px;
+  --radius-lg:24px;
+  --serif:"Songti SC","STSong","Noto Serif SC","Source Han Serif SC",serif;
+  --sans:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:78px}
+body{
+  font-family:var(--sans);
+  background:var(--paper);
+  color:var(--ink);
+  line-height:1.85;
+  font-size:16px;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.serif{font-family:var(--serif)}
+.gold{color:var(--gold-deep)}
+
+/* ---------- top nav ---------- */
+.topbar{
+  position:sticky;top:0;z-index:100;
+  background:rgba(45,33,24,.94);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid rgba(212,168,67,.22);
+}
+.topbar-inner{
+  max-width:1120px;margin:0 auto;padding:12px 24px;
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+}
+.brand{display:flex;align-items:center;gap:10px;color:var(--paper-2)}
+.brand-mark{
+  width:34px;height:34px;border-radius:50%;
+  border:1px solid var(--gold);
+  display:grid;place-items:center;
+  font-family:var(--serif);font-size:17px;color:var(--gold);
+  background:radial-gradient(circle at center,rgba(212,168,67,.18),transparent 70%);
+}
+.brand-txt strong{font-family:var(--serif);font-size:16px;letter-spacing:2px;display:block;line-height:1.2}
+.brand-txt small{font-size:10px;letter-spacing:2.5px;color:var(--tan-soft);opacity:.85}
+.topnav{display:flex;align-items:center;gap:22px;font-size:13px;color:var(--tan-soft)}
+.topnav a:hover{color:var(--gold)}
+.topnav .nav-cta{
+  display:inline-flex;align-items:center;justify-content:center;line-height:1;
+  border:1px solid var(--gold);color:var(--gold);
+  padding:9px 16px;border-radius:999px;transition:.25s;
+}
+.topnav .nav-cta:hover{background:var(--gold);color:var(--ink)}
+.menu-btn{display:none;background:none;border:1px solid var(--tan);color:var(--gold);border-radius:8px;padding:6px 10px;font-size:13px}
+
+/* ---------- hero ---------- */
+.hero{
+  position:relative;overflow:hidden;
+  background:
+    radial-gradient(ellipse at 78% 12%,rgba(212,168,67,.16),transparent 46%),
+    radial-gradient(ellipse at 12% 88%,rgba(196,149,106,.12),transparent 50%),
+    linear-gradient(160deg,#2D2118 0%,#33251A 52%,#241A12 100%);
+  color:var(--paper-2);
+  padding:84px 0 76px;
+}
+.hero::before{
+  content:"";position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(212,168,67,.045) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(212,168,67,.045) 1px,transparent 1px);
+  background-size:64px 64px;
+  mask-image:radial-gradient(ellipse at 60% 40%,#000,transparent 78%);
+  pointer-events:none;
+}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center;position:relative;z-index:2}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:10px;
+  font-size:12px;letter-spacing:3px;color:var(--gold);
+  border:1px solid var(--line-strong);border-radius:999px;
+  padding:7px 16px;margin-bottom:26px;
+}
+.eyebrow::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--gold);box-shadow:0 0 12px var(--gold)}
+.hero h1{
+  font-family:var(--serif);
+  font-size:clamp(38px,5.2vw,64px);
+  line-height:1.25;letter-spacing:2px;font-weight:600;
+  margin-bottom:20px;
+}
+.hero h1 .glow{
+  background:linear-gradient(100deg,var(--gold-pale),var(--gold),var(--tan-soft));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero .lede{font-size:18px;color:var(--tan-soft);max-width:600px;margin-bottom:14px;line-height:1.9}
+.hero .lede2{font-size:15px;color:rgba(245,240,232,.66);max-width:600px;margin-bottom:32px}
+.hero-meta{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:34px}
+.meta-pill{
+  display:flex;align-items:center;gap:8px;
+  background:rgba(255,252,247,.055);
+  border:1px solid rgba(212,168,67,.22);
+  border-radius:10px;padding:10px 15px;font-size:13px;color:var(--paper-2);
+}
+.meta-pill b{color:var(--gold);font-weight:600}
+.meta-pill .ic{font-size:15px;opacity:.9}
+.hero-actions{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:14px 30px;border-radius:999px;font-size:15px;font-weight:600;
+  transition:transform .2s,box-shadow .2s,background .2s;cursor:pointer;border:none;
+}
+.btn-gold{
+  background:linear-gradient(135deg,var(--gold),var(--gold-deep));
+  color:var(--ink);box-shadow:0 10px 30px rgba(212,168,67,.28);
+}
+.btn-gold:hover{transform:translateY(-2px);box-shadow:0 14px 36px rgba(212,168,67,.42)}
+.btn-ghost{border:1px solid var(--line-strong);color:var(--gold);background:transparent}
+.btn-ghost:hover{background:rgba(212,168,67,.10)}
+.hero-note{font-size:12px;color:rgba(245,240,232,.5);margin-top:16px}
+
+/* mandala */
+.mandala-wrap{display:grid;place-items:center;position:relative}
+.mandala{
+  width:min(100%,430px);aspect-ratio:1;
+  animation:spin 90s linear infinite;
+  filter:drop-shadow(0 0 30px rgba(212,168,67,.22));
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+.mandala-core{
+  position:absolute;inset:0;display:grid;place-items:center;
+  text-align:center;pointer-events:none;
+}
+.mandala-core .ph{
+  font-family:var(--serif);font-size:clamp(52px,8vw,86px);
+  color:var(--gold);line-height:1;
+  text-shadow:0 0 26px rgba(212,168,67,.45);
+}
+.mandala-core .sub{font-size:11px;letter-spacing:5px;color:var(--tan-soft);margin-top:12px}
+.mandala-core .yr{font-family:var(--serif);font-size:15px;color:var(--gold-pale);margin-top:6px;letter-spacing:3px}
+
+/* hero bottom ribbon */
+.hero-ribbon{
+  position:relative;z-index:2;margin-top:64px;
+  border-top:1px solid rgba(212,168,67,.18);
+  padding-top:26px;
+  display:grid;grid-template-columns:repeat(4,1fr);gap:20px;
+}
+.ribbon-item{text-align:center}
+.ribbon-item .n{font-family:var(--serif);font-size:26px;color:var(--gold);display:block;line-height:1.2}
+.ribbon-item .t{font-size:12px;color:var(--tan-soft);letter-spacing:1px;margin-top:6px}
+
+/* ---------- section shell ---------- */
+section{padding:88px 0}
+.sec-head{text-align:center;max-width:960px;margin:0 auto 52px}
+.sec-kicker{
+  font-size:12px;letter-spacing:4px;color:var(--gold-deep);
+  font-weight:700;margin-bottom:14px;
+}
+.sec-head h2{
+  font-family:var(--serif);font-size:clamp(26px,3vw,34px);
+  line-height:1.4;letter-spacing:1px;margin-bottom:16px;
+  text-wrap:balance;text-align:center;
+}
+.sec-head h2 .nowrap{white-space:nowrap}
+@media(max-width:640px){.sec-head h2{font-size:clamp(22px,6vw,28px)}}
+.sec-head p{color:var(--muted);font-size:16px}
+.sec-num{
+  display:inline-grid;place-items:center;
+  width:34px;height:34px;border-radius:50%;
+  border:1px solid var(--line-strong);color:var(--gold-deep);
+  font-family:var(--serif);font-size:14px;margin-bottom:18px;
+}
+.sec-num.wide{
+  width:auto;min-width:34px;padding:0 13px;border-radius:999px;
+  white-space:nowrap;letter-spacing:1px;
+}
+.bg-alt{background:var(--paper-2)}
+.bg-dark{
+  background:linear-gradient(160deg,#2D2118,#33251A);
+  color:var(--paper-2);
+}
+.bg-dark .sec-head h2{color:inherit}
+.bg-dark .sec-head p{color:var(--tan-soft)}
+
+/* ---------- toc ---------- */
+.toc-strip{
+  background:var(--paper-3);border-bottom:1px solid var(--line);
+}
+.toc-strip .wrap{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding-top:18px;padding-bottom:18px}
+.toc-strip a{
+  font-size:13px;padding:7px 14px;border-radius:999px;
+  border:1px solid var(--line);color:var(--ink-3);
+  transition:.2s;background:var(--paper-2);
+}
+.toc-strip a:hover{background:var(--ink);color:var(--gold);border-color:var(--ink)}
+
+/* ---------- cards ---------- */
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.card{
+  background:var(--white);border:1px solid var(--line);
+  border-radius:var(--radius);padding:30px 28px;
+  box-shadow:var(--shadow-sm);transition:transform .25s,box-shadow .25s;
+}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.card .icon{
+  width:46px;height:46px;border-radius:12px;
+  background:linear-gradient(135deg,var(--gold-pale),var(--paper-3));
+  display:grid;place-items:center;font-size:22px;margin-bottom:18px;
+  border:1px solid var(--line);
+}
+.card h3{font-family:var(--serif);font-size:20px;margin-bottom:10px;letter-spacing:.5px}
+.card p{font-size:14px;color:var(--muted);line-height:1.85}
+.card .tag{
+  display:inline-block;margin-top:16px;font-size:11px;letter-spacing:1px;
+  color:var(--gold-deep);border-bottom:1px solid var(--gold);padding-bottom:2px;
+}
+
+/* intro feature */
+.intro-box{
+  background:var(--white);border:1px solid var(--line);
+  border-radius:var(--radius-lg);padding:44px;box-shadow:var(--shadow);
+  position:relative;overflow:hidden;
+}
+.intro-box::after{
+  content:"";position:absolute;right:-70px;top:-70px;width:220px;height:220px;
+  border-radius:50%;border:1px solid var(--line);
+}
+.intro-box p{font-size:17px;line-height:2;margin-bottom:18px;color:var(--ink-2)}
+.intro-box p:last-child{margin-bottom:0}
+.intro-list{list-style:none;margin-top:26px;display:grid;gap:12px}
+.intro-list li{
+  display:flex;gap:12px;align-items:flex-start;font-size:15px;color:var(--ink-2);
+}
+.intro-list li::before{
+  content:"✦";color:var(--gold-deep);font-size:14px;flex:none;margin-top:4px;
+}
+
+/* fact band */
+.fact-band{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:1px;
+  background:var(--line-strong);border-radius:var(--radius);overflow:hidden;
+  margin-top:36px;
+}
+.fact-band>div{background:var(--white);padding:26px 22px;text-align:center}
+.fact-band .k{font-family:var(--serif);font-size:24px;color:var(--gold-deep);display:block;margin-bottom:6px}
+.fact-band .v{font-size:13px;color:var(--muted)}
+
+/* geometry ladder */
+.ladder{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:8px}
+.ladder-step{
+  background:var(--white);border:1px solid var(--line);border-radius:var(--radius);
+  padding:24px 16px;text-align:center;box-shadow:var(--shadow-sm);position:relative;
+}
+.ladder-step .n{font-family:var(--serif);font-size:34px;color:var(--gold-deep);line-height:1.15}
+.ladder-step .t{font-size:13px;color:var(--ink-2);font-weight:600;margin-top:8px}
+.ladder-step .d{font-size:12px;color:var(--muted);margin-top:8px;line-height:1.6}
+.ladder-step::after{
+  content:"›";position:absolute;right:-11px;top:50%;transform:translateY(-50%);
+  color:var(--gold);font-size:22px;z-index:2;
+}
+.ladder-step:last-child::after{display:none}
+
+/* ---------- impact / quarter cards ---------- */
+.impact-card{
+  background:rgba(255,252,247,.055);
+  border:1px solid rgba(212,168,67,.24);
+  border-radius:var(--radius);padding:32px 28px;
+  transition:.25s;
+}
+.impact-card:hover{background:rgba(255,252,247,.09);transform:translateY(-4px)}
+.impact-card .ch{
+  display:inline-block;font-family:var(--serif);font-size:15px;
+  color:var(--ink);background:var(--gold);
+  border-radius:8px;padding:3px 12px;margin-bottom:18px;letter-spacing:1px;
+}
+.impact-card h3{font-family:var(--serif);font-size:21px;margin-bottom:14px;color:var(--gold-pale)}
+.impact-card p{font-size:14.5px;color:var(--tan-soft);line-height:1.9}
+.quarter-card{
+  background:rgba(255,252,247,.055);
+  border:1px solid rgba(212,168,67,.24);
+  border-radius:var(--radius);padding:28px 22px;
+  display:flex;flex-direction:column;transition:.25s;
+}
+.quarter-card:hover{background:rgba(255,252,247,.09);transform:translateY(-4px)}
+.quarter-card .q-en{font-size:11px;letter-spacing:2px;color:var(--gold);margin-bottom:6px}
+.quarter-card h3{font-family:var(--serif);font-size:22px;color:var(--gold-pale);margin-bottom:4px}
+.quarter-card .axis{font-size:12px;color:var(--tan-soft);padding-bottom:14px;border-bottom:1px solid rgba(212,168,67,.22)}
+.quarter-card .statement{font-size:14px;color:var(--paper-2);line-height:1.8;margin:14px 0}
+.quarter-card .gods{font-size:12px;color:var(--gold);line-height:1.8;margin-top:auto;padding-top:14px;border-top:1px solid rgba(212,168,67,.18)}
+.quarter-card .shadow{font-size:12px;color:var(--tan-soft);margin-top:10px;line-height:1.7}
+
+/* table */
+.table-wrap{overflow-x:auto;margin-top:44px;border-radius:var(--radius);border:1px solid var(--line);background:var(--white)}
+table{width:100%;border-collapse:collapse;min-width:880px;table-layout:fixed;font-size:14.5px}
+th,td{padding:16px 16px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere}
+thead th{
+  background:var(--ink);color:var(--gold-pale);
+  font-family:var(--serif);font-weight:500;letter-spacing:1px;font-size:15px;
+}
+thead th:first-child{color:var(--tan-soft)}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:nth-child(even){background:var(--paper-2)}
+tbody td:first-child{font-weight:600;color:var(--ink)}
+.bg-dark .table-wrap{background:var(--white)}
+.bg-dark .table-wrap tbody td:not(.new):not(.myth){color:var(--ink-2)}
+.bg-dark .table-wrap tbody td:first-child{color:var(--ink)}
+.bg-dark .table-wrap tbody td.new{color:var(--gold-deep);font-weight:600}
+.bg-dark .table-wrap tbody td.myth{color:var(--muted);font-size:13.5px}
+td.old{color:var(--muted)}
+td.new{color:var(--gold-deep);font-weight:600}
+td.gates{font-size:13px;color:var(--gold-deep);font-weight:600;white-space:nowrap}
+td.myth{color:var(--muted);font-size:13.5px}
+
+/* 16 神性全表：按 longest-cell 实测列宽锁定，整表单行不折行；窄屏由 .table-wrap 横向滚动 */
+table.godhead-table{min-width:1040px}
+table.godhead-table th,
+table.godhead-table td{white-space:nowrap;overflow-wrap:normal}
+.swipe-hint{display:none;text-align:center;font-size:12px;color:var(--muted);margin:10px 0 0}
+
+/* ---------- figure ---------- */
+.figure-box{
+  background:var(--white);border:1px solid var(--line);border-radius:var(--radius-lg);
+  padding:26px;box-shadow:var(--shadow);text-align:center;margin-top:36px;
+}
+.figure-box img{border-radius:12px;border:1px solid var(--line);margin:0 auto;cursor:zoom-in;transition:transform .2s}
+.figure-box img:hover{transform:scale(1.01)}
+.figure-box .caption{font-size:13px;color:var(--muted);margin-top:16px;line-height:1.7}
+.figure-box .caption b{color:var(--gold-deep)}
+.figure-box .caption .zoom-tip{color:var(--gold-deep);white-space:nowrap}
+
+/* ---------- 图片放大查看弹窗 ---------- */
+.img-modal{position:fixed;inset:0;z-index:1001;display:none;align-items:center;justify-content:center;
+  padding:24px;background:rgba(20,14,10,.92);backdrop-filter:blur(6px)}
+.img-modal.open{display:flex}
+.img-modal-inner{position:relative;max-width:96vw;max-height:94vh;display:grid;place-items:center}
+.img-modal-inner img{max-width:96vw;max-height:88vh;object-fit:contain;border-radius:12px;background:#fff;
+  box-shadow:0 24px 80px rgba(0,0,0,.6)}
+.img-modal-close{position:absolute;top:-42px;right:0;background:none;border:1px solid var(--line-strong);
+  color:var(--gold);border-radius:999px;font-size:20px;line-height:1;cursor:pointer;padding:8px 16px}
+.img-modal-close:hover{background:var(--gold);color:var(--ink)}
+.img-modal-tip{position:absolute;bottom:-32px;left:0;right:0;text-align:center;font-size:12px;color:var(--tan-soft)}
+
+/* ---------- filter bar ---------- */
+.filter-bar{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:34px}
+.filter-btn{
+  font-family:var(--sans);font-size:13px;padding:9px 18px;border-radius:999px;
+  border:1px solid var(--line-strong);background:var(--white);color:var(--ink-3);
+  cursor:pointer;transition:.2s;
+}
+.filter-btn:hover,.filter-btn.active{background:var(--ink);color:var(--gold);border-color:var(--ink)}
+tr.hide-row{display:none}
+
+/* ---------- chain ---------- */
+.chain{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:8px}
+.chain-step{
+  background:rgba(255,252,247,.055);border:1px solid rgba(212,168,67,.24);
+  border-radius:var(--radius);padding:30px 26px;position:relative;
+}
+.chain-step .idx{
+  font-family:var(--serif);font-size:13px;color:var(--ink);background:var(--gold);
+  display:inline-block;border-radius:6px;padding:2px 10px;margin-bottom:16px;letter-spacing:1px;
+}
+.chain-step h3{font-family:var(--serif);font-size:20px;color:var(--gold-pale);margin-bottom:12px}
+.chain-step p{font-size:14px;color:var(--tan-soft);line-height:1.9}
+.quote-band{
+  margin-top:34px;padding:26px 32px;border-left:3px solid var(--gold);
+  background:rgba(255,252,247,.06);font-family:var(--serif);font-size:17px;
+  color:var(--gold-pale);line-height:1.9;border-radius:0 12px 12px 0;
+}
+.quote-band small{display:block;font-family:var(--sans);font-size:12px;color:var(--tan-soft);margin-top:8px}
+
+/* compare two columns */
+.compare-2{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:32px}
+.compare-col{
+  background:var(--white);border:1px solid var(--line);border-radius:var(--radius);
+  padding:28px 26px;box-shadow:var(--shadow-sm);
+}
+.compare-col.bad{border-top:3px solid var(--tan)}
+.compare-col.good{border-top:3px solid var(--gold-deep)}
+.compare-col h3{font-family:var(--serif);font-size:19px;margin-bottom:14px;color:var(--ink)}
+.compare-col ul{list-style:none;display:grid;gap:12px}
+.compare-col li{font-size:14px;color:var(--ink-2);line-height:1.8;padding-left:22px;position:relative}
+.compare-col.bad li::before{content:"×";position:absolute;left:0;color:var(--tan);font-weight:700}
+.compare-col.good li::before{content:"✓";position:absolute;left:0;color:var(--gold-deep);font-weight:700}
+.voice-box{
+  margin-top:22px;padding:22px 26px;background:var(--paper-2);
+  border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:0 12px 12px 0;
+  font-size:14.5px;color:var(--ink-2);line-height:1.9;
+}
+.voice-box b{color:var(--gold-deep)}
+
+/* ---------- prepare ---------- */
+.prepare-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.prepare-card{
+  background:rgba(255,252,247,.05);
+  border:1px solid rgba(212,168,67,.24);
+  border-radius:var(--radius);padding:34px 28px;
+}
+.prepare-card .step{
+  font-family:var(--serif);font-size:13px;color:var(--ink);
+  background:var(--gold);border-radius:6px;padding:2px 10px;display:inline-block;margin-bottom:20px;
+}
+.prepare-card h3{font-family:var(--serif);font-size:20px;margin-bottom:12px;color:var(--gold-pale)}
+.prepare-card p{font-size:14px;color:var(--tan-soft);line-height:1.9}
+.prepare-card .hint{display:block;margin-top:16px;font-size:12px;color:var(--gold);border-top:1px solid rgba(212,168,67,.2);padding-top:14px}
+
+/* ---------- faq ---------- */
+.faq{max-width:840px;margin:0 auto;display:grid;gap:14px}
+details{
+  background:var(--white);border:1px solid var(--line);
+  border-radius:12px;padding:0 22px;transition:.2s;
+}
+details[open]{border-color:var(--line-strong);box-shadow:var(--shadow-sm)}
+summary{
+  cursor:pointer;list-style:none;padding:20px 44px 20px 0;
+  font-family:var(--serif);font-size:17px;color:var(--ink);
+  position:relative;font-weight:600;
+}
+summary::-webkit-details-marker{display:none}
+summary::after{
+  content:"+";position:absolute;right:4px;top:50%;transform:translateY(-50%);
+  font-family:var(--sans);font-size:22px;color:var(--gold-deep);font-weight:400;
+}
+details[open] summary::after{content:"−"}
+details p{padding:0 30px 22px 0;font-size:14.5px;color:var(--muted);line-height:1.9}
+details p b{color:var(--gold-deep)}
+
+/* ---------- teacher ---------- */
+.teacher{
+  display:grid;grid-template-columns:300px 1fr;gap:48px;align-items:center;
+  background:var(--white);border:1px solid var(--line);
+  border-radius:var(--radius-lg);padding:44px;box-shadow:var(--shadow);
+}
+.teacher-portrait{
+  aspect-ratio:1;border-radius:50%;
+  background:
+    radial-gradient(circle at 50% 46%,rgba(212,168,67,.18),transparent 62%),
+    linear-gradient(160deg,var(--paper-3),var(--white));
+  border:1px solid var(--line-strong);
+  display:grid;place-items:center;position:relative;
+}
+.teacher-portrait::before,.teacher-portrait::after{
+  content:"";position:absolute;border-radius:50%;border:1px dashed var(--line-strong);
+}
+.teacher-portrait::before{inset:14px}
+.teacher-portrait::after{inset:32px;border-style:solid;opacity:.5}
+.teacher-portrait .zi{
+  font-family:var(--serif);font-size:96px;color:var(--gold-deep);
+  text-shadow:0 4px 18px rgba(212,168,67,.3);z-index:1;
+}
+.teacher-info .name{font-family:var(--serif);font-size:30px;margin-bottom:6px}
+.teacher-info .title{font-size:14px;color:var(--gold-deep);letter-spacing:2px;margin-bottom:22px}
+.teacher-info p{font-size:15px;color:var(--ink-2);line-height:2;margin-bottom:16px}
+.teacher-tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.teacher-tags span{
+  font-size:12px;padding:7px 14px;border-radius:999px;
+  background:var(--paper-3);border:1px solid var(--line);color:var(--ink-3);
+}
+.teacher-quote{
+  margin-top:26px;padding:18px 22px;border-left:3px solid var(--gold);
+  background:var(--paper-2);font-family:var(--serif);font-size:16px;color:var(--ink-2);
+}
+
+/* ---------- enroll ---------- */
+.enroll{
+  background:linear-gradient(160deg,#2D2118,#35271B);
+  color:var(--paper-2);position:relative;overflow:hidden;
+}
+.enroll::before{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(ellipse at 50% 0%,rgba(212,168,67,.16),transparent 55%);
+}
+.enroll-inner{position:relative;z-index:2;display:grid;grid-template-columns:1fr 400px;gap:56px;align-items:center}
+.enroll-copy h2{font-family:var(--serif);font-size:clamp(28px,3.6vw,42px);line-height:1.4;margin-bottom:18px}
+.enroll-copy p{font-size:16px;color:var(--tan-soft);line-height:1.95;margin-bottom:14px}
+.enroll-copy .deadline{
+  display:inline-flex;align-items:center;gap:8px;margin-top:18px;
+  font-size:13px;color:var(--gold);border:1px solid var(--line-strong);
+  padding:8px 16px;border-radius:999px;
+}
+.price-card{
+  background:var(--white);color:var(--ink);
+  border-radius:var(--radius-lg);padding:34px 30px;
+  box-shadow:0 24px 60px rgba(0,0,0,.28);
+  border:1px solid var(--gold);
+}
+.price-card .phead{text-align:center;border-bottom:1px dashed var(--line-strong);padding-bottom:22px;margin-bottom:22px}
+.price-card .phead small{font-size:12px;letter-spacing:2px;color:var(--muted)}
+.price-card .price{font-family:var(--serif);font-size:30px;color:var(--gold-deep);line-height:1.35;margin:8px 0;white-space:nowrap}
+.price-card .pn{font-size:12px;color:var(--muted)}
+.price-card ul{list-style:none;display:grid;gap:12px;margin-bottom:26px}
+.price-card li{font-size:14px;color:var(--ink-2);display:flex;gap:10px;align-items:flex-start;line-height:1.6}
+.price-card li::before{content:"✓";color:var(--gold-deep);font-weight:700;flex:none}
+.price-card .btn{width:100%}
+.price-card .fine{font-size:11px;color:var(--muted);text-align:center;margin-top:14px;line-height:1.7}
+
+/* ---------- footer ---------- */
+footer{background:#1F1710;color:var(--tan-soft);padding:38px 0;font-size:12px}
+.footer-inner{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:center}
+.footer-inner .fl{display:flex;gap:18px;flex-wrap:wrap}
+.footer-inner a:hover{color:var(--gold)}
+.footer-ver{color:var(--gold);letter-spacing:1px}
+
+/* ---------- responsive ---------- */
+@media (max-width:1080px){
+  .grid-4{grid-template-columns:repeat(2,1fr)}
+  .ladder{grid-template-columns:repeat(2,1fr)}
+  .ladder-step::after{display:none}
+}
+@media (max-width:960px){
+  .hero-grid{grid-template-columns:1fr;gap:34px}
+  .mandala{width:min(74vw,340px)}
+  .hero-ribbon{grid-template-columns:repeat(2,1fr);gap:22px}
+  .grid-3,.prepare-grid,.chain{grid-template-columns:1fr}
+  .grid-2,.compare-2{grid-template-columns:1fr}
+  .session{grid-template-columns:1fr}
+  .teacher{grid-template-columns:1fr;gap:30px;padding:30px}
+  .teacher-portrait{width:220px;margin:0 auto}
+  .enroll-inner{grid-template-columns:1fr;gap:40px}
+  .price-card{max-width:440px;margin:0 auto;width:100%}
+  .fact-band{grid-template-columns:1fr}
+}
+@media (max-width:680px){
+  section{padding:64px 0}
+  .hero{padding:60px 0 56px}
+  .topnav{display:none}
+  .topnav.open{
+    display:flex;position:absolute;top:100%;left:0;right:0;
+    flex-direction:column;gap:0;background:var(--ink);
+    padding:12px 24px 20px;border-bottom:1px solid var(--line-strong);
+  }
+  .topnav.open a{padding:10px 0;border-bottom:1px solid rgba(212,168,67,.12)}
+  .menu-btn{display:block}
+  .intro-box{padding:28px 22px}
+  .toc-strip .wrap{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;padding-left:24px}
+  .toc-strip a{white-space:nowrap}
+  .price-card{padding:28px 22px}
+  .teacher-info .name{font-size:26px}
+  .grid-4{grid-template-columns:1fr}
+  .ladder{grid-template-columns:1fr}
+  .figure-box{padding:14px}
+  .swipe-hint{display:block}
+  .price-card .price{font-size:26px}
+}
+
+/* ---------- 微信报名弹窗 ---------- */
+.qr-modal{position:fixed;inset:0;z-index:1000;display:none;align-items:center;justify-content:center;
+  padding:24px;background:rgba(20,14,10,.78);backdrop-filter:blur(6px)}
+.qr-modal.open{display:flex}
+.qr-modal-card{position:relative;background:var(--paper);color:var(--ink);border:1px solid var(--gold);
+  border-radius:22px;padding:34px 40px 30px;max-width:420px;width:100%;text-align:center;
+  box-shadow:0 30px 80px rgba(0,0,0,.5);animation:qrIn .25s ease}
+@keyframes qrIn{from{transform:translateY(14px) scale(.96);opacity:0}to{transform:none;opacity:1}}
+.qr-modal-close{position:absolute;top:12px;right:16px;background:none;border:none;color:var(--muted);
+  font-size:26px;line-height:1;cursor:pointer;padding:4px 8px}
+.qr-modal-close:hover{color:var(--terra,#A8553A)}
+.qr-modal-card h3{font-family:var(--serif);font-size:24px;color:var(--gold-deep);margin-bottom:6px}
+.qr-modal-card .sub{font-size:14px;color:var(--muted);margin-bottom:18px}
+.qr-modal-card img{width:240px;height:240px;object-fit:contain;margin:0 auto 14px;
+  border:1px solid var(--line);border-radius:14px;background:#fff;padding:10px}
+.qr-modal-card .tip{font-size:14px;color:var(--ink-3);line-height:1.7}
+.qr-modal-card .tip b{color:var(--gold-deep)}
+</style>
+</head>
+<body>
+
+<!-- ============ TOP NAV ============ -->
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#top">
+      <span class="brand-mark">勤</span>
+      <span class="brand-txt"><strong>勤敏人类图</strong><small>QINMIN HUMAN DESIGN</small></span>
+    </a>
+    <nav class="topnav" id="topnav">
+      <a href="#what">课程介绍</a>
+      <a href="#geometry">几何分层</a>
+      <a href="#quarters">四等分</a>
+      <a href="#godheads">16 神性</a>
+      <a href="#practice">教练应用</a>
+      <a href="#faq">常见问题</a>
+      <a class="nav-cta" href="#enroll">咨询报名</a>
+    </nav>
+    <button class="menu-btn" id="menuBtn" aria-label="打开菜单">☰ 菜单</button>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="top">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <span class="eyebrow">进阶分析师 / 教练班 · 120 分钟</span>
+        <h1>四等分与<br><span class="glow">16 神性</span></h1>
+        <p class="lede">类型与权威回答「我怎么活」，意识太阳回答「我为什么来，以及我透过哪一副滤镜看这一生」。</p>
+        <p class="lede2">从 64 闸门曼陀罗的几何切分出发，逐组认出 16 张原型面孔，辨识不觉醒时的「死神话」，把生命主题变成照见制约的镜子，而不是新的标签。</p>
+        <div class="hero-meta">
+          <span class="meta-pill"><span class="ic">◷</span><b>120 分钟</b> · 四模块 32 页</span>
+          <span class="meta-pill"><span class="ic">▣</span><b>线下 / 线上</b> · 三人小组演练</span>
+          <span class="meta-pill"><span class="ic">◎</span><b>主讲</b> · 邓勤敏</span>
+        </div>
+        <div class="hero-actions">
+          <a class="btn btn-gold" href="#enroll">咨询报名 · 锁定席位 →</a>
+          <a class="btn btn-ghost" href="#syllabus">查看课程大纲</a>
+        </div>
+        <p class="hero-note">※ 课前请备好本人人类图（含意识太阳闸门、轮回交叉、Profile、类型与内在权威）。</p>
+      </div>
+      <div class="mandala-wrap">
+        <svg class="mandala" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="mg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#D4A843"/><stop offset="100%" stop-color="#C4956A"/>
+            </linearGradient>
+          </defs>
+          <g fill="none" stroke="url(#mg)" stroke-width="1">
+            <circle cx="200" cy="200" r="190" opacity=".35"/>
+            <circle cx="200" cy="200" r="168" opacity=".55"/>
+            <circle cx="200" cy="200" r="140" opacity=".4"/>
+            <circle cx="200" cy="200" r="106" opacity=".7"/>
+            <circle cx="200" cy="200" r="72" opacity=".5"/>
+            <circle cx="200" cy="200" r="42" opacity=".8"/>
+            <g id="spokes">
+              <line x1="200" y1="10" x2="200" y2="390" opacity=".22"/>
+              <line x1="10" y1="200" x2="390" y2="200" opacity=".22"/>
+              <line x1="66" y1="66" x2="334" y2="334" opacity=".18"/>
+              <line x1="334" y1="66" x2="66" y2="334" opacity=".18"/>
+              <line x1="125" y1="34" x2="275" y2="366" opacity=".13"/>
+              <line x1="34" y1="125" x2="366" y2="275" opacity=".13"/>
+              <line x1="275" y1="34" x2="125" y2="366" opacity=".13"/>
+              <line x1="366" y1="125" x2="34" y2="275" opacity=".13"/>
+            </g>
+            <g id="petals" opacity=".5">
+              <path d="M200 60 Q230 100 200 140 Q170 100 200 60Z"/>
+              <path d="M200 260 Q230 300 200 340 Q170 300 200 260Z"/>
+              <path d="M60 200 Q100 170 140 200 Q100 230 60 200Z"/>
+              <path d="M260 200 Q300 170 340 200 Q300 230 260 200Z"/>
+            </g>
+            <g id="ticks">
+              <circle cx="200" cy="32" r="3" fill="#D4A843" stroke="none"/>
+              <circle cx="368" cy="200" r="3" fill="#D4A843" stroke="none"/>
+              <circle cx="200" cy="368" r="3" fill="#D4A843" stroke="none"/>
+              <circle cx="32" cy="200" r="3" fill="#D4A843" stroke="none"/>
+            </g>
+          </g>
+          <g fill="#D4A843" opacity=".65">
+            <circle cx="200" cy="106" r="2.5"/><circle cx="294" cy="153" r="2.5"/>
+            <circle cx="294" cy="247" r="2.5"/><circle cx="200" cy="294" r="2.5"/>
+            <circle cx="106" cy="247" r="2.5"/><circle cx="106" cy="153" r="2.5"/>
+          </g>
+          <g fill="#D4A843" opacity=".45" font-size="11" font-family="Arial" text-anchor="middle">
+            <text x="200" y="52">13</text><text x="344" y="204">2</text>
+            <text x="200" y="356">7</text><text x="56" y="204">1</text>
+          </g>
+        </svg>
+        <div class="mandala-core">
+          <div>
+            <div class="ph">16</div>
+            <div class="sub">GODHEADS</div>
+            <div class="yr">64 ÷ 4 × 4</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-ribbon">
+      <div class="ribbon-item"><span class="n">64 闸门</span><span class="t">Rave Mandala 完整轮盘</span></div>
+      <div class="ribbon-item"><span class="n">4 等分</span><span class="t">心智 · 形式 · 连结 · 转化</span></div>
+      <div class="ribbon-item"><span class="n">16 神性</span><span class="t">每组 4 闸门 · 共享底四爻</span></div>
+      <div class="ribbon-item"><span class="n">120 分钟</span><span class="t">含现场定位与三人练习</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TOC ============ -->
+<div class="toc-strip">
+  <div class="wrap">
+    <a href="#what">01 课程介绍</a>
+    <a href="#geometry">02 几何分层</a>
+    <a href="#quarters">03 四等分</a>
+    <a href="#godheads">04 16 神性</a>
+    <a href="#dead-myth">05 死神话</a>
+    <a href="#practice">06 教练应用</a>
+    <a href="#faq">07 常见问题</a>
+    <a href="#teacher">08 讲师介绍</a>
+  </div>
+</div>
+
+<!-- ============ 01 WHAT ============ -->
+<section id="what">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">01</div>
+      <div class="sec-kicker">WHAT IS IT</div>
+      <h2><span class="nowrap">《四等分与 16 神性》</span>是什么？</h2>
+      <p>一门为已有基础的分析师与教练补上「生命主题」纵轴的 120 分钟进阶课。</p>
+    </div>
+    <div class="intro-box">
+      <p>你大概已经能准确说出自己或来访者的类型、策略、内在权威与能量定义——<strong>「怎么活」</strong>有了答案。可是当对方问「我到底为什么来」，或你读完一张图却仍说不清他生命 recurring 的主题时，缺的往往是这一层：意识太阳落在曼陀罗的哪一段 90°、哪一组 4 个闸门里。</p>
+      <p>64 个闸门被均分成 4 个等分（每等分 16 闸门），每等分再分为 4 组神性（每组 4 闸门，共享底四爻），共 <strong>16 组神性</strong>。这不是谁发明的性格分类，而是曼陀罗自身的几何结构：它回答「我透过什么滤镜看人生」，以及「不觉醒时，我会把哪一种集体剧本误当成自己」。</p>
+      <ul class="intro-list">
+        <li><span><strong>先几何，后主题</strong>：用 64 → 32 → 8 → 4 → 16 的切分与全激活定义，建立证据而非信念。</span></li>
+        <li><span><strong>四幕 + 16 神性速查</strong>：一眼定位意识太阳，读懂每组神性的频率主题与制约版本。</span></li>
+        <li><span><strong>死神话辨识</strong>：看懂「印记 → 制约 → 分化」三步链，解药永远是策略与内在权威。</span></li>
+        <li><span><strong>落到解读与教练</strong>：四步定位法、说频率不贴标签的话术边界、三人小组现场演练。</span></li>
+      </ul>
+    </div>
+    <div class="fact-band">
+      <div><span class="k">64 ÷ 4 = 16</span><span class="v">四等分 × 4 组神性 × 4 闸门</span></div>
+      <div><span class="k">意识太阳</span><span class="v">唯一主题定位基准（非设计太阳）</span></div>
+      <div><span class="k">4 模块 / 32 页</span><span class="v">课件 + 讲师手册 + 工作纸 + 速查图</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 02 GEOMETRY ============ -->
+<section class="bg-alt" id="geometry">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">02</div>
+      <div class="sec-kicker">MANDALA GEOMETRY</div>
+      <h2>不是分类学，是曼陀罗自身的几何</h2>
+      <p>底爻相同的闸门共享同一个「地基」：两爻相同共享一幕，四爻相同共享一组神性。</p>
+    </div>
+    <div class="ladder">
+      <div class="ladder-step"><div class="n">64</div><div class="t">完整轮盘</div><div class="d">64 闸门均分 360°</div></div>
+      <div class="ladder-step"><div class="n">1/2</div><div class="t">阴阳两半</div><div class="d">按底爻（第 1 爻）分，1 六阳 / 2 六阴</div></div>
+      <div class="ladder-step"><div class="n">1/8</div><div class="t">G 中心</div><div class="d">8 个身份、方向与爱之闸门</div></div>
+      <div class="ladder-step"><div class="n">1/4</div><div class="t">四个等分</div><div class="d">底两爻相同，每幕 16 闸门</div></div>
+      <div class="ladder-step"><div class="n">1/16</div><div class="t">16 组神性</div><div class="d">底四爻相同，每组 4 闸门</div></div>
+    </div>
+    <div class="grid-2" style="margin-top:32px">
+      <div class="card">
+        <div class="icon">✧</div>
+        <h3>起 · 中 · 收：每一等分的骨架</h3>
+        <p><strong>斯芬克斯交叉</strong>（1、2、7、13）开启等分，设定方向；<strong>爱之容器</strong>（25、15、46、10）位于中点，设定「如何通过分享存在成为爱」的频率；<strong>四方交叉</strong>（24、33、44、19）关闭等分，是四幕的门。斯芬克斯与爱之容器 8 闸全在 G 中心（对应易经八方）；四方交叉分属头（24）、喉嚨（33）、脾（44）、根（19）四中心。</p>
+        <span class="tag">G 中心 8 闸 · 四等分各占 2 个</span>
+      </div>
+      <div class="card">
+        <div class="icon">◎</div>
+        <h3>全激活时的身体图定义</h3>
+        <p>把某一等分的 16 个闸门全部点亮，身体图会呈现不同的定义形态：启蒙仅 13-33；文明无定义而 11 个喉嚨闸门全在此幕；二元呈现 29-46、10-57、47-64 与纯情绪生产者；突变仅 1-8、纯生产者。这是「四幕各司其职」最有力的几何证据。</p>
+        <span class="tag">喉嚨 11 闸全在文明等分</span>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>等分</th><th>底两爻</th><th>起点（斯芬克斯）</th><th>中点（爱之容器）</th><th>终点（四方交叉）</th><th>全激活时的定义</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>启蒙</td><td>阳 / 阴</td><td>13 倾听者</td><td>25 自我之灵</td><td>24 合理化</td><td class="new">仅启蒙通道 13-33</td></tr>
+          <tr><td>文明</td><td>阴 / 阴</td><td>2 自我方向</td><td>15 极端</td><td>33 隐秘</td><td class="new">无定义 · 喉嚨 11 闸全在此</td></tr>
+          <tr><td>二元</td><td>阴 / 阳</td><td>7 角色</td><td>46 自我决断</td><td>44 警觉</td><td class="new">29-46 / 10-57 / 47-64 · 纯情绪生产者</td></tr>
+          <tr><td>突变</td><td>阳 / 阳</td><td>1 自我表达</td><td>10 自我行为</td><td>19 渴望</td><td class="new">仅探索通道 1-8 · 纯生产者</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 03 QUARTERS ============ -->
+<section class="bg-dark" id="quarters">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num" style="color:var(--ink);background:var(--gold)">03</div>
+      <div class="sec-kicker">THE FOUR QUARTERS</div>
+      <h2>四幕各安其位：心智 · 形式 · 连结 · 转化</h2>
+      <p>宇宙并不要求你成为全部四种人，它只要求你认出自己站在哪一幕。</p>
+    </div>
+    <div class="grid-4">
+      <div class="quarter-card">
+        <div class="q-en">QUARTER OF INITIATION</div>
+        <h3>启蒙等分</h3>
+        <div class="axis">目的经由心智实现 · 阳 / 阴</div>
+        <p class="statement">世界先被看见，才被改变。先醒来，再把意义说出来；礼物是洞见与启发，影子是懂而不活、困在永无止境的备课里。</p>
+        <div class="gods">Kali · Mitra · Michael · Janus<br>13 起 · 25 中点 · 24 收</div>
+        <div class="shadow">「我不急着改造你，我先替我们看见。」</div>
+      </div>
+      <div class="quarter-card">
+        <div class="q-en">QUARTER OF CIVILIZATION</div>
+        <h3>文明等分</h3>
+        <div class="axis">目的经由形式实现 · 阴 / 阴</div>
+        <p class="statement">爱不是感觉，爱是把事情做成。让念头有骨头，落成语言、技艺、制度与传承；影子是形式僵化，被自己建起来的结构反囚。</p>
+        <div class="gods">Maia · Lakshmi · Parvati · Ma'at<br>2 起 · 15 中点 · 33 收</div>
+        <div class="shadow">「说得好不算数，把它立起来才算数。」</div>
+      </div>
+      <div class="quarter-card">
+        <div class="q-en">QUARTER OF DUALITY</div>
+        <h3>二元等分</h3>
+        <div class="axis">目的经由连结实现 · 阴 / 阳</div>
+        <p class="statement">生命不是独角戏，意义在相遇之间才被点着；礼物是亲密、合作与延续，影子是抵押自我、以「被需要」替代「被爱」。</p>
+        <div class="gods">Thoth · Harmonia · Christ · Minerva<br>7 起 · 46 中点 · 44 收</div>
+        <div class="shadow">「我一个人到不了要去的地方，我需要一个真正的你。」</div>
+      </div>
+      <div class="quarter-card">
+        <div class="q-en">QUARTER OF MUTATION</div>
+        <h3>突变等分</h3>
+        <div class="axis">目的经由转化实现 · 阳 / 阳</div>
+        <p class="statement">有些东西必须结束，新的才可能开始；礼物是蜕变、勇气与重生，影子是失根——为变而变，来不及长成就亲手拆掉。</p>
+        <div class="gods">Hades · Prometheus · Vishnu · Keepers<br>1 起 · 10 中点 · 19 收</div>
+        <div class="shadow">「别怕结束。我不是来毁掉它的，我是来腾出位置的。」</div>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>等分</th><th>途径</th><th>核心命题</th><th>礼物</th><th>影子</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>启蒙 Initiation</td><td>心智 Mind</td><td>看见并说出</td><td class="new">洞见、启发、视野</td><td class="myth">只想不通、懂而不活</td></tr>
+          <tr><td>文明 Civilization</td><td>形式 Form</td><td>建构成形</td><td class="new">技艺、结构、传承</td><td class="myth">僵化、被自己的成就困住</td></tr>
+          <tr><td>二元 Duality</td><td>连结 Bonding</td><td>相遇与延续</td><td class="new">亲密、合作、延续</td><td class="myth">抵押自我、以被需代被爱</td></tr>
+          <tr><td>突变 Mutation</td><td>转化 Transformation</td><td>结束与重生</td><td class="new">蜕变、勇气、更新</td><td class="myth">失根、为变而变</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="figure-box">
+      <img src="hd-four-quarters-mandala.png" alt="四等分曼陀罗示意图：64 闸门按四等分排布，各 16 闸门" loading="lazy">
+      <p class="caption"><b>图 1 · 四等分曼陀罗示意图</b>｜64 闸门按 Rave Mandala 正确序列排布，四象限各 16 闸门（4 组神性 × 4），33 号闸门位于 31 与 7 之间。<span class="zoom-tip">（点击图片可放大）</span></p>
+    </div>
+    <div class="figure-box">
+      <img src="hd-four-quarters.png" alt="四等分与 64 闸门曼陀罗原图（myBodyGraph）" loading="lazy">
+      <p class="caption"><b>图 2 · 四等分与 64 闸门曼陀罗</b>｜以 90° 弧清晰划分启蒙（Initiation）、文明（Civilization）、二元（Duality）、突变（Mutation）四幕，并标出斯芬克斯、爱之容器与四方交叉闸门位置。<span class="zoom-tip">（点击放大）</span> 图片来源：myBodyGraph.com，版权归原出品方所有，仅作教学引用。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 04 GODHEADS ============ -->
+<section id="godheads">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">04</div>
+      <div class="sec-kicker">THE 16 GODHEADS</div>
+      <h2>16 组神性：给「塑造人类」的十六张面孔</h2>
+      <p>神性是频率，不是人格；是滤镜，不是判决。以意识太阳（Personality Sun）闸门定位。</p>
+    </div>
+    <div class="figure-box" style="margin-top:0">
+      <img src="hd-four-quarters-godheads.png" alt="16 神性速查图：四等分 × 4 神性，含闸门编号与死神话提示" loading="lazy">
+      <p class="caption"><b>图 3 · 16 神性速查图</b>｜课堂投屏与打印人手一份；按意识太阳闸门所在列，直接找到对应神性与等分，单行呈现闸门关键词与「死神话」。<span class="zoom-tip">（点击放大）</span></p>
+    </div>
+    <div class="figure-box">
+      <img src="the-faces-of-the-godhead.jpg" alt="The Faces of the Godhead：16 神性原型面孔与四等分" loading="lazy">
+      <p class="caption"><b>图 4 · The Faces of the Godhead（16 神性面孔图）</b>｜四等分环绕 16 组神性的原型肖像与底四爻，直观呈现「16 张面孔」与曼陀罗的对应。<span class="zoom-tip">（点击放大）</span> 图片来源：Human Design Concepts（HDC），版权归 Jovian Archive Media Inc. 所有，仅作教学引用。</p>
+    </div>
+    <div class="filter-bar" role="group" aria-label="按等分筛选 16 神性">
+      <button class="filter-btn active" type="button" data-filter="all">全部 16 组</button>
+      <button class="filter-btn" type="button" data-filter="initiation">启蒙 · 4 组</button>
+      <button class="filter-btn" type="button" data-filter="civilization">文明 · 4 组</button>
+      <button class="filter-btn" type="button" data-filter="duality">二元 · 4 组</button>
+      <button class="filter-btn" type="button" data-filter="mutation">突变 · 4 组</button>
+    </div>
+    <p class="swipe-hint">← 左右滑动查看完整 16 神性表 →</p>
+    <div class="table-wrap" style="margin-top:20px">
+      <table class="godhead-table">
+        <colgroup><col style="width:64px"><col style="width:280px"><col style="width:120px"><col style="width:296px"><col style="width:280px"></colgroup>
+        <thead>
+          <tr><th>等分</th><th>神性 Godhead</th><th>闸门</th><th>频率主题（觉醒表达）</th><th>制约下的死神话</th></tr>
+        </thead>
+        <tbody id="godheadTable">
+          <tr data-quarter="initiation"><td>启蒙</td><td>Kali 卡莉 · 虚假虔诚的摧毁者</td><td class="gates">13, 49, 30, 55</td><td>以感受与原则辨认幻象、结束虚假虔诚</td><td class="myth">以情绪与牺牲履行「注定」的破坏力</td></tr>
+          <tr data-quarter="initiation"><td>启蒙</td><td>Mitra 密多罗 · 意识的演化</td><td class="gates">37, 63, 22, 36</td><td>经由怀疑、开放与危机推动意识演化</td><td class="myth">把怀疑与危机当成必须背负的宿命</td></tr>
+          <tr data-quarter="initiation"><td>启蒙</td><td>Michael 米迦勒 · 天使之心智</td><td class="gates">25, 17, 21, 51</td><td>以纯真的心智与震荡带来启示</td><td class="myth">以「正确意见」与突袭纠正世界</td></tr>
+          <tr data-quarter="initiation"><td>启蒙</td><td>Janus 雅努斯 · 心智的丰饶</td><td class="gates">42, 3, 27, 24</td><td>以关怀、秩序与成长让心智结果</td><td class="myth">用照顾与秩序替他人安排成长</td></tr>
+          <tr data-quarter="civilization"><td>文明</td><td>Maia 玛雅 · 大地母亲</td><td class="gates">2, 23, 8, 20</td><td>以方向、同化与当下承载形式</td><td class="myth">把承载与贡献变成无边界的劳作</td></tr>
+          <tr data-quarter="civilization"><td>文明</td><td>Lakshmi 拉克希米 · 美与好运</td><td class="gates">16, 35, 45, 12</td><td>以技艺、变化与聚敛创造丰盛</td><td class="myth">以占有与精致把丰盛固化为控制</td></tr>
+          <tr data-quarter="civilization"><td>文明</td><td>Parvati 帕尔瓦蒂 · 家庭喜乐</td><td class="gates">15, 52, 39, 53</td><td>在极端、静定与挑衅间开启新局</td><td class="myth">在静止与挑衅间反复重启、不肯落地</td></tr>
+          <tr data-quarter="civilization"><td>文明</td><td>Ma'at 玛特 · 真理、正义与和谐</td><td class="gates">62, 56, 31, 33</td><td>以细节、刺激与引领建立秩序</td><td class="myth">用「我掌握标准」审判并领导他人</td></tr>
+          <tr data-quarter="duality"><td>二元</td><td>Thoth 托特 · 智慧、书写与时间</td><td class="gates">7, 4, 29, 59</td><td>以角色、形式化与坚持让连结活起来</td><td class="myth">把关系写成公式，靠坚持维系角色</td></tr>
+          <tr data-quarter="duality"><td>二元</td><td>Harmonia 哈耳摩尼亚 · 家庭连结</td><td class="gates">40, 64, 47, 6</td><td>在独处、困惑与摩擦中领悟关系</td><td class="myth">以独处回避摩擦，或在困惑里反复求证</td></tr>
+          <tr data-quarter="duality"><td>二元</td><td>Christ 基督意识场 · 爱邻如己</td><td class="gates">46, 18, 48, 57</td><td>以深度、直觉与修正实践爱邻如己</td><td class="myth">以修正与牺牲之爱替代真实相遇</td></tr>
+          <tr data-quarter="duality"><td>二元</td><td>Minerva 密涅瓦 · 战争、艺术与工艺</td><td class="gates">32, 50, 28, 44</td><td>以延续、价值与警觉守护关系</td><td class="myth">用警觉与价值判断把关系当成博弈</td></tr>
+          <tr data-quarter="mutation"><td>突变</td><td>Hades 哈迪斯 · 冥界之神</td><td class="gates">1, 43, 14, 34</td><td>以自我表达与洞见终止旧形式</td><td class="myth">以独断与洞见亲手终结旧结构</td></tr>
+          <tr data-quarter="mutation"><td>突变</td><td>Prometheus 普罗米修斯 · 盗火者</td><td class="gates">9, 5, 26, 11</td><td>以节奏、小力与想法把新可能带入</td><td class="myth">把「替人类取火」变成对节奏的掌控</td></tr>
+          <tr data-quarter="mutation"><td>突变</td><td>Vishnu 毗湿奴 · 一神论之神</td><td class="gates">10, 58, 38, 54</td><td>以行为、活力与驱动推动转化</td><td class="myth">以活力与战斗姿态强推转化</td></tr>
+          <tr data-quarter="mutation"><td>突变</td><td>Keepers of the Wheel · 轮之守护者</td><td class="gates">61, 60, 41, 19</td><td>在灵感、局限、收缩与渴望中守轮</td><td class="myth">在渴望与局限之间把自己藏起来</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="text-align:center;font-size:13px;color:var(--muted);margin-top:18px">16 组 × 4 闸门 = 64 闸门，与 Rave Mandala 完整序列一致；「死神话」为教学提示，不是对任何人的诊断。</p>
+  </div>
+</section>
+
+<!-- ============ 05 DEAD MYTH ============ -->
+<section class="bg-dark" id="dead-myth">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num" style="color:var(--ink);background:var(--gold)">05</div>
+      <div class="sec-kicker">DEAD MYTH &amp; REMEDY</div>
+      <h2>同一个神性，为何有人舒展、有人痛苦？</h2>
+      <p>不觉醒时，头脑会把集体制约版本演成「死神话」；解药从来不是头脑认领，而是策略与内在权威。</p>
+    </div>
+    <div class="chain">
+      <div class="chain-step">
+        <span class="idx">STEP 01</span>
+        <h3>遗传印记</h3>
+        <p>16 神性是七中心存在继承的原型频率，Ra Uru Hu 说：「我们没有发明这些力量，我们被它们基因印记。」</p>
+      </div>
+      <div class="chain-step">
+        <span class="idx">STEP 02</span>
+        <h3>头脑制约</h3>
+        <p>不觉醒时，头脑借神性滤镜解释一切，把 homogenized 的集体版本当成「我就是这样」，演成僵死的死神话。</p>
+      </div>
+      <div class="chain-step">
+        <span class="idx">STEP 03</span>
+        <h3>分化出来</h3>
+        <p>依循策略与内在权威做决定，同一组频率被活成独一无二的独特表达——不是模板，而是生命主题。</p>
+      </div>
+    </div>
+    <div class="quote-band">
+      "when you are not awake or aware, you are conditioned to live out the dead myth of your Godhead."
+      <small>—— Alokanand Diaz del Rio（转引自 LaVeena B. Archers 原文）</small>
+    </div>
+    <div class="compare-2">
+      <div class="compare-col bad">
+        <h3>× 头脑认领 = 替原型跑龙套</h3>
+        <ul>
+          <li>看到「摧毁者」就逼自己断舍离</li>
+          <li>看到「大地母亲」就逼自己无条件付出</li>
+          <li>看到「引领」就硬要当主管</li>
+          <li>看到「转化」就急着辞职</li>
+          <li>拿神性给来访者定职业、判关系、下诊断</li>
+        </ul>
+      </div>
+      <div class="compare-col good">
+        <h3>✓ 策略与内在权威 = 自然结果</h3>
+        <ul>
+          <li>等分说舞台，神性说底色，都不是 KPI</li>
+          <li>生产者＝回应 · 显示者＝告知 · 投射者＝邀请 · 反映者＝采样</li>
+          <li>苹果树不必提醒自己长苹果，土壤对了自然结</li>
+          <li>只描述频率、映照制约，解释权交还来访者</li>
+          <li>四幕无高下 · 等分是舞台不是剧本 · 不可跳级但可回望</li>
+        </ul>
+      </div>
+    </div>
+    <div class="voice-box">
+      <b>课堂案例 · Laveena 与 Kali（闸门 30）</b>：意识太阳 30「执着的火」→ 启蒙等分 Kali「虚假虔诚的摧毁者」、右角度 Cross of Contagion 1、30-41 认可通道。未觉醒时情绪骤然爆发、关系与物品受损、殉道式「为什么是我」；觉醒后辨认感受、分辨什么行不通并普遍化给他人，以经验与发现改变他人命运。<br>
+      <span style="color:var(--muted);font-size:13px">案例来源：LaVeena B. Archers《Quarters and Godheads of the Human Design Mandala》（经授权转载）；中文转述用于教学。</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 06 PRACTICE / SYLLABUS ============ -->
+<section id="practice">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">06</div>
+      <div class="sec-kicker">COACHING APPLICATION</div>
+      <h2>把神性变成镜子，而不是新的标签</h2>
+      <p>四步定位法 + 话术边界 + 教练对话七步映射，现场完成一次主题映照。</p>
+    </div>
+    <div class="prepare-grid">
+      <div class="prepare-card">
+        <span class="step">步骤 01</span>
+        <h3>取意识太阳闸门</h3>
+        <p>Personality Sun，不是设计太阳，也不是整组十字。这是四等分与生命主题的唯一主轴。</p>
+        <span class="hint">混用设计太阳会导致主题误判</span>
+      </div>
+      <div class="prepare-card">
+        <span class="step">步骤 02</span>
+        <h3>查神性与等分</h3>
+        <p>用 16 神性速查图，由闸门编号定位所属神性与等分，读出频率主题与常见死神话。</p>
+        <span class="hint">启蒙 / 文明 / 二元 / 突变，各 4 组</span>
+      </div>
+      <div class="prepare-card">
+        <span class="step">步骤 03</span>
+        <h3>叠看角度与 Profile</h3>
+        <p>加上轮回交叉角度（右角度 / 并列 / 左角度）与 Profile 六爻。少了这一步，解读就会扁平。</p>
+        <span class="hint">同为 Kali，角度不同、点题方式不同</span>
+      </div>
+    </div>
+    <div class="voice-box" style="margin-top:24px">
+      <b>第 4 步 · 回到类型、策略与内在权威</b>：先回看生命主题与死神话，最后一定回到「我依循策略与权威做决定时会怎样」——主题是果实，不是要追的目标。
+    </div>
+    <div class="compare-2">
+      <div class="compare-col good">
+        <h3>可以这样说 · 说频率</h3>
+        <p style="font-size:14.5px;color:var(--ink-2);line-height:1.9">「你的意识太阳在 30，属于启蒙等分的 Kali 神性，主题常带着辨认幻象、结束虚假虔诚的底色。当你按自己的内在权威做决定，这份频率会以辨认与清明呈现，而不是爆发。」</p>
+      </div>
+      <div class="compare-col bad">
+        <h3>不要这样说 · 贴标签</h3>
+        <ul>
+          <li>「你是 Kali，所以脾气爆」</li>
+          <li>「你属于文明等分，所以应该去创业」</li>
+          <li>「你的神性要求你……」</li>
+          <li>拿神性替对方定职业、判关系、下诊断</li>
+        </ul>
+      </div>
+    </div>
+    <div class="table-wrap" id="syllabus">
+      <table>
+        <thead>
+          <tr><th>模块</th><th>时长</th><th>主题</th><th>核心产出</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>开场定位</td><td>10 分钟</td><td>为什么进阶者要回头看这一层</td><td>确立「主题坐标」的学习动机</td></tr>
+          <tr><td>模块一</td><td>15 分钟</td><td>曼陀罗的几何分层（64 → 32 → 8 → 4 → 16）</td><td>理解切分逻辑与起中止骨架</td></tr>
+          <tr><td>模块二</td><td>25 分钟</td><td>四等分逐幕精读</td><td>掌握四幕阴阳、起中止、礼物与影子</td></tr>
+          <tr><td>模块三</td><td>40 分钟</td><td>16 神性与死神话</td><td>会查 16 神性，能辨识死神话与解药</td></tr>
+          <tr><td>模块四</td><td>30 分钟</td><td>教练应用 + 三人小组演练 + 总结答疑</td><td>完成一次定位、一次话术练习与行动承诺</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="grid-3" style="margin-top:26px">
+      <div class="card">
+        <div class="icon">✎</div>
+        <h3>练习 A · 自我定位</h3>
+        <p>10 分钟独立完成：意识太阳闸门 → 神性 → 等分，并写出一条自己最熟悉的「死神话」。</p>
+      </div>
+      <div class="card">
+        <div class="icon">◈</div>
+        <h3>练习 B · 三人小组</h3>
+        <p>分析师 8 分钟主题映照；来访者 8 分钟只谈此刻议题与真实感受；观察员 4 分钟记录「说频率 / 贴标签」次数。</p>
+      </div>
+      <div class="card">
+        <div class="icon">✦</div>
+        <h3>练习 C · 话术反馈</h3>
+        <p>观察员只反馈话术边界、不给解读建议；分析师自评哪一句最贴近策略与内在权威。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 07 FAQ ============ -->
+<section class="bg-alt" id="faq">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">07</div>
+      <div class="sec-kicker">FAQ</div>
+      <h2>常见问题</h2>
+      <p>关于四等分、16 神性与课程，你可能想问的。</p>
+    </div>
+    <div class="faq">
+      <details open>
+        <summary>意识太阳与设计太阳，到底用哪个定神性？</summary>
+        <p>只用<b>意识太阳（Personality Sun）</b>。四等分与轮回交叉的主题由意识太阳定主轴；设计太阳属于身体底层驱动，混用会导致主题误判。轮回交叉的四个臂可以跨等分，但「主题」看意识太阳。</p>
+      </details>
+      <details>
+        <summary>16 神性是不是把人分成 16 种人格？</summary>
+        <p>不是。它是 16 组原型频率，每组 4 个闸门共享底四爻。同一个神性在不同类型、不同策略、不同交叉角度与 Profile 上，表达完全不同。它回答「我透过什么滤镜看人生」，不回答「我是哪一种人」。</p>
+      </details>
+      <details>
+        <summary>为什么同一组神性，有人活得很舒展、有人很痛苦？</summary>
+        <p>区别在于是否依循策略与内在权威。不觉醒时头脑会把该神性的集体制约版本演成「死神话」；依循策略与权威时，同一组频率被分化为独特的生命表达。这就是课程里「印记 → 制约 → 分化」的三步链。</p>
+      </details>
+      <details>
+        <summary>不按神性活，是不是就「没活出自己」？</summary>
+        <p>恰恰相反。把神性当成必须完成的 KPI，本身就是头脑在替生命演戏。等分与神性是依循策略与权威之后自然结出的果实，不是要追的目标。</p>
+      </details>
+      <details>
+        <summary>能不能用神性给来访者做职业或关系建议？</summary>
+        <p>不能。可以描述主题与频率，可以映照制约，但不替对方定职业、判关系、下诊断。解释权交还给来访者的策略与内在权威。</p>
+      </details>
+      <details>
+        <summary>斯芬克斯交叉、爱之容器、四方交叉分别起什么作用？</summary>
+        <p>斯芬克斯闸门（1、2、7、13）开启每一等分，设定方向；爱之容器（25、15、46、10）位于中点，设定「如何通过分享存在成为爱」的频率，这 8 个闸门全在 G 中心。四方交叉（24、33、44、19）关闭每一等分，是四幕的门，分属头、喉嚨、脾、根四中心。</p>
+      </details>
+      <details>
+        <summary>没学过四等分，也能听懂吗？这门课和《四个等分的世界观》是什么关系？</summary>
+        <p>建议具备类型、策略、内在权威、通道与轮回交叉基础。《四个等分的世界观》讲四幕的世界观与三条铁律；本课在其上补了曼陀罗几何推导、16 神性全表、死神话机制与教练应用，两门可连成一阶课程。</p>
+      </details>
+      <details>
+        <summary>想继续深挖，读什么原典？</summary>
+        <p>Ra Uru Hu《Quarter by Quarter》四卷（对应四个等分，各卷有免费 eBook sample）、Alokanand del Rio（Alokanand Diaz）《The 64 Gates through the Rave Mandala》、LaVeena B. Archers 原文（thehumandesignsystem.com，经 Jovian Archive 授权转载）；学习路径：Living Your Design → Rave ABC's → Rave Cartography。</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 08 TEACHER ============ -->
+<section id="teacher">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">08</div>
+      <div class="sec-kicker">YOUR GUIDE</div>
+      <h2>讲师介绍</h2>
+    </div>
+    <div class="teacher">
+      <div class="teacher-portrait"><span class="zi">邓</span></div>
+      <div class="teacher-info">
+        <div class="name">邓勤敏</div>
+        <div class="title">量子人类图分析师 / 教练 · 能量圈创始人</div>
+        <p>长期深耕人类图与东方智慧的整合应用，擅长把庞大抽象的人类图机械原理、易经结构与天文周期，转译为清晰易懂的视觉模型与可落地的生命策略。</p>
+        <p>同时是企业培训师与资深头马会员（三轮 DTM），常年将「淬炼」与「成长」的理念带进课堂。擅长用马拉松式的长期主义视角，陪你穿越不确定——不是给你标准答案，而是帮你找回自己的节奏。</p>
+        <p>在他的课堂上，没有玄虚的恐吓与标签化的宿命论，只有抽丝剥茧的逻辑推演与温暖务实的生命洞察。</p>
+        <div class="teacher-tags">
+          <span>量子人类图</span><span>64 闸门体系</span><span>四等分与 16 神性</span><span>内在权威</span><span>能量圈社群</span>
+        </div>
+        <div class="teacher-quote">「宇宙并不要求你成为全部四种人。它只要求你认出自己站在哪一幕，然后别再替别人跑龙套。」</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ENROLL ============ -->
+<section class="enroll" id="enroll">
+  <div class="wrap enroll-inner">
+    <div class="enroll-copy">
+      <div class="sec-kicker" style="color:var(--gold)">JOIN THE COURSE</div>
+      <h2>认出自己的舞台<br>别再替别人跑龙套</h2>
+      <p>类型与权威让你活得对，四等分与 16 神性让你活得明白。120 分钟，给自己的解读体系补上那条缺失的纵轴。</p>
+      <p>随课交付：32 页课件、逐页讲师手册、可填写学员工作纸、16 神性速查图与四等分曼陀罗示意图。</p>
+      <div class="deadline">◎ 进阶小班 · 开课时间与费用请咨询确认</div>
+    </div>
+    <div class="price-card">
+      <div class="phead">
+        <small>进阶分析师 / 教练班</small>
+        <div class="price">120 分钟 · 四模块</div>
+        <div class="pn">限额小班 · 含现场三人小组演练</div>
+      </div>
+      <ul>
+        <li>32 页课程演示文稿（暖棕金 VI）</li>
+        <li>逐页讲师手册（含 16 神性速查表与 8 条 Q&amp;A）</li>
+        <li>可填写学员工作纸（7 个练习 Part）</li>
+        <li>16 神性速查图 + 四等分曼陀罗示意图</li>
+        <li>课后社群答疑与后续原典研读路径</li>
+      </ul>
+      <button class="btn btn-gold" type="button" id="enrollQrBtn">扫码咨询 · 锁定席位 →</button>
+      <p class="fine">※ 开课时间、班型与费用以实际沟通确认为准。<br>本页为课程介绍页，报名与席位确认请添加助理。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 微信报名二维码弹窗 ============ -->
+<div class="qr-modal" id="qrModal" role="dialog" aria-modal="true" aria-label="扫码咨询报名">
+  <div class="qr-modal-card">
+    <button class="qr-modal-close" id="qrModalClose" aria-label="关闭">×</button>
+    <h3>扫码咨询 · 锁定席位</h3>
+    <p class="sub">微信扫码，添加助理确认班型与开课时间</p>
+    <img src="wechat-qr.png" alt="咨询微信二维码">
+    <p class="tip">扫码后请备注 <b>「四等分」</b>，<br>助理将发送课程详情与课前准备清单。</p>
+  </div>
+</div>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap footer-inner">
+    <div>© 勤敏人类图 · Powered By Kan Man Tang</div>
+    <div class="fl">
+      <a href="#top">回到顶部</a>
+      <a href="#godheads">16 神性速查</a>
+      <a href="#faq">常见问题</a>
+    </div>
+    <div class="footer-ver" id="verTag">V2</div>
+  </div>
+</footer>
+
+<!-- ============ 图片放大查看弹窗 ============ -->
+<div class="img-modal" id="imgModal" role="dialog" aria-modal="true" aria-label="放大查看图片">
+  <div class="img-modal-inner">
+    <button class="img-modal-close" id="imgModalClose" aria-label="关闭">× 关闭</button>
+    <img id="imgModalPic" src="" alt="放大查看">
+    <div class="img-modal-tip">点击空白处或按 Esc 关闭 · 可放大后细读闸门与神性信息</div>
+  </div>
+</div>
+
+<script>
+/*
+ * ============================================================
+ * CHANGELOG · 版本开发记录（便于溯源）
+ * ------------------------------------------------------------
+ * V3 | 2026-12-26 | 16 神性表重算列宽零换行 + 报名卡标题单行 + 手机端自适应检查
+ *   - 按微软雅黑 15/14/13px 实测各列最长文本，五列最小总需 1014px（容器 1072px）；
+ *     新增 `<colgroup>` 锁定 64 / 280 / 120 / 296 / 280 = 1040px，
+ *     `.godhead-table` 设 `min-width:1040px` + `white-space:nowrap`，整表零折行；
+ *     窄屏由 `.table-wrap` 横向滚动，并加手机端「← 左右滑动查看完整 16 神性表 →」提示
+ *   - 报名卡 `.price`「120 分钟 · 四模块」字号 40→30px（≤680px 为 26px）+ nowrap，单行显示
+ *   - 手机端 375px 全页 CDP 检查：水平溢出 0、无超宽图片、无过小点击目标、无 nowrap 裁切；
+ *     scroll reveal 增加 IntersectionObserver 不支持 / prefers-reduced-motion 兜底，避免空白
+ *   - 归档 V2：`hd-four-quarters-godheads.v2.html`（工作区与 V38 各一份）
+ * V2 | 2026-12-26 | 修复深色区表格空白 + 速查图重绘 + 新增两张原图 + 图片放大
+ *   - 根因修复：CSS 误用后代选择器 `td .new / td .gates / td .myth`，
+ *     实际单元格为 `td.new / td.gates / td.myth`；深色章节内 td 继承浅色文字，
+ *     导致四幕对照总表「途径 / 核心命题 / 礼物 / 影子」列在白底上不可见。
+ *     改为 `td.new / td.gates / td.myth` 并显式设定 `.bg-dark .table-wrap tbody td` 深色兜底
+ *   - 重绘 16 神性速查图 V2（2400×1820）：修复 wrap() 未按 S=2 缩放导致误换行的根因，
+ *     闸门关键词行与「死神话」正文全部单行显示；整体字号放大一档（正文 15→21），
+ *     去掉重复的「死神话：」前缀；归档旧图为 `16神性速查图.v1.png` / `hd-four-quarters-godheads.v1.png`
+ *   - 新增两张参考原图：图 2 四等分与 64 闸门曼陀罗（myBodyGraph.com）、
+ *     图 4 The Faces of the Godhead（HDC / Jovian Archive），均注明来源与版权
+ *   - 新增：点击任意配图弹出全屏大图查看，解决网页内文字偏小的问题
+ *   - 归档 V1：`hd-four-quarters-godheads.v1.html`（工作区与 V38 各一份）
+ * V1 | 2026-12-23 | 初始版本
+ *   - 复刻《沉睡凤凰 · 蜕变三部曲》课程网页结构、暖棕金禅意 VI 与交互组件
+ *     （粘性导航 / 旋转曼陀罗 SVG / TOC / 卡片 / 表格 / FAQ 折叠 / 讲师卡 /
+ *      报名卡与微信二维码弹窗 / scroll reveal / 移动端菜单 / VERSION 常量同步）
+ *   - 内容对接《四等分与 16 神性》全套课程包：120 分钟四模块、32 页课件、
+ *     讲师手册、学员工作纸、16 神性速查图与四等分曼陀罗示意图
+ *   - 新增：64→32→8→4→16 几何阶梯、四幕卡、16 神性等分筛选交互、
+ *     死神话三步链、说频率不贴标签双栏话术对照
+ *   - 数据核对：16 神性 × 4 闸门 = 64，Rave Mandala 序列与既定标准一致；
+ *     33 号闸门位于 31 与 7 之间；四方交叉分属头/喉嚨/脾/根四中心
+ *   - 术语统一：闸门；四大类型＝显示者 / 生产者 / 投射者 / 反映者
+ * ============================================================
+ */
+const VERSION = 'V3';
+
+document.getElementById('verTag').textContent = VERSION;
+document.title = '四等分与 16 神性｜进阶分析师 / 教练班 · 勤敏人类图 · 邓勤敏 · ' + VERSION;
+
+// mobile menu
+const menuBtn = document.getElementById('menuBtn');
+const topnav = document.getElementById('topnav');
+menuBtn.addEventListener('click', () => {
+  topnav.classList.toggle('open');
+  menuBtn.textContent = topnav.classList.contains('open') ? '✕ 收起' : '☰ 菜单';
+});
+topnav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+  topnav.classList.remove('open');
+  menuBtn.textContent = '☰ 菜单';
+}));
+
+// 16 神性等分筛选
+const filterBtns = document.querySelectorAll('.filter-btn');
+const godheadRows = document.querySelectorAll('#godheadTable tr');
+filterBtns.forEach(btn => btn.addEventListener('click', () => {
+  const f = btn.dataset.filter;
+  filterBtns.forEach(b => b.classList.toggle('active', b === btn));
+  godheadRows.forEach(tr => tr.classList.toggle('hide-row', f !== 'all' && tr.dataset.quarter !== f));
+}));
+
+// scroll reveal（不支持 IntersectionObserver 或偏好减少动效时直接显示，避免内容空白）
+const revealTargets = document.querySelectorAll('.card,.quarter-card,.chain-step,.compare-col,.prepare-card,.ladder-step,.intro-box,.teacher,.price-card,.figure-box');
+if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  revealTargets.forEach(el => { el.style.opacity = '1'; el.style.transform = 'none'; });
+} else {
+  const reveal = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+        reveal.unobserve(e.target);
+      }
+    });
+  }, { threshold: .08 });
+  revealTargets.forEach((el, i) => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(22px)';
+    el.style.transition = 'opacity .6s ease, transform .6s ease';
+    el.style.transitionDelay = (i % 3) * 70 + 'ms';
+    reveal.observe(el);
+  });
+}
+
+// 微信报名二维码弹窗
+const qrModal = document.getElementById('qrModal');
+const enrollQrBtn = document.getElementById('enrollQrBtn');
+const qrModalClose = document.getElementById('qrModalClose');
+function openQr(){ if(qrModal) qrModal.classList.add('open'); }
+function closeQr(){ if(qrModal) qrModal.classList.remove('open'); }
+if(enrollQrBtn) enrollQrBtn.addEventListener('click', openQr);
+if(qrModalClose) qrModalClose.addEventListener('click', closeQr);
+if(qrModal) qrModal.addEventListener('click', (e) => { if(e.target === qrModal) closeQr(); });
+
+// 配图放大查看
+const imgModal = document.getElementById('imgModal');
+const imgModalPic = document.getElementById('imgModalPic');
+const imgModalClose = document.getElementById('imgModalClose');
+function openImg(src, alt){
+  if(!imgModal) return;
+  imgModalPic.src = src;
+  imgModalPic.alt = alt || '放大查看';
+  imgModal.classList.add('open');
+}
+function closeImg(){ if(imgModal) imgModal.classList.remove('open'); }
+document.querySelectorAll('.figure-box img').forEach(img => {
+  img.addEventListener('click', () => openImg(img.getAttribute('src'), img.getAttribute('alt')));
+});
+if(imgModalClose) imgModalClose.addEventListener('click', closeImg);
+if(imgModal) imgModal.addEventListener('click', (e) => { if(e.target === imgModal) closeImg(); });
+document.addEventListener('keydown', (e) => {
+  if(e.key === 'Escape'){ closeQr(); closeImg(); }
+});
+</script>
+</body>
+</html>
